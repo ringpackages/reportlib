@@ -384,7 +384,7 @@ class DesignerDialogs from DesignerActions
 		aSize = defaultSize(cType)
 		aProps = [ [ :x, rptMax(snapValue(aMM[1]), 0) ], [ :y, rptMax(snapValue(aMM[2]), 0) ],
 			   [ :w, aSize[1] ], [ :h, aSize[2] ] ]
-		aProps = aProps + initialProps(cToolName)
+		for aPair in initialProps(cToolName) { aProps + aPair }
 		pushUndo()
 		nID = oTpl.addElementTo(nTarget, cType, aProps)
 		selectOnly(nID)

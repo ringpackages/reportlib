@@ -57,6 +57,7 @@ func rptMergeLists aBase, aOverride
 	# Merge two hash tables (second one wins)
 	aOut = aBase
 	for aPair in aOverride {
+		if not islist(aPair) or len(aPair) < 2 { loop }
 		nPos = find(aOut, aPair[1], 1)
 		if nPos > 0 { aOut[nPos][2] = aPair[2] else aOut + aPair }
 	}

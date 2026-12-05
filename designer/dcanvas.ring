@@ -624,7 +624,7 @@ class DesignerCanvas from DesignerState
 		}
 		aProps + [ :w, nNewW ]
 		aProps + [ :h, nNewH ]
-		aProps = aProps + initialProps(cTool)
+		for aPair in initialProps(cTool) { aProps + aPair }
 		pushUndo()
 		nID = oTpl.addElementTo(nBandIdx, cType, aProps)
 		selectOnly(nID)
