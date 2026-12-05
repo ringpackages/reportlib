@@ -89,6 +89,73 @@ class ReportRenderer
 	func fillBox oPainter, x, y, w, h, cColor
 		oPainter.fillRect(x, y, w, h, brush(cColor))
 
+	func mixColor cColor1, cColor2, nT
+		aA = rptColorToRGB(cColor1)
+		aB = rptColorToRGB(cColor2)
+		return rptRGBToColor( floor(aA[1] + (aB[1] - aA[1]) * nT),
+				      floor(aA[2] + (aB[2] - aA[2]) * nT),
+				      floor(aA[3] + (aB[3] - aA[3]) * nT) )
+
+	func fillGradient oPainter, x, y, w, h, cColor1, cColor2, cDirection
+		# Linear gradient drawn as thin strips (works for screen, printer and PDF)
+		if cDirection = "horizontal" { nExtent = w else nExtent = h }
+		nSteps = rptMin(64, rptMax(2, floor(nExtent / 3)))
+		for i = 0 to nSteps - 1 {
+			nP0 = floor(i * nExtent / nSteps)
+			nP1 = floor((i + 1) * nExtent / nSteps)
+			if i < nSteps - 1 { nP1 += 3 }		# overlap : no seams
+			oBrush = brush(mixColor(cColor1, cColor2, i / (nSteps - 1)))
+			if cDirection = "horizontal" {
+				oPainter.fillRect(x + nP0, y, nP1 - nP0, h, oBrush)
+			else
+				oPainter.fillRect(x, y + nP0, w, nP1 - nP0, oBrush)
+			}
+		}
+
+	func fillElem oPainter, x, y, w, h, aDef
+		# Background of an element : solid color or gradient (fill -> fill2)
+		if aDef[:fill] = "" { return }
+		if aDef[:fill2] != "" {
+			fillGradient(oPainter, x, y, w, h, aDef[:fill], aDef[:fill2], aDef[:gradient])
+		else
+			fillBox(oPainter, x, y, w, h, aDef[:fill])
+		}
+
+	func shapePath cShape, x, y, w, h, nRadius
+		oPath = new qPainterPath()
+		switch cShape {
+			case "ellipse"
+				oPath.addEllipse(x, y, w, h)
+			case "rounded"
+				oPath.addRoundedRect(x, y, w, h, nRadius, nRadius, 0)
+			case "pill"
+				nR = rptMin(w, h) / 2
+				oPath.addRoundedRect(x, y, w, h, nR, nR, 0)
+			case "triangle"
+				oPath.moveTo(x + w / 2, y)
+				oPath.lineTo(x + w, y + h)
+				oPath.lineTo(x, y + h)
+				oPath.closeSubpath()
+			case "diamond"
+				oPath.moveTo(x + w / 2, y)
+				oPath.lineTo(x + w, y + h / 2)
+				oPath.lineTo(x + w / 2, y + h)
+				oPath.lineTo(x, y + h / 2)
+				oPath.closeSubpath()
+			case "arrow"
+				oPath.moveTo(x, y + h / 4)
+				oPath.lineTo(x + w * 0.6, y + h / 4)
+				oPath.lineTo(x + w * 0.6, y)
+				oPath.lineTo(x + w, y + h / 2)
+				oPath.lineTo(x + w * 0.6, y + h)
+				oPath.lineTo(x + w * 0.6, y + h * 0.75)
+				oPath.lineTo(x, y + h * 0.75)
+				oPath.closeSubpath()
+			else
+				oPath.addRect(x, y, w, h)
+		}
+		return oPath
+
 	func drawBorders oPainter, x, y, w, h, cBorder, cColor, nWidth
 		# cBorder contains any of L T R B
 		if cBorder = "" { return }
@@ -105,7 +172,7 @@ class ReportRenderer
 		y = aItem[C_I_Y]
 		w = aItem[C_I_W]
 		h = aItem[C_I_H]
-		if aDefs[nEl][:fill] != "" { fillBox(oPainter, x, y, w, h, aDefs[nEl][:fill]) }
+		fillElem(oPainter, x, y, w, h, aDefs[nEl])
 		aLines = aItem[C_I_DATA]
 		nFont = aDefs[nEl][:font]
 		if len(aLines) > 0 and not ( len(aLines) = 1 and aLines[1] = "" ) {
@@ -169,25 +236,45 @@ class ReportRenderer
 		y = aItem[C_I_Y]
 		w = aItem[C_I_W]
 		h = aItem[C_I_H]
-		nBW = aDefs[nEl][:bwu]
-		if aDefs[nEl][:fill] != "" {
-			oPainter.setBrush(brush(aDefs[nEl][:fill]))
-		else
-			setNoBrush(oPainter)
-		}
-		oPainter.setPen(pen(aDefs[nEl][:bordercolor], nBW, 1))
+		aDef = aDefs[nEl]
+		nBW = aDef[:bwu]
+		if aDef[:bordercolor] = "" { nBW = 0 }
+		nShadow = aDef[:shadowu]
 		# Keep the pen inside the element rectangle
 		nHalf = floor(nBW / 2)
-		x += nHalf
-		y += nHalf
-		w -= nBW
-		h -= nBW
-		switch aDefs[nEl][:shape] {
-			case "ellipse"	oPainter.drawEllipse(x, y, w, h)
-			case "rounded"	oPainter.drawRoundedRect(x, y, w, h, aDefs[nEl][:ru], aDefs[nEl][:ru], 0)
-			else		oPainter.drawRect(x, y, w, h)
+		nRoom = nShadow
+		xi = x + nHalf
+		yi = y + nHalf
+		wi = w - nBW - nRoom
+		hi = h - nBW - nRoom
+		if wi < 1 or hi < 1 { return }
+		oPath = shapePath(aDef[:shape], xi, yi, wi, hi, aDef[:ru])
+		oPainter.save()
+		if nShadow > 0 {
+			oPainter.setOpacity(0.18)
+			oShadow = shapePath(aDef[:shape], xi + nShadow, yi + nShadow, wi, hi, aDef[:ru])
+			oPainter.fillPath(oShadow, brush("#000000"))
 		}
-		setNoBrush(oPainter)
+		oPainter.setOpacity(aDef[:opacity] / 100)
+		if aDef[:fill] != "" {
+			oPainter.save()
+			oPainter.setClipPath(oPath, 1)
+			xv = aItem[C_I_DATA]
+			if isnumber(xv) {
+				# data bar : track + filled part
+				fillBox(oPainter, xi, yi, wi, hi, aDef[:trackcolor])
+				nPct = rptClamp(xv, 0, 100)
+				oPainter.setClipRect(xi, yi, floor(wi * nPct / 100), hi, 2)
+			}
+			fillElem(oPainter, xi, yi, wi, hi, aDef)
+			oPainter.restore()
+		}
+		if nBW > 0 {
+			oPainter.setPen(pen(aDef[:bordercolor], nBW, penStyle(aDef[:pen])))
+			setNoBrush(oPainter)
+			oPainter.drawPath(oPath)
+		}
+		oPainter.restore()
 
 	func loadPixmap cPath, w, h, cFit
 		# Returns the pixmap scaled for the item (cached) or NULL when it can't be loaded
@@ -200,6 +287,7 @@ class ReportRenderer
 		switch cFit {
 			case "stretch"	oScaled = oPix.scaled(w, h, 0, 1)
 			case "center"	oScaled = oPix
+			case "cover"	oScaled = oPix.scaled(w, h, 2, 1)
 			else		oScaled = oPix.scaled(w, h, 1, 1)
 		}
 		aPixKeys + cKey
@@ -212,8 +300,18 @@ class ReportRenderer
 		y = aItem[C_I_Y]
 		w = aItem[C_I_W]
 		h = aItem[C_I_H]
-		if aDefs[nEl][:fill] != "" { fillBox(oPainter, x, y, w, h, aDefs[nEl][:fill]) }
-		oPix = loadPixmap(aItem[C_I_DATA], w, h, aDefs[nEl][:fit])
+		aDef = aDefs[nEl]
+		oPix = loadPixmap(aItem[C_I_DATA], w, h, aDef[:fit])
+		oPainter.save()
+		oPainter.setOpacity(aDef[:opacity] / 100)
+		cClip = aDef[:clip]
+		if cClip != "" {
+			oPath = shapePath(cClip, x, y, w, h, aDef[:ru])
+			oPainter.setClipPath(oPath, 1)
+		else
+			oPainter.setClipRect(x, y, w, h, 1)
+		}
+		fillElem(oPainter, x, y, w, h, aDef)
 		if isstring(oPix) {
 			# Placeholder
 			oPainter.setPen(pen("#999999", 2, 3))
@@ -222,14 +320,22 @@ class ReportRenderer
 			oPainter.drawLine(x, y, x + w, y + h)
 			oPainter.drawLine(x, y + h, x + w, y)
 		else
-			oPainter.save()
-			oPainter.setClipRect(x, y, w, h, 1)
 			nPW = oPix.width()
 			nPH = oPix.height()
 			oPainter.drawPixmap(x + floor((w - nPW) / 2), y + floor((h - nPH) / 2), oPix)
-			oPainter.restore()
 		}
-		drawBorders(oPainter, x, y, w, h, aDefs[nEl][:border], aDefs[nEl][:bordercolor], aDefs[nEl][:bwu])
+		oPainter.restore()
+		if cClip != "" {
+			if aDef[:border] != "" {
+				oPainter.save()
+				oPainter.setPen(pen(aDef[:bordercolor], aDef[:bwu], 1))
+				setNoBrush(oPainter)
+				oPainter.drawPath(oPath)
+				oPainter.restore()
+			}
+		else
+			drawBorders(oPainter, x, y, w, h, aDef[:border], aDef[:bordercolor], aDef[:bwu])
+		}
 
 	func drawBarcode oPainter, aItem
 		nEl = aItem[C_I_EL]

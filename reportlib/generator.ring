@@ -259,6 +259,7 @@ class ReportGenerator
 				aDef[:border] = upper(aDef[:border])
 			case C_EL_IMAGE
 				aDef[:parts] = compileParts(aDef[:source], nScope, nLevel)
+				aDef[:ru] = rptU(aDef[:radius])
 				aDef[:bwu] = rptMax(1, rptU(aDef[:borderwidth]))
 				aDef[:border] = upper(aDef[:border])
 			case C_EL_BARCODE
@@ -269,6 +270,11 @@ class ReportGenerator
 			case C_EL_SHAPE
 				aDef[:bwu] = rptMax(1, rptU(aDef[:borderwidth]))
 				aDef[:ru] = rptU(aDef[:radius])
+				aDef[:shadowu] = rptU(aDef[:shadow])
+				aDef[:pparts] = []
+				if trim(aDef[:percent]) != "" {
+					aDef[:pparts] = compileParts("{" + trim(aDef[:percent]) + "}", nScope, nLevel)
+				}
 		}
 		aElDefs + aDef
 		aDupLast + ""
@@ -627,7 +633,11 @@ class ReportGenerator
 			case C_EL_LINE
 				return [ C_IT_LINE, nX, nYpos, nW, nH, nEl, "" ]
 			case C_EL_SHAPE
-				return [ C_IT_SHAPE, nX, nYpos, nW, nH, nEl, "" ]
+				xData = ""
+				if len(aElDefs[nEl][:pparts]) > 0 {
+					if lDesignMode { xData = 65 else xData = rptNum(evalParts(aElDefs[nEl][:pparts], "")) }
+				}
+				return [ C_IT_SHAPE, nX, nYpos, nW, nH, nEl, xData ]
 			case C_EL_IMAGE
 				if lDesignMode { cPath = aElDefs[nEl][:source] else cPath = evalParts(aElDefs[nEl][:parts], "") }
 				return [ C_IT_IMAGE, nX, nYpos, nW, nH, nEl, rptResolvePath(cPath, cBaseDir) ]

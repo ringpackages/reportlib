@@ -22,7 +22,7 @@ func rptElementDefaults cType
 				[ :text, "Text" ],
 				[ :fontname, C_RPT_DEFAULTFONT ], [ :fontsize, C_RPT_DEFAULTSIZE ],
 				[ :bold, 0 ], [ :italic, 0 ], [ :underline, 0 ],
-				[ :color, "#000000" ], [ :fill, "" ],
+				[ :color, "#000000" ], [ :fill, "" ], [ :fill2, "" ], [ :gradient, "vertical" ],
 				[ :align, "left" ], [ :valign, "middle" ],
 				[ :wrap, 1 ], [ :grow, 0 ], [ :format, "" ],
 				[ :border, "" ], [ :bordercolor, "#000000" ], [ :borderwidth, 0.2 ],
@@ -35,13 +35,15 @@ func rptElementDefaults cType
 			])
 		case C_EL_SHAPE
 			return rptMergeLists(aCommon, [
-				[ :shape, "rect" ], [ :fill, "" ], [ :bordercolor, "#000000" ],
-				[ :borderwidth, 0.3 ], [ :radius, 2 ]
+				[ :shape, "rect" ], [ :fill, "" ], [ :fill2, "" ], [ :gradient, "vertical" ],
+				[ :bordercolor, "#000000" ], [ :borderwidth, 0.3 ], [ :pen, "solid" ], [ :radius, 2 ],
+				[ :opacity, 100 ], [ :shadow, 0 ], [ :percent, "" ], [ :trackcolor, "#e3e8ee" ]
 			])
 		case C_EL_IMAGE
 			return rptMergeLists(aCommon, [
 				[ :source, "" ], [ :fit, "keep" ], [ :border, "" ],
-				[ :bordercolor, "#000000" ], [ :borderwidth, 0.2 ], [ :fill, "" ]
+				[ :bordercolor, "#000000" ], [ :borderwidth, 0.2 ], [ :fill, "" ],
+				[ :fill2, "" ], [ :gradient, "vertical" ], [ :clip, "" ], [ :radius, 2 ], [ :opacity, 100 ]
 			])
 		case C_EL_BARCODE
 			return rptMergeLists(aCommon, [

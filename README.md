@@ -40,6 +40,31 @@ Other methods: `setRecord(name, hash)`, `loadFromString(json)`, `setTemplate(lis
 
 Nested lists work as child data sets: a detail band with `source` set to the field holding the list (see `samples/orders.rrpt`).
 
+## Samples
+
+Run them from the `samples` folder:
+
+```
+cd samples
+ring employees_report.ring          # 2D list + groups + aggregates
+ring orders_report.ring             # hash tables + master/detail
+ring showcase.ring invoice          # branded invoice: banner, logo, cards, barcode, PAID stamp
+ring showcase.ring catalog          # landscape catalog: KPI tiles, product images, data bars, groups
+ring showcase.ring directory        # staff cards: circular avatars, department badges, salary bars
+ring showcase.ring invoice --pdf    # export to PDF instead of opening the preview
+```
+
+`make_assets.ring` draws the sample images (`images/`); `make_templates.ring` and `make_advanced.ring` rebuild the `.rrpt` files.
+
+## Visual features
+
+* **Gradients** : `fill` + `fill2` (+ `gradient` = vertical / horizontal) on text, shapes and images
+* **Shapes** : rect, rounded, pill, ellipse, triangle, diamond, arrow; `opacity`, `shadow` (offset in mm), dashed borders
+* **Data bars** : a shape with `percent` = expression 0-100 draws a progress bar over `trackcolor`
+* **Images** : fixed path or `{field}` expression; `fit` = keep / stretch / center / cover; `clip` = rounded / ellipse / pill / diamond (avatars, thumbnails); border, opacity
+* **Conditional elements** : `visible` expression on any element or band (zebra rows, badges, stamps)
+* **Fonts**, colors, borders, barcodes (Code39, EAN-13), page / group / report aggregates
+
 ## Expression language
 
 Text elements contain `{expressions}` (`{{` / `}}` give literal braces). No `eval` is used; expressions are parsed by the library.

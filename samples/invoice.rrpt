@@ -1,0 +1,809 @@
+{
+	"version": 1,
+	"title": "Invoice",
+	"dataset": "items",
+	"filter": "",
+	"sort": "",
+	"sampledata": "",
+	"page": {
+		"size": "A4",
+		"orientation": "portrait",
+		"width": 210,
+		"height": 297,
+		"ml": 0,
+		"mt": 0,
+		"mr": 0,
+		"mb": 0
+	},
+	"datasets": [
+		{
+			"name": "items",
+			"fields": [
+				"product",
+				"note",
+				"qty",
+				"price"
+			]
+		}
+	],
+	"params": [
+		{
+			"name": "company",
+			"default": "Ring Systems Ltd.",
+			"description": ""
+		},
+		{
+			"name": "invoiceno",
+			"default": "INV-2026-0142",
+			"description": ""
+		},
+		{
+			"name": "date",
+			"default": "12 March 2026",
+			"description": ""
+		},
+		{
+			"name": "due",
+			"default": "11 April 2026",
+			"description": ""
+		},
+		{
+			"name": "customer",
+			"default": "Nile Software Co.",
+			"description": ""
+		},
+		{
+			"name": "address",
+			"default": "27 Corniche El Nil, Cairo",
+			"description": ""
+		},
+		{
+			"name": "tax",
+			"default": "14",
+			"description": ""
+		},
+		{
+			"name": "status",
+			"default": "paid",
+			"description": ""
+		}
+	],
+	"groups": [],
+	"bands": [
+		{
+			"type": "reportheader",
+			"level": 0,
+			"height": 84,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 1,
+					"type": "image",
+					"x": 0,
+					"y": 0,
+					"w": 210,
+					"h": 50,
+					"source": "images/banner.png",
+					"fit": "cover"
+				},
+				{
+					"id": 2,
+					"type": "image",
+					"x": 15,
+					"y": 10,
+					"w": 24,
+					"h": 24,
+					"source": "images/logo.png",
+					"fit": "keep"
+				},
+				{
+					"id": 3,
+					"type": "text",
+					"x": 43,
+					"y": 11,
+					"w": 100,
+					"h": 10,
+					"text": "{@company}",
+					"fontname": "Georgia",
+					"fontsize": 20,
+					"bold": 1,
+					"color": "#ffffff"
+				},
+				{
+					"id": 4,
+					"type": "text",
+					"x": 43,
+					"y": 22,
+					"w": 100,
+					"h": 6,
+					"text": "Software  -  Consulting  -  Support",
+					"fontsize": 9,
+					"color": "#9fb7c7"
+				},
+				{
+					"id": 5,
+					"type": "shape",
+					"x": 148,
+					"y": 10,
+					"w": 47,
+					"h": 14,
+					"shape": "pill",
+					"fill": "#00c6ff",
+					"fill2": "#0072ff",
+					"gradient": "horizontal",
+					"bordercolor": "",
+					"shadow": 0.80
+				},
+				{
+					"id": 6,
+					"type": "text",
+					"x": 148,
+					"y": 10,
+					"w": 47,
+					"h": 14,
+					"text": "INVOICE",
+					"fontsize": 15,
+					"bold": 1,
+					"color": "#ffffff",
+					"align": "center"
+				},
+				{
+					"id": 7,
+					"type": "text",
+					"x": 120,
+					"y": 30,
+					"w": 75,
+					"h": 6,
+					"text": "{@invoiceno}",
+					"fontsize": 11,
+					"bold": 1,
+					"color": "#ffffff",
+					"align": "right"
+				},
+				{
+					"id": 8,
+					"type": "shape",
+					"x": 15,
+					"y": 40,
+					"w": 86,
+					"h": 38,
+					"shape": "rounded",
+					"radius": 3,
+					"fill": "#ffffff",
+					"bordercolor": "#e0e8ef",
+					"borderwidth": 0.30,
+					"shadow": 1
+				},
+				{
+					"id": 9,
+					"type": "shape",
+					"x": 15,
+					"y": 40,
+					"w": 3,
+					"h": 38,
+					"shape": "rect",
+					"fill": "#00c6ff",
+					"fill2": "#0072ff",
+					"bordercolor": ""
+				},
+				{
+					"id": 10,
+					"type": "text",
+					"x": 22,
+					"y": 43,
+					"w": 70,
+					"h": 5,
+					"text": "BILLED TO",
+					"fontsize": 8,
+					"bold": 1,
+					"color": "#7b8da0"
+				},
+				{
+					"id": 11,
+					"type": "text",
+					"x": 22,
+					"y": 50,
+					"w": 76,
+					"h": 8,
+					"text": "{@customer}",
+					"fontsize": 14,
+					"bold": 1,
+					"color": "#1d2b36"
+				},
+				{
+					"id": 12,
+					"type": "text",
+					"x": 22,
+					"y": 59,
+					"w": 76,
+					"h": 6,
+					"text": "{@address}",
+					"fontsize": 9.50,
+					"color": "#52606d"
+				},
+				{
+					"id": 13,
+					"type": "text",
+					"x": 22,
+					"y": 66,
+					"w": 76,
+					"h": 6,
+					"text": "Payment terms : 30 days",
+					"fontsize": 9.50,
+					"color": "#52606d"
+				},
+				{
+					"id": 14,
+					"type": "shape",
+					"x": 109,
+					"y": 40,
+					"w": 86,
+					"h": 38,
+					"shape": "rounded",
+					"radius": 3,
+					"fill": "#ffffff",
+					"bordercolor": "#e0e8ef",
+					"borderwidth": 0.30,
+					"shadow": 1
+				},
+				{
+					"id": 15,
+					"type": "text",
+					"x": 115,
+					"y": 43,
+					"w": 35,
+					"h": 5,
+					"text": "ISSUED",
+					"fontsize": 8,
+					"bold": 1,
+					"color": "#7b8da0"
+				},
+				{
+					"id": 16,
+					"type": "text",
+					"x": 115,
+					"y": 49,
+					"w": 40,
+					"h": 7,
+					"text": "{@date}",
+					"fontsize": 11,
+					"bold": 1,
+					"color": "#1d2b36"
+				},
+				{
+					"id": 17,
+					"type": "text",
+					"x": 155,
+					"y": 43,
+					"w": 35,
+					"h": 5,
+					"text": "DUE",
+					"fontsize": 8,
+					"bold": 1,
+					"color": "#7b8da0"
+				},
+				{
+					"id": 18,
+					"type": "text",
+					"x": 155,
+					"y": 49,
+					"w": 38,
+					"h": 7,
+					"text": "{@due}",
+					"fontsize": 11,
+					"bold": 1,
+					"color": "#c0392b"
+				},
+				{
+					"id": 19,
+					"type": "text",
+					"x": 115,
+					"y": 59,
+					"w": 35,
+					"h": 5,
+					"text": "ITEMS",
+					"fontsize": 8,
+					"bold": 1,
+					"color": "#7b8da0"
+				},
+				{
+					"id": 20,
+					"type": "text",
+					"x": 115,
+					"y": 65,
+					"w": 40,
+					"h": 7,
+					"text": "{#recordcount}",
+					"fontsize": 11,
+					"bold": 1,
+					"color": "#1d2b36"
+				},
+				{
+					"id": 21,
+					"type": "text",
+					"x": 155,
+					"y": 59,
+					"w": 35,
+					"h": 5,
+					"text": "CURRENCY",
+					"fontsize": 8,
+					"bold": 1,
+					"color": "#7b8da0"
+				},
+				{
+					"id": 22,
+					"type": "text",
+					"x": 155,
+					"y": 65,
+					"w": 38,
+					"h": 7,
+					"text": "USD",
+					"fontsize": 11,
+					"bold": 1,
+					"color": "#1d2b36"
+				}
+			]
+		},
+		{
+			"type": "pageheader",
+			"level": 0,
+			"height": 3,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": []
+		},
+		{
+			"type": "columnheader",
+			"level": 0,
+			"height": 11,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 23,
+					"type": "shape",
+					"x": 15,
+					"y": 1,
+					"w": 180,
+					"h": 9,
+					"shape": "rounded",
+					"radius": 2,
+					"fill": "#263238",
+					"fill2": "#455a64",
+					"gradient": "horizontal",
+					"bordercolor": ""
+				},
+				{
+					"id": 24,
+					"type": "text",
+					"x": 19,
+					"y": 1,
+					"w": 12,
+					"h": 9,
+					"text": "#",
+					"bold": 1,
+					"color": "#ffffff",
+					"fontsize": 9
+				},
+				{
+					"id": 25,
+					"type": "text",
+					"x": 29,
+					"y": 1,
+					"w": 80,
+					"h": 9,
+					"text": "DESCRIPTION",
+					"bold": 1,
+					"color": "#ffffff",
+					"fontsize": 9
+				},
+				{
+					"id": 26,
+					"type": "text",
+					"x": 110,
+					"y": 1,
+					"w": 18,
+					"h": 9,
+					"text": "QTY",
+					"bold": 1,
+					"color": "#ffffff",
+					"fontsize": 9,
+					"align": "right"
+				},
+				{
+					"id": 27,
+					"type": "text",
+					"x": 130,
+					"y": 1,
+					"w": 26,
+					"h": 9,
+					"text": "PRICE",
+					"bold": 1,
+					"color": "#ffffff",
+					"fontsize": 9,
+					"align": "right"
+				},
+				{
+					"id": 28,
+					"type": "text",
+					"x": 160,
+					"y": 1,
+					"w": 31,
+					"h": 9,
+					"text": "AMOUNT",
+					"bold": 1,
+					"color": "#ffffff",
+					"fontsize": 9,
+					"align": "right"
+				}
+			]
+		},
+		{
+			"type": "detail",
+			"level": 0,
+			"height": 11,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 29,
+					"type": "shape",
+					"x": 15,
+					"y": 0,
+					"w": 180,
+					"h": 11,
+					"shape": "rect",
+					"fill": "#f3f7fb",
+					"bordercolor": "",
+					"visible": "#row % 2 = 0"
+				},
+				{
+					"id": 30,
+					"type": "text",
+					"x": 19,
+					"y": 0,
+					"w": 12,
+					"h": 11,
+					"text": "{#row}",
+					"color": "#00a0e0",
+					"bold": 1,
+					"fontsize": 10
+				},
+				{
+					"id": 31,
+					"type": "text",
+					"x": 29,
+					"y": 1,
+					"w": 80,
+					"h": 5.50,
+					"text": "{product}",
+					"bold": 1,
+					"fontsize": 10.50,
+					"color": "#1d2b36"
+				},
+				{
+					"id": 32,
+					"type": "text",
+					"x": 29,
+					"y": 6,
+					"w": 80,
+					"h": 4,
+					"text": "{note}",
+					"fontsize": 8,
+					"color": "#7b8da0"
+				},
+				{
+					"id": 33,
+					"type": "text",
+					"x": 110,
+					"y": 0,
+					"w": 18,
+					"h": 11,
+					"text": "{qty}",
+					"align": "right",
+					"fontsize": 10
+				},
+				{
+					"id": 34,
+					"type": "text",
+					"x": 130,
+					"y": 0,
+					"w": 26,
+					"h": 11,
+					"text": "{price}",
+					"align": "right",
+					"format": "#,##0.00",
+					"fontsize": 10
+				},
+				{
+					"id": 35,
+					"type": "text",
+					"x": 160,
+					"y": 0,
+					"w": 31,
+					"h": 11,
+					"text": "{qty * price}",
+					"align": "right",
+					"format": "#,##0.00",
+					"bold": 1,
+					"fontsize": 10.50
+				},
+				{
+					"id": 36,
+					"type": "line",
+					"x": 15,
+					"y": 10.90,
+					"w": 180,
+					"h": 0,
+					"linecolor": "#e3eaf1",
+					"linewidth": 0.20
+				}
+			]
+		},
+		{
+			"type": "reportfooter",
+			"level": 0,
+			"height": 78,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 37,
+					"type": "shape",
+					"x": 115,
+					"y": 6,
+					"w": 80,
+					"h": 44,
+					"shape": "rounded",
+					"radius": 3,
+					"fill": "#ffffff",
+					"bordercolor": "#e0e8ef",
+					"borderwidth": 0.30,
+					"shadow": 1
+				},
+				{
+					"id": 38,
+					"type": "text",
+					"x": 120,
+					"y": 9,
+					"w": 38,
+					"h": 6,
+					"text": "Subtotal",
+					"color": "#52606d",
+					"fontsize": 10
+				},
+				{
+					"id": 39,
+					"type": "text",
+					"x": 155,
+					"y": 9,
+					"w": 36,
+					"h": 6,
+					"text": "{sum(qty * price)}",
+					"align": "right",
+					"format": "#,##0.00",
+					"fontsize": 10,
+					"bold": 1
+				},
+				{
+					"id": 40,
+					"type": "text",
+					"x": 120,
+					"y": 17,
+					"w": 38,
+					"h": 6,
+					"text": "Tax ({@tax}%)",
+					"color": "#52606d",
+					"fontsize": 10
+				},
+				{
+					"id": 41,
+					"type": "text",
+					"x": 155,
+					"y": 17,
+					"w": 36,
+					"h": 6,
+					"text": "{sum(qty * price) * @tax / 100}",
+					"align": "right",
+					"format": "#,##0.00",
+					"fontsize": 10,
+					"bold": 1
+				},
+				{
+					"id": 42,
+					"type": "line",
+					"x": 120,
+					"y": 26,
+					"w": 71,
+					"h": 0,
+					"linecolor": "#dfe7ef"
+				},
+				{
+					"id": 43,
+					"type": "shape",
+					"x": 119,
+					"y": 29,
+					"w": 72,
+					"h": 17,
+					"shape": "pill",
+					"fill": "#00c6ff",
+					"fill2": "#0072ff",
+					"gradient": "horizontal",
+					"bordercolor": "",
+					"shadow": 0.80
+				},
+				{
+					"id": 44,
+					"type": "text",
+					"x": 126,
+					"y": 29,
+					"w": 28,
+					"h": 17,
+					"text": "TOTAL",
+					"bold": 1,
+					"color": "#d9f1ff",
+					"fontsize": 10
+				},
+				{
+					"id": 45,
+					"type": "text",
+					"x": 150,
+					"y": 29,
+					"w": 36,
+					"h": 17,
+					"text": "{sum(qty * price) * (1 + @tax / 100)}",
+					"align": "right",
+					"format": "$#,##0.00",
+					"bold": 1,
+					"color": "#ffffff",
+					"fontsize": 15
+				},
+				{
+					"id": 46,
+					"type": "text",
+					"x": 15,
+					"y": 6,
+					"w": 90,
+					"h": 6,
+					"text": "NOTES",
+					"fontsize": 8,
+					"bold": 1,
+					"color": "#7b8da0"
+				},
+				{
+					"id": 47,
+					"type": "text",
+					"x": 15,
+					"y": 12,
+					"w": 90,
+					"h": 22,
+					"text": "Thank you for your business. Payment is due within 30 days. Bank transfer details are listed on the back of this page. Late payments may incur a 1.5% monthly fee.",
+					"fontsize": 9,
+					"color": "#52606d",
+					"valign": "top"
+				},
+				{
+					"id": 48,
+					"type": "barcode",
+					"x": 15,
+					"y": 38,
+					"w": 60,
+					"h": 16,
+					"data": "{@invoiceno}",
+					"kind": "code39",
+					"showtext": 1,
+					"fontsize": 7,
+					"color": "#263238"
+				},
+				{
+					"id": 49,
+					"type": "shape",
+					"x": 82,
+					"y": 40,
+					"w": 28,
+					"h": 12,
+					"shape": "rounded",
+					"radius": 2,
+					"fill": "",
+					"bordercolor": "#27ae60",
+					"borderwidth": 0.80,
+					"visible": "@status = 'paid'"
+				},
+				{
+					"id": 50,
+					"type": "text",
+					"x": 82,
+					"y": 40,
+					"w": 28,
+					"h": 12,
+					"text": "PAID",
+					"bold": 1,
+					"fontsize": 16,
+					"color": "#27ae60",
+					"align": "center",
+					"visible": "@status = 'paid'"
+				},
+				{
+					"id": 51,
+					"type": "line",
+					"x": 135,
+					"y": 68,
+					"w": 60,
+					"h": 0,
+					"linecolor": "#9aa8b5",
+					"pen": "dot"
+				},
+				{
+					"id": 52,
+					"type": "text",
+					"x": 135,
+					"y": 69,
+					"w": 60,
+					"h": 5,
+					"text": "Authorized signature",
+					"fontsize": 8,
+					"color": "#7b8da0",
+					"align": "center"
+				}
+			]
+		},
+		{
+			"type": "pagefooter",
+			"level": 0,
+			"height": 14,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 53,
+					"type": "shape",
+					"x": 0,
+					"y": 11,
+					"w": 210,
+					"h": 3,
+					"fill": "#00c6ff",
+					"fill2": "#0072ff",
+					"gradient": "horizontal",
+					"bordercolor": ""
+				},
+				{
+					"id": 54,
+					"type": "text",
+					"x": 15,
+					"y": 3,
+					"w": 120,
+					"h": 6,
+					"text": "{@company}  -  www.ring-lang.net",
+					"fontsize": 8,
+					"color": "#7b8da0"
+				},
+				{
+					"id": 55,
+					"type": "text",
+					"x": 135,
+					"y": 3,
+					"w": 60,
+					"h": 6,
+					"text": "Page {#page} of {#pages}",
+					"fontsize": 8,
+					"color": "#7b8da0",
+					"align": "right"
+				}
+			]
+		}
+	],
+	"nextid": 56
+}
