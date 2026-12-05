@@ -1,0 +1,281 @@
+/*
+**	Project : Ring Report Designer
+**	File    : reportlib/utils.ring
+**	Purpose : General helper functions (numbers, strings, colors, files, JSON)
+*/
+
+load "jsonlib.ring"
+
+# Numbers and Strings
+#-----------------------------------------------------------------------------
+
+func rptU nMM
+	# Millimeters to layout units (integer)
+	return floor( nMM * C_RPT_UNIT + 0.5 )
+
+func rptIsNumeric cStr
+	# True if the string looks like a number (e.g. "12", "-3.5", ".5")
+	cStr = trim(cStr)
+	nLen = len(cStr)
+	if nLen = 0 { return false }
+	nDots = 0
+	nDigits = 0
+	for i = 1 to nLen {
+		c = cStr[i]
+		if isdigit(c) {
+			nDigits++
+		elseif c = "." 
+			nDots++
+			if nDots > 1 { return false }
+		elseif c = "-" or c = "+"
+			if i != 1 { return false }
+		else
+			return false
+		}
+	}
+	return nDigits > 0
+
+func rptNum value
+	# Convert any value to a number (non numeric values become 0)
+	if isnumber(value) { return value }
+	if isstring(value) and rptIsNumeric(value) { return number(trim(value)) }
+	return 0
+
+func rptIsNumberLike value
+	return isnumber(value) or ( isstring(value) and rptIsNumeric(value) )
+
+func rptIsEmpty value
+	# Empty string (comparing numbers with "" is not safe in Ring)
+	return isstring(value) and value = ""
+
+func rptBool value
+	# Convert any value to boolean (0/1)
+	if isnumber(value) { return value != 0 }
+	if isstring(value) {
+		cValue = lower(trim(value))
+		return not ( cValue = "" or cValue = "0" or cValue = "false" or cValue = "no" )
+	}
+	return false
+
+func rptRound nValue, nDecimals
+	nPower = pow(10, nDecimals)
+	if nValue < 0 {
+		return - floor( (-nValue) * nPower + 0.5 ) / nPower
+	}
+	return floor( nValue * nPower + 0.5 ) / nPower
+
+func rptStr value
+	# Convert any value to a string without depending on decimals() setting
+	if isstring(value) { return value }
+	if isnumber(value) { return rptNumberToStr(value) }
+	if islist(value) { return "[list]" }
+	if isobject(value) { return "[object]" }
+	return ""
+
+func rptNumberToStr nValue
+	if nValue = floor(nValue) and fabs(nValue) < 1000000000000000 { return "" + floor(nValue) }
+	return rptFormatNumber(nValue, "0.########")
+
+func rptRepeat cStr, nCount
+	cOut = ""
+	for i = 1 to nCount { cOut += cStr }
+	return cOut
+
+func rptPadLeft cStr, nLen, cChar
+	if len(cStr) >= nLen { return cStr }
+	return rptRepeat(cChar, nLen - len(cStr)) + cStr
+
+func rptPadRight cStr, nLen, cChar
+	if len(cStr) >= nLen { return cStr }
+	return cStr + rptRepeat(cChar, nLen - len(cStr))
+
+func rptMin a, b
+	if a < b { return a }
+	return b
+
+func rptMax a, b
+	if a > b { return a }
+	return b
+
+func rptClamp nValue, nMin, nMax
+	if nValue < nMin { return nMin }
+	if nValue > nMax { return nMax }
+	return nValue
+
+func rptSnap nValue, nGrid
+	# Snap a value to a grid
+	if nGrid <= 0 { return nValue }
+	return floor( nValue / nGrid + 0.5 ) * nGrid
+
+# Colors
+#-----------------------------------------------------------------------------
+# Colors are stored as "#RRGGBB" strings (empty string = transparent/none)
+
+func rptHexDigit c
+	c = lower(c)
+	if isdigit(c) { return ascii(c) - 48 }
+	if ascii(c) >= 97 and ascii(c) <= 102 { return ascii(c) - 87 }
+	return 0
+
+func rptColorToRGB cColor
+	# Return [r,g,b]
+	if len(cColor) != 7 or cColor[1] != "#" { return [0,0,0] }
+	return [
+		rptHexDigit(cColor[2]) * 16 + rptHexDigit(cColor[3]),
+		rptHexDigit(cColor[4]) * 16 + rptHexDigit(cColor[5]),
+		rptHexDigit(cColor[6]) * 16 + rptHexDigit(cColor[7])
+	]
+
+func rptRGBToColor r, g, b
+	return "#" + rptPadLeft(hex(r),2,"0") + rptPadLeft(hex(g),2,"0") + rptPadLeft(hex(b),2,"0")
+
+func rptQColor cColor
+	# Create a qColor object from "#RRGGBB"
+	aRGB = rptColorToRGB(cColor)
+	return new qColor() { setRgb(aRGB[1], aRGB[2], aRGB[3], 255) }
+
+func rptQColorAlpha cColor, nAlpha
+	aRGB = rptColorToRGB(cColor)
+	return new qColor() { setRgb(aRGB[1], aRGB[2], aRGB[3], nAlpha) }
+
+func rptLightenColor cColor, nPercent
+	aRGB = rptColorToRGB(cColor)
+	for i = 1 to 3 {
+		aRGB[i] = floor( aRGB[i] + (255 - aRGB[i]) * nPercent / 100 )
+	}
+	return rptRGBToColor(aRGB[1],aRGB[2],aRGB[3])
+
+# Lists / Hash tables
+#-----------------------------------------------------------------------------
+
+func rptIsHashRow aRow
+	# A hash row is a list of [ "key", value ] pairs
+	if not islist(aRow) or len(aRow) = 0 { return false }
+	aFirst = aRow[1]
+	return islist(aFirst) and len(aFirst) = 2 and isstring(aFirst[1])
+
+func rptHasKey aHash, cKey
+	return find(aHash, cKey, 1) > 0
+
+func rptGet aHash, cKey, defaultValue
+	# Read a value from a hash table (list of pairs) with a default value
+	nPos = find(aHash, cKey, 1)
+	if nPos = 0 { return defaultValue }
+	return aHash[nPos][2]
+
+func rptIndexOf aList, value
+	return find(aList, value)
+
+func rptMergeSort aKeys, aIdx, lDesc
+	# Stable merge sort of the indexes aIdx by the keys in aKeys (aKeys[idx])
+	# Keys can be numbers or strings. Returns the sorted index list
+	nLen = len(aIdx)
+	if nLen < 2 { return aIdx }
+	nMid = floor(nLen / 2)
+	aLeft = []
+	aRight = []
+	for i = 1 to nMid { aLeft + aIdx[i] }
+	for i = nMid + 1 to nLen { aRight + aIdx[i] }
+	aLeft = rptMergeSort(aKeys, aLeft, lDesc)
+	aRight = rptMergeSort(aKeys, aRight, lDesc)
+	aOut = []
+	i = 1
+	j = 1
+	nLeftLen = len(aLeft)
+	nRightLen = len(aRight)
+	while i <= nLeftLen and j <= nRightLen {
+		nCmp = rptCompare(aKeys[aRight[j]], aKeys[aLeft[i]])
+		if lDesc { nCmp = - nCmp }
+		if nCmp < 0 {
+			aOut + aRight[j]
+			j++
+		else
+			aOut + aLeft[i]
+			i++
+		}
+	}
+	while i <= nLeftLen { aOut + aLeft[i]  i++ }
+	while j <= nRightLen { aOut + aRight[j] j++ }
+	return aOut
+
+func rptCompare a, b
+	# Compare two values : numbers numerically, otherwise as text (case insensitive)
+	if rptIsNumberLike(a) and rptIsNumberLike(b) {
+		nA = rptNum(a)
+		nB = rptNum(b)
+		if nA < nB { return -1 }
+		if nA > nB { return 1 }
+		return 0
+	}
+	cA = lower(rptStr(a))
+	cB = lower(rptStr(b))
+	return strcmp(cA, cB)
+
+# Files and JSON
+#-----------------------------------------------------------------------------
+
+func rptFileName cPath
+	# File name without the folder
+	cPath = substr(cPath, "\", "/")
+	nPos = 0
+	for i = len(cPath) to 1 step -1 {
+		if cPath[i] = "/" { nPos = i exit }
+	}
+	return substr(cPath, nPos + 1)
+
+func rptFileDir cPath
+	cPath = substr(cPath, "\", "/")
+	for i = len(cPath) to 1 step -1 {
+		if cPath[i] = "/" { return left(cPath, i - 1) }
+	}
+	return ""
+
+func rptBaseName cPath
+	cName = rptFileName(cPath)
+	for i = len(cName) to 1 step -1 {
+		if cName[i] = "." { return left(cName, i - 1) }
+	}
+	return cName
+
+func rptIsAbsolutePath cPath
+	return len(cPath) > 1 and ( cPath[2] = ":" or left(cPath,1) = "/" or left(cPath,2) = "\\" )
+
+func rptResolvePath cPath, cBaseDir
+	# Resolve a (possibly relative) file path against a base directory
+	cPath = substr(cPath, "\", "/")
+	if cPath = "" or rptIsAbsolutePath(cPath) or cBaseDir = "" { return cPath }
+	return cBaseDir + "/" + cPath
+
+func rptReadText cFile
+	if not fexists(cFile) { return "" }
+	return read(cFile)
+
+func rptWriteText cFile, cText
+	write(cFile, cText)
+
+func rptListToJson aList
+	return list2json(aList)
+
+func rptJsonToList cJson
+	return json2list(cJson)
+
+func rptCurrentDir
+	return substr(currentdir(), "\", "/")
+
+func rptIsLinux
+	return isLinux()
+
+# Error reporting (the engine never shows dialogs - the host decides)
+$cRptLastError = ""
+
+func rptSetError cMsg
+	$cRptLastError = cMsg
+	return false
+
+func rptLastError
+	return $cRptLastError
+
+# split() raises an error for an empty string; this returns an empty list
+func rptSplit cText, cSeparator
+	if len(cText) = 0 { return [] }
+	return split(cText, cSeparator)

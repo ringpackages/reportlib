@@ -1,0 +1,656 @@
+/*
+**	Project : Ring Report Designer
+**	File    : reportlib/generator.ring
+**	Purpose : The report generator - combines the template with the data and
+**		  produces the pages (lists of display items)
+**
+**	Flow : compile() -> prepareRecords() -> runPass() (twice when the report
+**	uses {#pages}) -> pages.
+**
+**	A page is a list of display items in layout units (1/10 mm), relative to
+**	the top-left corner of the page content area :
+**		[ type, x, y, w, h, element index, data ]
+*/
+
+# Display item types
+	C_IT_TEXT    = 1		# data = list of lines
+	C_IT_LINE    = 2
+	C_IT_SHAPE   = 3
+	C_IT_IMAGE   = 4		# data = file name
+	C_IT_BARCODE = 5		# data = text to encode
+
+# Display item fields
+	C_I_TYPE = 1
+	C_I_X    = 2
+	C_I_Y    = 3
+	C_I_W    = 4
+	C_I_H    = 5
+	C_I_EL   = 6
+	C_I_DATA = 7
+
+class ReportGenerator
+
+	oFonts      = NULL
+	aTpl        = []		# template data
+	cBaseDir    = ""		# folder used to resolve relative image paths
+	aDataSets   = []
+	aParams     = []
+	lDesignMode = false		# design mode : raw texts, no data
+
+	# Compiled report
+	aElDefs     = []		# all elements (full property tables + compiled expressions)
+	aBands      = []		# compiled bands
+	oAggs       = NULL
+	oAggsKeep   = NULL
+	oCtxKeep    = NULL
+	oParser     = NULL
+	oCtx        = NULL
+	aGroupAST   = []
+	aSortAST    = []
+	aSortDesc   = []
+	aFilterAST  = []
+	lCompiled   = false
+	lNeedPages  = false
+	lPageAggs   = false
+	nGroups     = 0
+	nMainDS     = 0
+	aOrder      = []
+
+	# Page geometry (layout units)
+	nPageW = 0
+	nPageH = 0
+	nContentW = 0
+	nContentH = 0
+	nMarginL = 0
+	nMarginT = 0
+
+	# Generation state
+	aPages      = []
+	aPageItems  = []
+	nY          = 0
+	nBottom     = 0
+	nBodyStart  = 0
+	nPageNo     = 0
+	nFooterH    = 0
+	aDupLast    = []
+
+	func init oFontsObject
+		oFonts = ref(oFontsObject)
+
+	func setTemplate aTemplateData, cDir
+		aTpl = aTemplateData
+		cBaseDir = cDir
+		lCompiled = false
+
+	func setData aDS, aPar
+		aDataSets = aDS
+		aParams = aPar
+
+	# Compile : parse expressions, resolve fonts, convert units
+	#--------------------------------------------------------------------------
+
+	func compile
+		aElDefs = []
+		aDupLast = []
+		aBands = []
+		oAggs = new ReportAggregates
+		oAggsKeep = ref(oAggs)		# extra reference : the object is shared, not copied
+		oParser = new ReportExprParser(oAggs)
+		lNeedPages = false
+		nGroups = len(aTpl[:groups])
+		aPageInfo = aTpl[:page]
+		nPageW = rptU(aPageInfo[:width])
+		nPageH = rptU(aPageInfo[:height])
+		nMarginL = rptU(aPageInfo[:ml])
+		nMarginT = rptU(aPageInfo[:mt])
+		nContentW = nPageW - nMarginL - rptU(aPageInfo[:mr])
+		nContentH = nPageH - nMarginT - rptU(aPageInfo[:mb])
+
+		aGroupAST = []
+		for aGroup in aTpl[:groups] {
+			aGroupAST + oParser.parse(aGroup[:expr], C_SCOPE_REPORT, 0)
+		}
+		aFilterAST = []
+		if trim(aTpl[:filter]) != "" {
+			aFilterAST = oParser.parse(aTpl[:filter], C_SCOPE_REPORT, 0)
+		}
+		compileSort(aTpl[:sort])
+
+		nFooterH = 0
+		for aBand in aTpl[:bands] {
+			aCB = compileBand(aBand)
+			aBands + aCB
+			if aCB[:type] = C_BAND_PAGEFOOTER { nFooterH = aCB[:h] }
+		}
+		lPageAggs = false
+		for i = 1 to oAggs.count() {
+			if oAggs.aScope[i] = C_SCOPE_PAGE { lPageAggs = true }
+		}
+		lCompiled = true
+
+	func compileSort cSort
+		aSortAST = []
+		aSortDesc = []
+		for cPart in rptSplit(cSort, ",") {
+			cPart = trim(cPart)
+			if cPart = "" { loop }
+			lDesc = false
+			cLower = lower(cPart)
+			if right(cLower, 5) = " desc" {
+				lDesc = true
+				cPart = trim(left(cPart, len(cPart) - 5))
+			elseif right(cLower, 4) = " asc"
+				cPart = trim(left(cPart, len(cPart) - 4))
+			}
+			aSortAST + oParser.parse(cPart, C_SCOPE_REPORT, 0)
+			aSortDesc + lDesc
+		}
+
+	func compileBand aBand
+		cType = aBand[:type]
+		nLevel = rptGet(aBand, "level", 0)
+		nScope = C_SCOPE_REPORT
+		nScopeLevel = 0
+		switch cType {
+			case C_BAND_PAGEHEADER	nScope = C_SCOPE_PAGE
+			case C_BAND_PAGEFOOTER	nScope = C_SCOPE_PAGE
+			case C_BAND_GROUPHEADER
+				nScope = C_SCOPE_GROUP
+				nScopeLevel = nLevel
+			case C_BAND_GROUPFOOTER
+				nScope = C_SCOPE_GROUP
+				nScopeLevel = nLevel
+			case C_BAND_DETAIL
+				if nGroups > 0 {
+					nScope = C_SCOPE_GROUP
+					nScopeLevel = nGroups
+				}
+		}
+		aVisible = []
+		cVisible = rptGet(aBand, "visible", "")
+		if trim(cVisible) != "" { aVisible = oParser.parse(cVisible, nScope, nScopeLevel) }
+		cSource = trim(rptGet(aBand, "source", ""))
+		aSource = []
+		if cSource != "" { aSource = oParser.parse(cSource, C_SCOPE_REPORT, 0) }
+		cFilter = trim(rptGet(aBand, "filter", ""))
+		aFilter = []
+		if cFilter != "" { aFilter = oParser.parse(cFilter, nScope, nScopeLevel) }
+		aEls = []
+		for aEl in aBand[:elements] {
+			aEls + compileElement(aEl, nScope, nScopeLevel)
+		}
+		return [
+			[ :type, cType ], [ :level, nLevel ],
+			[ :h, rptU(aBand[:height]) ],
+			[ :newpage, rptGet(aBand, "newpage", 0) ],
+			[ :visible, aVisible ], [ :source, cSource ], [ :sourceast, aSource ],
+			[ :filter, aFilter ], [ :els, aEls ]
+		]
+
+	func compileParts cText, nScope, nLevel
+		# Text with {expression} placeholders -> [ [0,"literal"], [1,AST] ... ]
+		if lower(cText) != substr(lower(cText), "#pages", "") { lNeedPages = true }
+		aParts = []
+		nLen = len(cText)
+		cLit = ""
+		i = 1
+		while i <= nLen {
+			c = cText[i]
+			if c = "{" {
+				if i < nLen and cText[i+1] = "{" {
+					cLit += "{"
+					i += 2
+					loop
+				}
+				nDepth = 1
+				cQuote = ""
+				j = i + 1
+				while j <= nLen {
+					cj = cText[j]
+					if cQuote != "" {
+						if cj = cQuote { cQuote = "" }
+					elseif cj = '"' or cj = "'"
+						cQuote = cj
+					elseif cj = "{"
+						nDepth++
+					elseif cj = "}"
+						nDepth--
+						if nDepth = 0 { exit }
+					}
+					j++
+				}
+				if nDepth != 0 {	# missing } : keep as text
+					cLit += substr(cText, i)
+					i = nLen + 1
+					loop
+				}
+				if cLit != "" { aParts + [ 0, cLit ] cLit = "" }
+				aParts + [ 1, oParser.parse(substr(cText, i + 1, j - i - 1), nScope, nLevel) ]
+				i = j + 1
+			elseif c = "}" and i < nLen and cText[i+1] = "}"
+				cLit += "}"
+				i += 2
+			else
+				cLit += c
+				i++
+			}
+		}
+		if cLit != "" { aParts + [ 0, cLit ] }
+		return aParts
+
+	func compileElement aEl, nScope, nLevel
+		cType = aEl[:type]
+		aDef = rptMergeLists(rptElementDefaults(cType), aEl)
+		aDef[:ux] = rptU(aDef[:x])
+		aDef[:uy] = rptU(aDef[:y])
+		aDef[:uw] = rptU(aDef[:w])
+		aDef[:uh] = rptU(aDef[:h])
+		aDef[:vis] = []
+		if trim(aDef[:visible]) != "" and not lDesignMode {
+			aDef[:vis] = oParser.parse(aDef[:visible], nScope, nLevel)
+		}
+		switch cType {
+			case C_EL_TEXT
+				aDef[:parts] = compileParts(aDef[:text], nScope, nLevel)
+				aDef[:font] = oFonts.fontIndex(aDef[:fontname], rptFontPx(aDef[:fontsize]),
+						aDef[:bold], aDef[:italic], aDef[:underline])
+				aDef[:padu] = rptU(aDef[:padding])
+				aDef[:bwu] = rptMax(1, rptU(aDef[:borderwidth]))
+				aDef[:border] = upper(aDef[:border])
+			case C_EL_IMAGE
+				aDef[:parts] = compileParts(aDef[:source], nScope, nLevel)
+				aDef[:bwu] = rptMax(1, rptU(aDef[:borderwidth]))
+				aDef[:border] = upper(aDef[:border])
+			case C_EL_BARCODE
+				aDef[:parts] = compileParts(aDef[:data], nScope, nLevel)
+				aDef[:font] = oFonts.fontIndex(aDef[:fontname], rptFontPx(aDef[:fontsize]), 0, 0, 0)
+			case C_EL_LINE
+				aDef[:lwu] = rptMax(1, rptU(aDef[:linewidth]))
+			case C_EL_SHAPE
+				aDef[:bwu] = rptMax(1, rptU(aDef[:borderwidth]))
+				aDef[:ru] = rptU(aDef[:radius])
+		}
+		aElDefs + aDef
+		aDupLast + ""
+		return len(aElDefs)
+
+	# Records : filter + sort
+	#--------------------------------------------------------------------------
+
+	func findMainDataSet
+		cName = aTpl[:dataset]
+		if cName != "" { return oCtx.dataSetIndex(cName) }
+		if len(aDataSets) = 1 { return 1 }
+		return 0
+
+	func prepareRecords
+		aOrder = []
+		nMainDS = findMainDataSet()
+		oCtx.clearFrames()
+		if nMainDS = 0 { return }
+		nCount = len(aDataSets[nMainDS][:rows])
+		nKeys = nGroups + len(aSortAST)
+		aKeyLists = []
+		for k = 1 to nKeys { aKeyLists + [] }
+		oCtx.pushFrame(nMainDS, 1)
+		oCtx.lGrand = false
+		for i = 1 to nCount {
+			oCtx.setRow(i)
+			if len(aFilterAST) > 0 and not rptBool(rptEval(aFilterAST, oCtx)) {
+				loop
+			}
+			aOrder + i
+			for g = 1 to nGroups {
+				aKeyLists[g] + rptEval(aGroupAST[g], oCtx)
+			}
+			for s = 1 to len(aSortAST) {
+				aKeyLists[nGroups + s] + rptEval(aSortAST[s], oCtx)
+			}
+		}
+		# Stable sort : from the least important key to the most important one
+		if nKeys > 0 and len(aOrder) > 1 {
+			aPos = []
+			for i = 1 to len(aOrder) { aPos + i }
+			for k = nKeys to 1 step -1 {
+				lDesc = false
+				if k > nGroups { lDesc = aSortDesc[k - nGroups] }
+				aPos = rptMergeSort(aKeyLists[k], aPos, lDesc)
+			}
+			aNewOrder = []
+			for p in aPos { aNewOrder + aOrder[p] }
+			aOrder = aNewOrder
+		}
+		oCtx.popFrame()
+
+	# Generate
+	#--------------------------------------------------------------------------
+
+	func generate
+		# Returns the number of pages
+		aPages = []
+		if not lCompiled { compile() }
+		oCtx = new ReportContext(aDataSets, aParams, oAggs)
+		oCtxKeep = ref(oCtx)
+		oCtx.cTitle = aTpl[:title]
+		prepareRecords()
+		oCtx.nRecords = len(aOrder)
+		# Grand totals (used by the header bands)
+		oAggs.resetAll()
+		oAggs.resetTotals()
+		if oAggs.hasAny() and nMainDS > 0 {
+			oCtx.pushFrame(nMainDS, 1)
+			for nRow in aOrder {
+				oCtx.setRow(nRow)
+				oAggs.accumulate(oCtx, C_SCOPE_REPORT, true)
+			}
+			oCtx.popFrame()
+		}
+		if lNeedPages {
+			runPass()
+			oCtx.nPages = len(aPages)
+		}
+		runPass()
+		return len(aPages)
+
+	func runPass
+		aPages = []
+		oAggs.resetAll()
+		oCtx.clearFrames()
+		oCtx.nRow = 0
+		oCtx.nGroupRow = 0
+		oCtx.nPage = 1
+		for i = 1 to len(aDupLast) { aDupLast[i] = "" }
+		nPageNo = 0
+		beginPage(true)
+		nRecords = len(aOrder)
+		aPrevKeys = []
+		if nMainDS > 0 { oCtx.pushFrame(nMainDS, 1) }
+		for k = 1 to nRecords {
+			nRow = aOrder[k]
+			oCtx.nRow = k
+			oCtx.setRow(nRow)
+			aKeys = []
+			for g = 1 to nGroups { aKeys + rptEval(aGroupAST[g], oCtx) }
+			nChange = 0
+			if k = 1 {
+				if nGroups > 0 { nChange = 1 }
+			else
+				for g = 1 to nGroups {
+					if rptCompare(aKeys[g], aPrevKeys[g]) != 0 { nChange = g exit }
+				}
+			}
+			if k > 1 and nChange > 0 {
+				oCtx.setRow(aOrder[k-1])
+				for g = nGroups to nChange step -1 { printGroupBand(C_BAND_GROUPFOOTER, g, false) }
+				oCtx.setRow(nRow)
+			}
+			if nChange > 0 {
+				for g = nChange to nGroups {
+					oAggs.reset(C_SCOPE_GROUP, g)
+					oCtx.nGroupRow = 0
+				}
+				for g = nChange to nGroups { printGroupBand(C_BAND_GROUPHEADER, g, k = 1) }
+			}
+			oCtx.nGroupRow++
+			aPrevKeys = aKeys
+			oAggs.accumulate(oCtx, C_SCOPE_REPORT, false)
+			oAggs.accumulate(oCtx, C_SCOPE_GROUP, false)
+			printDetail()
+			if lPageAggs { oAggs.accumulate(oCtx, C_SCOPE_PAGE, false) }
+		}
+		if nRecords > 0 {
+			oCtx.setRow(aOrder[nRecords])
+			for g = nGroups to 1 step -1 { printGroupBand(C_BAND_GROUPFOOTER, g, false) }
+		}
+		if nMainDS > 0 { oCtx.popFrame() }
+		oCtx.clearFrames()
+		printReportFooter()
+		finishPage()
+
+	# Pages and bands
+	#--------------------------------------------------------------------------
+
+	func findBandIndex cType, nLevel
+		for i = 1 to len(aBands) {
+			if aBands[i][:type] = cType and aBands[i][:level] = nLevel and aBands[i][:source] = "" {
+				return i
+			}
+		}
+		return 0
+
+	func beginPage lFirst
+		nPageNo++
+		oCtx.nPage = nPageNo
+		aPageItems = []
+		nY = 0
+		nBottom = nContentH - nFooterH
+		oAggs.reset(C_SCOPE_PAGE, 0)
+		if lFirst { printSimpleBand(C_BAND_REPORTHEADER) }
+		printSimpleBand(C_BAND_PAGEHEADER)
+		printSimpleBand(C_BAND_COLUMNHEADER)
+		nBodyStart = nY
+
+	func finishPage
+		nIdx = findBandIndex(C_BAND_PAGEFOOTER, 0)
+		if nIdx > 0 {
+			oCtx.lGrand = false
+			aEval = evalBand(aBands[nIdx])
+			if aEval[1] > 0 {
+				placeBand(aEval, nContentH - aEval[1])
+			}
+		}
+		aPages + aPageItems
+
+	func pageBreak
+		finishPage()
+		beginPage(false)
+
+	func ensureSpace nHeight
+		# Start a new page if the height does not fit. Returns true if a new page started
+		if nY + nHeight <= nBottom or nY <= nBodyStart { return false }
+		pageBreak()
+		return true
+
+	func placeBand aEval, nTop
+		for aItem in aEval[2] {
+			aItem[C_I_Y] += nTop
+			aPageItems + aItem
+		}
+
+	func printSimpleBand cType
+		nIdx = findBandIndex(cType, 0)
+		if nIdx = 0 { return }
+		oCtx.lGrand = ( cType != C_BAND_PAGEFOOTER )
+		aEval = evalBand(aBands[nIdx])
+		oCtx.lGrand = false
+		placeBand(aEval, nY)
+		nY += aEval[1]
+
+	func printGroupBand cType, nLevel, lFirstRecord
+		nIdx = findBandIndex(cType, nLevel)
+		if nIdx = 0 { return }
+		aB = aBands[nIdx]
+		if cType = C_BAND_GROUPHEADER {
+			oCtx.lGrand = true
+			if nLevel <= len(aTpl[:groups]) and rptGet(aTpl[:groups][nLevel], "newpage", 0) and
+			   not lFirstRecord and nY > nBodyStart {
+				pageBreak()
+			}
+		}
+		aEval = evalBand(aB)
+		oCtx.lGrand = false
+		if aEval[1] = 0 { return }
+		nNeed = aEval[1]
+		if cType = C_BAND_GROUPHEADER {
+			# Keep the group header together with its first detail
+			nDetail = findBandIndex(C_BAND_DETAIL, 0)
+			if nDetail > 0 { nNeed += aBands[nDetail][:h] }
+		}
+		if ensureSpace(nNeed) {
+			oCtx.lGrand = ( cType = C_BAND_GROUPHEADER )
+			aEval = evalBand(aB)
+			oCtx.lGrand = false
+		}
+		placeBand(aEval, nY)
+		nY += aEval[1]
+
+	func printDetail
+		nIdx = findBandIndex(C_BAND_DETAIL, 0)
+		if nIdx > 0 { printBodyBand(aBands[nIdx]) }
+		# Child detail bands (master/detail)
+		for aB in aBands {
+			if aB[:type] = C_BAND_DETAIL and aB[:source] != "" { printChildBand(aB) }
+		}
+
+	func printBodyBand aB
+		aEval = evalBand(aB)
+		if aEval[1] = 0 { return }
+		if aB[:newpage] and nY > nBodyStart {
+			pageBreak()
+			aEval = evalBand(aB)
+		elseif ensureSpace(aEval[1])
+			aEval = evalBand(aB)
+		}
+		placeBand(aEval, nY)
+		nY += aEval[1]
+
+	func printChildBand aB
+		nDS = oCtx.dataSetIndex(aB[:source])
+		lTemp = false
+		if nDS = 0 {
+			value = rptEval(aB[:sourceast], oCtx)
+			if islist(value) {
+				nDS = oCtx.addDataSet(rptMakeDataSet("", value, []))
+				lTemp = true
+			}
+		}
+		if nDS = 0 { return }
+		nRows = len(oCtx.aDataSets[nDS][:rows])
+		oCtx.pushFrame(nDS, 0)
+		for r = 1 to nRows {
+			oCtx.setRow(r)
+			if len(aB[:filter]) > 0 and not rptBool(rptEval(aB[:filter], oCtx)) { loop }
+			printBodyBand(aB)
+		}
+		oCtx.popFrame()
+		if lTemp { oCtx.removeLastDataSet() }
+
+	func printReportFooter
+		nIdx = findBandIndex(C_BAND_REPORTFOOTER, 0)
+		if nIdx = 0 { return }
+		oCtx.lGrand = false
+		aB = aBands[nIdx]
+		aEval = evalBand(aB)
+		if aEval[1] = 0 { return }
+		if aB[:newpage] and nY > nBodyStart {
+			pageBreak()
+			aEval = evalBand(aB)
+		elseif ensureSpace(aEval[1])
+			aEval = evalBand(aB)
+		}
+		placeBand(aEval, nY)
+		nY += aEval[1]
+
+	# Band / element evaluation
+	#--------------------------------------------------------------------------
+
+	func evalBand aB
+		# Returns [ height, items ]  (items relative to the band top)
+		if len(aB[:visible]) > 0 and not lDesignMode {
+			if not rptBool(rptEval(aB[:visible], oCtx)) { return [ 0, [] ] }
+		}
+		nHeight = aB[:h]
+		aItems = []
+		aGrown = []
+		for nEl in aB[:els] {
+			aItem = evalElement(nEl)
+			if len(aItem) = 0 { loop }
+			aItems + aItem
+			if aElDefs[nEl][:type] = C_EL_TEXT and aElDefs[nEl][:grow] {
+				if aItem[C_I_Y] + aItem[C_I_H] > nHeight { nHeight = aItem[C_I_Y] + aItem[C_I_H] }
+			}
+		}
+		for i = 1 to len(aItems) {
+			if aElDefs[aItems[i][C_I_EL]][:stretch] {
+				aItems[i][C_I_H] = nHeight - aItems[i][C_I_Y]
+			}
+		}
+		return [ nHeight, aItems ]
+
+	func evalParts aParts, cFormat
+		nParts = len(aParts)
+		if nParts = 1 and aParts[1][1] = 1 {
+			value = rptEval(aParts[1][2], oCtx)
+			if cFormat != "" { return rptFormat(value, cFormat) }
+			return rptStr(value)
+		}
+		cOut = ""
+		for aPart in aParts {
+			if aPart[1] = 0 {
+				cOut += aPart[2]
+			else
+				cOut += rptStr( rptEval(aPart[2], oCtx) )
+			}
+		}
+		return cOut
+
+	func evalElement nEl
+		# Returns the display item or [] when the element is not visible
+		cType = aElDefs[nEl][:type]
+		if len(aElDefs[nEl][:vis]) > 0 {
+			if not rptBool(rptEval(aElDefs[nEl][:vis], oCtx)) { return [] }
+		}
+		nX = aElDefs[nEl][:ux]
+		nYpos = aElDefs[nEl][:uy]
+		nW = aElDefs[nEl][:uw]
+		nH = aElDefs[nEl][:uh]
+		switch cType {
+			case C_EL_TEXT
+				if lDesignMode {
+					cText = aElDefs[nEl][:text]
+				else
+					cText = evalParts(aElDefs[nEl][:parts], aElDefs[nEl][:format])
+					if aElDefs[nEl][:hidedup] {
+						if cText = aDupLast[nEl] { cText = "" else aDupLast[nEl] = cText }
+					}
+				}
+				nPad = aElDefs[nEl][:padu]
+				nInner = nW - 2 * nPad
+				if substr(aElDefs[nEl][:border], "L") > 0 { nInner -= aElDefs[nEl][:bwu] }
+				if substr(aElDefs[nEl][:border], "R") > 0 { nInner -= aElDefs[nEl][:bwu] }
+				aLines = oFonts.wrap(aElDefs[nEl][:font], cText, rptMax(nInner, 1), aElDefs[nEl][:wrap])
+				if aElDefs[nEl][:grow] and not lDesignMode {
+					nNeed = len(aLines) * oFonts.lineHeight(aElDefs[nEl][:font]) + 2 * nPad
+					if nNeed > nH { nH = nNeed }
+				}
+				return [ C_IT_TEXT, nX, nYpos, nW, nH, nEl, aLines ]
+			case C_EL_LINE
+				return [ C_IT_LINE, nX, nYpos, nW, nH, nEl, "" ]
+			case C_EL_SHAPE
+				return [ C_IT_SHAPE, nX, nYpos, nW, nH, nEl, "" ]
+			case C_EL_IMAGE
+				if lDesignMode { cPath = aElDefs[nEl][:source] else cPath = evalParts(aElDefs[nEl][:parts], "") }
+				return [ C_IT_IMAGE, nX, nYpos, nW, nH, nEl, rptResolvePath(cPath, cBaseDir) ]
+			case C_EL_BARCODE
+				if lDesignMode { cData = aElDefs[nEl][:data] else cData = evalParts(aElDefs[nEl][:parts], "") }
+				return [ C_IT_BARCODE, nX, nYpos, nW, nH, nEl, cData ]
+		}
+		return []
+
+	# Design mode : items of one band with raw texts (used by the designer canvas)
+	#--------------------------------------------------------------------------
+
+	func designBandItems nBand
+		return designBand(nBand)[2]
+
+	func designBand nBand
+		if not lCompiled { return [ 0, [] ] }
+		oCtx = new ReportContext([], [], oAggs)
+		oCtxKeep = ref(oCtx)
+		return evalBand(aBands[nBand])
+
+	func pageCount
+		return len(aPages)
+
+	func pageItems nPage
+		return aPages[nPage]

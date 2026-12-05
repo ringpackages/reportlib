@@ -1,0 +1,336 @@
+{
+	"version": 1,
+	"title": "Employees by City",
+	"dataset": "employees",
+	"filter": "",
+	"sort": "",
+	"sampledata": "",
+	"page": {
+		"size": "A4",
+		"orientation": "portrait",
+		"width": 210,
+		"height": 297,
+		"ml": 15,
+		"mt": 15,
+		"mr": 15,
+		"mb": 15
+	},
+	"datasets": [
+		{
+			"name": "employees",
+			"fields": [
+				"name",
+				"department",
+				"age",
+				"salary",
+				"city"
+			]
+		}
+	],
+	"params": [],
+	"groups": [
+		{
+			"name": "city",
+			"expr": "city",
+			"newpage": 0
+		}
+	],
+	"bands": [
+		{
+			"type": "reportheader",
+			"level": 0,
+			"height": 22,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 1,
+					"type": "text",
+					"x": 0,
+					"y": 2,
+					"w": 180,
+					"h": 12,
+					"text": "Employees by City",
+					"fontsize": 20,
+					"bold": 1,
+					"align": "center"
+				},
+				{
+					"id": 5,
+					"type": "text",
+					"x": 0,
+					"y": 12,
+					"w": 180,
+					"h": 6,
+					"text": "Printed on {#date} - {#recordcount} employees",
+					"align": "center",
+					"color": "#607d8b"
+				}
+			]
+		},
+		{
+			"type": "pageheader",
+			"level": 0,
+			"height": 8,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": []
+		},
+		{
+			"type": "columnheader",
+			"level": 0,
+			"height": 8,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 6,
+					"type": "text",
+					"x": 0,
+					"y": 0,
+					"w": 60,
+					"h": 7,
+					"text": "Name",
+					"bold": 1,
+					"align": "left",
+					"fill": "#37474f",
+					"color": "#ffffff"
+				},
+				{
+					"id": 7,
+					"type": "text",
+					"x": 60,
+					"y": 0,
+					"w": 45,
+					"h": 7,
+					"text": "Department",
+					"bold": 1,
+					"align": "left",
+					"fill": "#37474f",
+					"color": "#ffffff"
+				},
+				{
+					"id": 8,
+					"type": "text",
+					"x": 105,
+					"y": 0,
+					"w": 20,
+					"h": 7,
+					"text": "Age",
+					"bold": 1,
+					"align": "right",
+					"fill": "#37474f",
+					"color": "#ffffff"
+				},
+				{
+					"id": 9,
+					"type": "text",
+					"x": 125,
+					"y": 0,
+					"w": 45,
+					"h": 7,
+					"text": "Salary",
+					"bold": 1,
+					"align": "right",
+					"fill": "#37474f",
+					"color": "#ffffff"
+				}
+			]
+		},
+		{
+			"type": "groupheader",
+			"level": 1,
+			"height": 8,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 10,
+					"type": "text",
+					"x": 0,
+					"y": 1,
+					"w": 170,
+					"h": 7,
+					"text": "City : {city}",
+					"bold": 1,
+					"fill": "#dde6f0"
+				}
+			]
+		},
+		{
+			"type": "detail",
+			"level": 0,
+			"height": 7,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 11,
+					"type": "text",
+					"x": 0,
+					"y": 0,
+					"w": 60,
+					"h": 6,
+					"text": "{name}"
+				},
+				{
+					"id": 12,
+					"type": "text",
+					"x": 60,
+					"y": 0,
+					"w": 45,
+					"h": 6,
+					"text": "{department}"
+				},
+				{
+					"id": 13,
+					"type": "text",
+					"x": 105,
+					"y": 0,
+					"w": 20,
+					"h": 6,
+					"text": "{age}",
+					"align": "right"
+				},
+				{
+					"id": 14,
+					"type": "text",
+					"x": 125,
+					"y": 0,
+					"w": 45,
+					"h": 6,
+					"text": "{salary}",
+					"format": "#,##0.00",
+					"align": "right"
+				}
+			]
+		},
+		{
+			"type": "groupfooter",
+			"level": 1,
+			"height": 8,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 15,
+					"type": "line",
+					"x": 60,
+					"y": 0,
+					"w": 110,
+					"h": 0
+				},
+				{
+					"id": 16,
+					"type": "text",
+					"x": 0,
+					"y": 1,
+					"w": 125,
+					"h": 6,
+					"text": "{city} : {count()} employees, average age {round(avg(age),1)}",
+					"italic": 1
+				},
+				{
+					"id": 17,
+					"type": "text",
+					"x": 125,
+					"y": 1,
+					"w": 45,
+					"h": 6,
+					"text": "{sum(salary)}",
+					"format": "#,##0.00",
+					"align": "right",
+					"bold": 1
+				}
+			]
+		},
+		{
+			"type": "reportfooter",
+			"level": 0,
+			"height": 12,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 18,
+					"type": "text",
+					"x": 0,
+					"y": 3,
+					"w": 125,
+					"h": 7,
+					"text": "Grand total",
+					"bold": 1,
+					"size": 12
+				},
+				{
+					"id": 19,
+					"type": "text",
+					"x": 125,
+					"y": 3,
+					"w": 45,
+					"h": 7,
+					"text": "{sum(salary)}",
+					"format": "#,##0.00",
+					"align": "right",
+					"bold": 1,
+					"size": 12
+				}
+			]
+		},
+		{
+			"type": "pagefooter",
+			"level": 0,
+			"height": 10,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 2,
+					"type": "line",
+					"x": 0,
+					"y": 0,
+					"w": 180,
+					"h": 0
+				},
+				{
+					"id": 3,
+					"type": "text",
+					"x": 0,
+					"y": 2,
+					"w": 60,
+					"h": 6,
+					"text": "{#date}",
+					"fontsize": 8
+				},
+				{
+					"id": 4,
+					"type": "text",
+					"x": 120,
+					"y": 2,
+					"w": 60,
+					"h": 6,
+					"text": "Page {#page} of {#pages}",
+					"fontsize": 8,
+					"align": "right"
+				}
+			]
+		}
+	],
+	"nextid": 20
+}
