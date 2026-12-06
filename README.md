@@ -48,15 +48,15 @@ Run them from the `samples` folder:
 cd samples
 ring employees_report.ring          # 2D list + groups + aggregates
 ring orders_report.ring             # hash tables + master/detail
-ring showcase.ring invoice          # branded invoice: banner, logo, cards, barcode, PAID stamp
-ring showcase.ring catalog          # landscape catalog: KPI tiles, product images, data bars, groups
-ring showcase.ring directory        # staff cards: circular avatars, department badges, salary bars
-ring showcase.ring dashboard        # KPI tiles + bar, stacked bar, area, donut, pie and hbar charts
-ring showcase.ring salesmatrix     # two heat-map cross-tabs + donut chart
-ring showcase.ring gradebook       # groups with own page numbers, conditional colors, progress bars
-ring showcase.ring stock           # cover page, low-stock rules, showdetail parameter, closing cross-tab
-ring showcase.ring certificate     # one landscape page per record, rich text, rotated seal, QR code
-ring showcase.ring invoice --pdf    # export to PDF instead of opening the preview
+ring invoice_report.ring          # branded invoice: banner, logo, cards, barcode, PAID stamp
+ring catalog_report.ring          # landscape catalog: KPI tiles, product images, data bars, groups
+ring directory_report.ring        # staff cards: circular avatars, department badges, salary bars
+ring dashboard_report.ring        # KPI tiles + bar, stacked bar, area, donut, pie and hbar charts
+ring salesmatrix_report.ring      # two heat-map cross-tabs + donut chart
+ring gradebook_report.ring        # groups with own page numbers, conditional colors, progress bars
+ring stock_report.ring            # cover page, low-stock rules, showdetail parameter, closing cross-tab
+ring certificate_report.ring      # one landscape page per record, rich text, rotated seal, QR code
+ring invoice_report.ring --pdf    # any of them: export to PDF instead of opening the preview
 ```
 
 `make_assets.ring` draws the sample images (`images/`); `make_templates.ring` and `make_advanced.ring` rebuild the `.rrpt` files.
