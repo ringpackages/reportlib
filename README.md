@@ -7,6 +7,34 @@ ReportLib is a report engine and a visual report designer for the [Ring](https:/
 * **Data** - plain Ring lists: 2D lists, lists of hash tables (lists of `[key,value]` pairs), nested lists for master/detail
 * **Report** - a Ring list (page, data sets, groups, bands, elements). It can be written inline in your code and given to `Report.setTemplate()`, or kept in a `.rrpt` file (the same list as text), so the visual designer and the report files are optional (`samples/UsingReportLib/inline_report.ring`)
 
+## Screenshots
+
+The designer, with an invoice report open (bands, canvas, data tree, property grid and report structure) :
+
+<p align="center"><img src="docs/html/img/shots/designer-invoice.png" alt="The report designer with the invoice sample" width="900"></p>
+
+Reports made with ReportLib (the samples in `samples/UsingReportLib/`, printed to PDF, PNG or HTML) :
+
+<table>
+<tr>
+<td align="center"><img src="docs/html/img/shots/sample-dashboard_report.png" alt="Sales dashboard with charts" width="440"><br>Dashboard : charts and KPI tiles</td>
+<td align="center"><img src="docs/html/img/shots/sample-invoice_report.png" alt="Invoice with QR code and barcode" width="440"><br>Invoice : QR code, barcode, stamp</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/html/img/shots/sample-gradebook_report.png" alt="Gradebook with groups, conditional colors and progress bars" width="440"><br>Gradebook : groups, conditional colors, progress bars</td>
+<td align="center"><img src="docs/html/img/shots/sample-salesmatrix_report.png" alt="Cross-tab sales matrix" width="440"><br>Cross-tabs with a heat map, and a chart</td>
+</tr>
+</table>
+
+Arabic and right-to-left reports (see *Arabic and right-to-left reports* below) :
+
+<table>
+<tr>
+<td align="center"><img src="docs/html/img/shots/arabic-ar_invoice_report.png" alt="Arabic invoice" width="440"><br>Arabic invoice</td>
+<td align="center"><img src="docs/html/img/shots/arabic-ar_certificate_report.png" alt="Arabic certificate" width="440"><br>Arabic certificate</td>
+</tr>
+</table>
+
 ## Install with RingPM
 
 ReportLib is published in ringpackages, the package registry of RingPM, the Ring package manager. Install it from there with one command :
