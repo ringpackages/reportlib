@@ -10,7 +10,7 @@ Text elements contain `{expressions}`; `{{` and `}}` print literal braces. The e
 | Fields | `{name}`, `{[Unit Price]}`, `{master.id}`, `{orders.number}` |
 | Parameters | `{@company}` |
 | System variables | `{#page}` `{#pages}` `{#sheet}` `{#sheets}` `{#row}` `{#grouprow}` `{#recordcount}` `{#date}` `{#time}` `{#now}` `{#title}` |
-| Operators | `+ - * / % ^ & = <> < > <= >= and or not` |
+| Operators | `+ - * / % ^ & = != < > <= >= and or not` |
 | Aggregates | `sum(x)` `count()` `avg(x)` `min(x)` `max(x)` `first(x)` `last(x)` |
 | Functions | `iif(c,a,b)` `format(v,pattern)` `upper` `lower` `left` `right` `mid` `round`, date functions, `roman` `romanlower` `alpha` |
 

@@ -236,7 +236,7 @@ Text elements contain `{expressions}` (`{{` / `}}` give literal braces). No `eva
 | Fields | `{name}`, `{[Unit Price]}`, `{master.id}`, `{orders.number}` |
 | Parameters | `{@company}` |
 | System | `{#page}` `{#pages}` `{#sheet}` `{#sheets}` `{#row}` `{#grouprow}` `{#recordcount}` `{#date}` `{#time}` `{#now}` `{#title}` |
-| Operators | `+ - * / % ^ & = <> < > <= >= and or not` |
+| Operators | `+ - * / % ^ & = != < > <= >= and or not` |
 | Aggregates | `sum(x) count() avg(x) min(x) max(x) first(x) last(x)`, optional scope: `sum(x,"report")`, `"page"`, `"group"`, `"group2"` |
 | Functions | `iif(c,a,b) format(v,pattern) upper lower left right mid round` and date functions |
 

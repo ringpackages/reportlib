@@ -11,7 +11,7 @@
 **		Numbers 12 3.5      Strings "text" 'text'      true false null
 **		Fields  name  [Unit Price]  master.id          (see ReportContext)
 **		Params  @title      System variables  #page #pages #row #date #time
-**		Operators  + - * / % ^   &(concat)   = <> < <= > >=   and or not
+**		Operators  + - * / % ^   &(concat)   = != < <= > >=   and or not
 **		Functions  sum() count() avg() min() max()   (aggregates)
 **			   iif() upper() lower() left() right() mid() len() round() format() ...
 */
@@ -122,7 +122,7 @@ func rptTokenize cSource
 			# Operators : one or two characters
 			cTwo = ""
 			if i < nLen { cTwo = substr(cSource, i, 2) }
-			if cTwo = "<>" or cTwo = "<=" or cTwo = ">=" or cTwo = "==" or cTwo = "!=" or
+			if cTwo = "<=" or cTwo = ">=" or cTwo = "!=" or
 			   cTwo = "&&" or cTwo = "||" {
 				aTokens + [ C_T_OP, cTwo ]
 				i += 2
@@ -187,7 +187,7 @@ func rptEvalBinary aNode, oCtx
 		case "^"	return pow(rptNum(a), rptNum(b))
 		case "&"	return rptStr(a) + rptStr(b)
 		case "="	return rptCompare(a, b) = 0
-		case "<>"	return rptCompare(a, b) != 0
+		case "!="	return rptCompare(a, b) != 0
 		case "<"	return rptCompare(a, b) < 0
 		case ">"	return rptCompare(a, b) > 0
 		case "<="	return rptCompare(a, b) <= 0
@@ -480,10 +480,8 @@ class ReportExprParser
 	func parseCompare
 		aLeft = parseConcat()
 		while peekType() = C_T_OP and 
-		      ( find(["=","==","<>","!=","<",">","<=",">="], peekValue()) > 0 ) {
+		      ( find(["=","!=","<",">","<=",">="], peekValue()) > 0 ) {
 			cOp = peekValue()
-			if cOp = "==" { cOp = "=" }
-			if cOp = "!=" { cOp = "<>" }
 			advance()
 			aRight = parseConcat()
 			aNew = [ C_N_BIN, cOp, aLeft, aRight ]
