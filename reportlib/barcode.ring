@@ -95,3 +95,39 @@ func rptEAN13 cData
 	}
 	cBits += "101"
 	return [ rptBarsFromBits(cBits), len(cBits), cDigits ]
+
+# QR Code (uses the ringqr library, see thirdparty/ringqr)
+#------------------------------------------------------------------------------
+
+func rptQRMatrix cData, cLevel
+	# Returns [ modules per side, list of rows ] - each row is a string of "1" (dark) and "0"
+	# Returns [ 0, [] ] when the text can not be encoded
+	cLevel = upper(cLevel)
+	if not find([ "L", "M", "Q", "H" ], cLevel) { cLevel = "M" }
+	if len(cData) = 0 { return [ 0, [] ] }
+	# Capacity of version 40 in byte mode
+	nMax = 2953
+	if cLevel = "M" { nMax = 2331 }
+	if cLevel = "Q" { nMax = 1663 }
+	if cLevel = "H" { nMax = 1273 }
+	if len(cData) > nMax {
+		rptSetError("QR code : the text is too long (" + len(cData) + " bytes, maximum " + nMax + " for level " + cLevel + ")")
+		return [ 0, [] ]
+	}
+	try {
+		aResult = qr_generate(cData, "AUTO", cLevel, 1, 0, [ "info" ])
+	catch
+		rptSetError("QR code : " + cCatchError)
+		return [ 0, [] ]
+	}
+	nSize = $qrmodulecount
+	if nSize < 21 { return [ 0, [] ] }
+	aRows = []
+	for r = 1 to nSize {
+		cRow = ""
+		for c = 1 to nSize {
+			if $qrmodules[r][c] { cRow += "1" else cRow += "0" }
+		}
+		aRows + cRow
+	}
+	return [ nSize, aRows ]

@@ -614,7 +614,7 @@ class DesignerCanvas from DesignerState
 		cTypeName = cTool
 		cType = elementTypeForTool(cTool)
 		if lClick {
-			aSize = defaultSize(cType)
+			aSize = toolSize(cTool, cType)
 			nNewW = aSize[1]
 			nNewH = aSize[2]
 		}
@@ -642,6 +642,7 @@ class DesignerCanvas from DesignerState
 			case "ellipse"	return C_EL_SHAPE
 			case "image"	return C_EL_IMAGE
 			case "barcode"	return C_EL_BARCODE
+			case "qr"	return C_EL_BARCODE
 			case "chart"	return C_EL_CHART
 		}
 		return C_EL_TEXT
@@ -657,8 +658,15 @@ class DesignerCanvas from DesignerState
 		}
 		return [ 30, 6 ]
 
+	func toolSize cToolName, cType
+		if cToolName = "qr" { return [ 30, 30 ] }
+		return defaultSize(cType)
+
 	func initialProps cToolName
 		# Extra properties of new elements
+		if cToolName = "qr" {
+			return [ [ :kind, "qr" ], [ :showtext, 0 ], [ :data, "https://ring-lang.github.io" ] ]
+		}
 		if cToolName = "ellipse" { return [ [ :shape, "ellipse" ] ] }
 		if cToolName = "text" {
 			return [ [ :text, "Text" ], [ :name, oTpl.uniqueName("text") ] ]

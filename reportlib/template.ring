@@ -59,6 +59,7 @@ func rptElementDefaults cType
 		case C_EL_BARCODE
 			return rptMergeLists(aCommon, [
 				[ :data, "123456789" ], [ :kind, "code39" ], [ :showtext, 1 ],
+				[ :qrlevel, "M" ], [ :quiet, 2 ], [ :fill, "" ],
 				[ :color, "#000000" ], [ :fontname, C_RPT_DEFAULTFONT ], [ :fontsize, 8 ]
 			])
 	}

@@ -149,6 +149,13 @@ func rptDrawIcon oP, cName
 			rptIconFill(oP, C_ICON_ORANGE)
 			rptIconPen(oP, C_ICON_ORANGE, 1)
 			oP.drawEllipse(20, 8, 5, 5)
+		case "qr"
+			rptIconPen(oP, C_ICON_DARK, 2)
+			oP.setBrush(new qBrush())
+			for aPos in [ [4,4], [20,4], [4,20] ] { oP.drawRect(aPos[1], aPos[2], 8, 8) }
+			rptIconFill(oP, C_ICON_DARK)
+			for aPos in [ [6,6], [22,6], [6,22] ] { oP.drawRect(aPos[1], aPos[2], 4, 4) }
+			for aPos in [ [16,16], [22,16], [16,22], [26,22], [22,26], [26,26] ] { oP.drawRect(aPos[1], aPos[2], 3, 3) }
 		case "chart"
 			rptIconPen(oP, C_ICON_DARK, 1)
 			rptIconFill(oP, C_ICON_BLUE)

@@ -20,6 +20,8 @@ class ReportRenderer from ReportChartPainter
 	aBrushes   = []
 	aPixKeys   = []
 	aPixmaps   = []
+	aQRKeys    = []
+	aQRMatrices = []
 
 	func init oFontsObject
 		oFonts = ref(oFontsObject)
@@ -338,12 +340,75 @@ class ReportRenderer from ReportChartPainter
 			drawBorders(oPainter, x, y, w, h, aDef[:border], aDef[:bordercolor], aDef[:bwu])
 		}
 
+	func qrMatrix cData, cLevel
+		# QR modules (cached) : [ size, rows ]
+		cKey = cLevel + "|" + cData
+		nPos = find(aQRKeys, cKey)
+		if nPos > 0 { return aQRMatrices[nPos] }
+		aMatrix = rptQRMatrix(cData, cLevel)
+		aQRKeys + cKey
+		aQRMatrices + aMatrix
+		return aMatrix
+
+	func drawQR oPainter, aItem
+		nEl = aItem[C_I_EL]
+		x = aItem[C_I_X]
+		y = aItem[C_I_Y]
+		w = aItem[C_I_W]
+		h = aItem[C_I_H]
+		aDef = aDefs[nEl]
+		cData = aItem[C_I_DATA]
+		nFont = aDef[:font]
+		nTextH = 0
+		if aDef[:showtext] { nTextH = oFonts.lineHeight(nFont) }
+		aMatrix = qrMatrix(cData, aDef[:qrlevel])
+		nModules = aMatrix[1]
+		nQuiet = rptClamp(floor(rptNum(aDef[:quiet])), 0, 8)
+		nTotal = nModules + 2 * nQuiet
+		nAvail = rptMin(w, h - nTextH)
+		nCell = floor(nAvail / rptMax(nTotal, 1))
+		if nModules = 0 or nCell < 1 {
+			# Not encodable : placeholder
+			oPainter.setPen(pen("#c0392b", 2, 3))
+			setNoBrush(oPainter)
+			oPainter.drawRect(x, y, w, h - nTextH)
+			chartText(oPainter, nFont, "QR", x + floor(w / 2), y + floor((h - nTextH) / 2) - 40, "center", "#c0392b")
+			return
+		}
+		nSize = nCell * nTotal
+		x0 = x + floor((w - nSize) / 2)
+		if aDef[:fill] != "" { fillBox(oPainter, x0, y, nSize, nSize, aDef[:fill]) }
+		oBrush = brush(aDef[:color])
+		for r = 1 to nModules {
+			cRow = aMatrix[2][r]
+			nStart = 0
+			for c = 1 to nModules + 1 {
+				if c <= nModules and cRow[c] = "1" {
+					if nStart = 0 { nStart = c }
+				else
+					if nStart > 0 {
+						oPainter.fillRect(x0 + (nQuiet + nStart - 1) * nCell, y + (nQuiet + r - 1) * nCell,
+								  (c - nStart) * nCell, nCell, oBrush)
+						nStart = 0
+					}
+				}
+			}
+		}
+		if nTextH > 0 {
+			chartText(oPainter, nFont, chartFit(nFont, cData, w), x + floor(w / 2), y + nSize, "center", aDef[:color])
+		}
+
 	func drawBarcode oPainter, aItem
 		nEl = aItem[C_I_EL]
 		x = aItem[C_I_X]
 		y = aItem[C_I_Y]
 		w = aItem[C_I_W]
 		h = aItem[C_I_H]
+		if lower(aDefs[nEl][:kind]) = "qr" {
+			drawQR(oPainter, aItem)
+			return
+		}
+		if aDefs[nEl][:fill] != "" { fillBox(oPainter, x, y, w, h, aDefs[nEl][:fill]) }
 		aCode = rptBarcode(aDefs[nEl][:kind], aItem[C_I_DATA])
 		aBars = aCode[1]
 		nModules = aCode[2]

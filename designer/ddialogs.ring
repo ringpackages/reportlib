@@ -358,7 +358,7 @@ class DesignerDialogs from DesignerActions
 				refreshProperties()
 				redraw()
 				for aItem in [ [ "Text", "text" ], [ "Line", "line" ], [ "Rectangle", "shape" ],
-					       [ "Ellipse", "ellipse" ], [ "Image", "image" ], [ "Barcode", "barcode" ], [ "Chart", "chart" ] ] {
+					       [ "Ellipse", "ellipse" ], [ "Image", "image" ], [ "Barcode", "barcode" ], [ "QR Code", "qr" ], [ "Chart", "chart" ] ] {
 					oMenu.addAction(contextAction("Insert " + aItem[1], this.Method(:contextInsert + "('" + aItem[2] + "')")))
 				}
 				oMenu.addSeparator()
@@ -380,7 +380,7 @@ class DesignerDialogs from DesignerActions
 		if nTarget = 0 { return }
 		aMM = pointToBandMM(nCtxX, nCtxY, nTarget)
 		cType = elementTypeForTool(cToolName)
-		aSize = defaultSize(cType)
+		aSize = toolSize(cToolName, cType)
 		aProps = [ [ :x, rptMax(snapValue(aMM[1]), 0) ], [ :y, rptMax(snapValue(aMM[2]), 0) ],
 			   [ :w, aSize[1] ], [ :h, aSize[2] ] ]
 		for aPair in initialProps(cToolName) { aProps + aPair }

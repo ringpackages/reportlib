@@ -697,9 +697,35 @@
 					"id": 48,
 					"type": "barcode",
 					"x": 15,
-					"y": 38,
-					"w": 60,
-					"h": 16,
+					"y": 36,
+					"w": 28,
+					"h": 28,
+					"kind": "qr",
+					"qrlevel": "M",
+					"showtext": 0,
+					"data": "https://pay.example.com/invoice/{@invoiceno}",
+					"color": "#1d2b36",
+					"quiet": 1
+				},
+				{
+					"id": 49,
+					"type": "text",
+					"x": 15,
+					"y": 64,
+					"w": 30,
+					"h": 4,
+					"text": "Scan to pay online",
+					"fontsize": 6.50,
+					"color": "#7b8da0",
+					"align": "center"
+				},
+				{
+					"id": 50,
+					"type": "barcode",
+					"x": 50,
+					"y": 36,
+					"w": 52,
+					"h": 15,
 					"data": "{@invoiceno}",
 					"kind": "code39",
 					"showtext": 1,
@@ -707,10 +733,10 @@
 					"color": "#263238"
 				},
 				{
-					"id": 49,
+					"id": 51,
 					"type": "shape",
-					"x": 82,
-					"y": 40,
+					"x": 50,
+					"y": 54,
 					"w": 28,
 					"h": 12,
 					"shape": "rounded",
@@ -721,10 +747,10 @@
 					"visible": "@status = 'paid'"
 				},
 				{
-					"id": 50,
+					"id": 52,
 					"type": "text",
-					"x": 82,
-					"y": 40,
+					"x": 50,
+					"y": 54,
 					"w": 28,
 					"h": 12,
 					"text": "PAID",
@@ -735,7 +761,7 @@
 					"visible": "@status = 'paid'"
 				},
 				{
-					"id": 51,
+					"id": 53,
 					"type": "line",
 					"x": 135,
 					"y": 68,
@@ -745,7 +771,7 @@
 					"pen": "dot"
 				},
 				{
-					"id": 52,
+					"id": 54,
 					"type": "text",
 					"x": 135,
 					"y": 69,
@@ -768,7 +794,7 @@
 			"filter": "",
 			"elements": [
 				{
-					"id": 53,
+					"id": 55,
 					"type": "shape",
 					"x": 0,
 					"y": 11,
@@ -780,7 +806,7 @@
 					"bordercolor": ""
 				},
 				{
-					"id": 54,
+					"id": 56,
 					"type": "text",
 					"x": 15,
 					"y": 3,
@@ -791,7 +817,7 @@
 					"color": "#7b8da0"
 				},
 				{
-					"id": 55,
+					"id": 57,
 					"type": "text",
 					"x": 135,
 					"y": 3,
@@ -805,5 +831,5 @@
 			]
 		}
 	],
-	"nextid": 56
+	"nextid": 58
 }

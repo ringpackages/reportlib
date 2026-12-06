@@ -124,12 +124,15 @@ func makeInvoice
 	# notes
 	txt(oTpl, nFoot, 15, 6, 90, 6, "NOTES", [[:fontsize,8],[:bold,1],[:color,"#7b8da0"]])
 	txt(oTpl, nFoot, 15, 12, 90, 22, "Thank you for your business. Payment is due within 30 days. Bank transfer details are listed on the back of this page. Late payments may incur a 1.5% monthly fee.", [[:fontsize,9],[:color,"#52606d"],[:valign,"top"]])
-	oTpl.addElementTo(nFoot, C_EL_BARCODE, [[:x,15],[:y,38],[:w,60],[:h,16],[:data,"{@invoiceno}"],[:kind,"code39"],
+	oTpl.addElementTo(nFoot, C_EL_BARCODE, [[:x,15],[:y,36],[:w,28],[:h,28],[:kind,"qr"],[:qrlevel,"M"],[:showtext,0],
+		[:data,"https://pay.example.com/invoice/{@invoiceno}"],[:color,"#1d2b36"],[:quiet,1]])
+	txt(oTpl, nFoot, 15, 64, 30, 4, "Scan to pay online", [[:fontsize,6.5],[:color,"#7b8da0"],[:align,"center"]])
+	oTpl.addElementTo(nFoot, C_EL_BARCODE, [[:x,50],[:y,36],[:w,52],[:h,15],[:data,"{@invoiceno}"],[:kind,"code39"],
 		[:showtext,1],[:fontsize,7],[:color,"#263238"]])
 	# PAID stamp
-	shp(oTpl, nFoot, 82, 40, 28, 12, [[:shape,"rounded"],[:radius,2],[:fill,""],[:bordercolor,"#27ae60"],
+	shp(oTpl, nFoot, 50, 54, 28, 12, [[:shape,"rounded"],[:radius,2],[:fill,""],[:bordercolor,"#27ae60"],
 		[:borderwidth,0.8],[:visible,"@status = 'paid'"]])
-	txt(oTpl, nFoot, 82, 40, 28, 12, "PAID", [[:bold,1],[:fontsize,16],[:color,"#27ae60"],[:align,"center"],
+	txt(oTpl, nFoot, 50, 54, 28, 12, "PAID", [[:bold,1],[:fontsize,16],[:color,"#27ae60"],[:align,"center"],
 		[:visible,"@status = 'paid'"]])
 	# signature
 	lin(oTpl, nFoot, 135, 68, 60, [[:linecolor,"#9aa8b5"],[:pen,"dot"]])

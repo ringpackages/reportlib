@@ -86,6 +86,16 @@ func runTests
 	oRect = new qRect() { setRect(0, 0, 1400, 860) }
 	d.oWin.grab(oRect).save("shot_designer.png", "PNG", 100)
 
+	# QR element as created by the QR tool
+	nDet2 = d.oTpl.findBand(C_BAND_DETAIL, 0)
+	nQR = d.oTpl.addElementTo(nDet2, C_EL_BARCODE, [ [:x,0],[:y,0],[:w,30],[:h,30],[:kind,"qr"],[:showtext,0],[:data,"https://ring-lang.github.io"] ])
+	d.redraw()
+	check("qr element created", d.oTpl.elementProp(nQR, "kind") = "qr")
+	aQR = rptQRMatrix("https://ring-lang.github.io", "M")
+	check("qr matrix 29x29", aQR[1] = 29 and len(aQR[2]) = 29 and len(aQR[2][1]) = 29)
+	check("qr finder pattern", left(aQR[2][1], 7) = "1111111" and left(aQR[2][7], 7) = "1111111")
+	check("qr too long rejected", rptQRMatrix(copy("x", 5000), "L")[1] = 0)
+
 	oRep = d.buildReport()
 	check("build report", oRep.generate() >= 1)
 	oRep.exportPDF("tmp_designer.pdf")

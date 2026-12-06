@@ -82,6 +82,12 @@ A **Chart** element draws `bar`, `hbar`, `line`, `area`, `pie` or `donut` charts
 
 Values are evaluated per row; do not use `sum()` inside them. See `samples/dashboard.rrpt`.
 
+## QR codes
+
+A barcode element with `kind` = `qr` draws a QR code (versions 1-40, chosen automatically). `data` can contain expressions (`https://pay.example.com/invoice/{@invoiceno}`), `qrlevel` is the error correction (L, M, Q, H), `quiet` the quiet zone in modules, `fill` the background. The designer has a **QR Code** tool. The sample `invoice` has one. Text longer than the QR capacity (about 1273-2953 bytes) is rejected; the element then shows a red placeholder and `rptLastError()` tells why.
+
+QR encoding uses the pure-Ring [ringqr](https://github.com/gaiamap/ringqr) library (MIT, copied unmodified into `reportlib/thirdparty/ringqr`).
+
 ## Expression language
 
 Text elements contain `{expressions}` (`{{` / `}}` give literal braces). No `eval` is used; expressions are parsed by the library.

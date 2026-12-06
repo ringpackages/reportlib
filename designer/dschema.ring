@@ -105,7 +105,10 @@ func rptPropSchema cType
 		case C_EL_BARCODE
 			aRows + [ "", "Barcode", "sec", "" ]
 			aRows + [ "data", "Data", "expr", "" ]
-			aRows + [ "kind", "Type", "combo", [ "code39", "ean13" ] ]
+			aRows + [ "kind", "Type", "combo", [ "code39", "ean13", "qr" ] ]
+			aRows + [ "qrlevel", "QR error correction", "combo", [ "L", "M", "Q", "H" ] ]
+			aRows + [ "quiet", "QR quiet zone (modules)", "num", "" ]
+			aRows + [ "fill", "Background", "color", "" ]
 			aRows + [ "showtext", "Show text", "bool", "" ]
 			aRows + [ "color", "Color", "color", "" ]
 			aRows + [ "fontname", "Font name", "font", "" ]
