@@ -76,12 +76,23 @@ if fexists("html/img/shots/tmp_inline1.png") {
 	rename("html/img/shots/tmp_inline1.png", "html/img/shots/sample-inline_report.png")
 }
 
+
+# The report of examples/code_report.ring saved as a file, so that the designer can open it:
+# a copy of the program up to the data, followed by the lines that save the list
+cCode = read("examples/code_report.ring")
+cCode = left(cCode, substr(cCode, "aProducts = [") - 1) + nl + "oCodeTpl = new ReportTemplate()" + nl + "oCodeTpl.aData = aReport" + nl + "oCodeTpl.normalize()" + nl + "oCodeTpl.saveFile('code_report.rrpt')" + nl
+write("examples/code_report_save_tmp.ring", cCode)
+system('cd examples  &&  "' + exefilename() + '" code_report_save_tmp.ring')
+remove("examples/code_report_save_tmp.ring")
+see "code_report.rrpt : " + fexists("examples/code_report.rrpt") + nl
+
 # The designer window : each run opens the window, grabs it and closes it
 cDesigner = currentdir() + "/../reportdesigner.ring"
 aWindows = [
 	[ "designer-invoice", "samples/invoice.rrpt" ],
 	[ "designer-gradebook", "samples/gradebook.rrpt" ],
-	[ "designer-dashboard", "samples/dashboard.rrpt" ]
+	[ "designer-dashboard", "samples/dashboard.rrpt" ],
+	[ "designer-code", "docs/examples/code_report.rrpt" ]
 ]
 for aWin in aWindows {
 	cShot = currentdir() + "/html/img/shots/" + aWin[1] + ".png"

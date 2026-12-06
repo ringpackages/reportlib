@@ -10,9 +10,9 @@ aReport = [
 		[ :type = "reportheader", :level = 0, :height = 28, :elements = [
 			[ :type = "shape", :x = 0, :y = 0, :w = 180, :h = 22, :shape = "rounded", :radius = 3, :bordercolor = "",
 			  :fill = "#1a237e", :fill2 = "#5c6bc0", :gradient = "horizontal" ],
-			[ :type = "text", :x = 6, :y = 3, :w = 120, :h = 10, :text = "Product Stock", :fontname = "Georgia", :fontsize = 22, :bold = 1, :color = "#ffffff" ],
-			[ :type = "text", :x = 6, :y = 13, :w = 120, :h = 6, :text = "{#recordcount} products - {#date}", :fontsize = 10, :color = "#c5cae9" ],
-			[ :type = "text", :x = 120, :y = 5, :w = 54, :h = 12, :text = "{sum(qty * price)}", :format = "$ #,##0", :fontsize = 18, :bold = 1,
+			[ :type = "text", :x = 6, :y = 3, :w = 88, :h = 10, :text = "Product Stock", :fontname = "Georgia", :fontsize = 22, :bold = 1, :color = "#ffffff" ],
+			[ :type = "text", :x = 6, :y = 13, :w = 88, :h = 6, :text = "{#recordcount} products - {#date}", :fontsize = 10, :color = "#c5cae9" ],
+			[ :type = "text", :x = 96, :y = 5, :w = 78, :h = 12, :text = "{sum(qty * price)}", :format = "$ #,##0", :fontsize = 18, :bold = 1,
 			  :color = "#ffffff", :align = "right" ]
 		] ],
 		[ :type = "columnheader", :level = 0, :height = 8, :elements = [

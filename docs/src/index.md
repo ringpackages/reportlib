@@ -12,7 +12,7 @@ A report is a Ring list: its page, data sets, groups, bands and the elements in 
 | **The engine** | `reportlib/`, a library: your app gives it a report (a list in the code, or a file) and Ring lists as data, and it previews, prints or exports the result. This is all that a program needs |
 | **The designer** | `reportdesigner.ring`, a RingQt window with bands, a canvas, a property grid, a data tree and undo/redo. Use it when you prefer to draw the report; it writes the `.rrpt` file |
 
-![The designer with the gradebook sample](img/shots/designer-gradebook.png "reportdesigner.ring samples/gradebook.rrpt")
+![The same report in the designer](img/shots/designer-code.png "reportdesigner.ring docs/examples/code_report.rrpt")
 
 ### A report in the code, without the designer
 
