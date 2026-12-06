@@ -7,6 +7,21 @@ A visual report designer and report engine for the [Ring](https://ring-lang.gith
 * **Data** - plain Ring lists: 2D lists, lists of hash tables (lists of `[key,value]` pairs), nested lists for master/detail
 * **Report** - a Ring list (page, data sets, groups, bands, elements). It can be written inline in your code and given to `Report.setTemplate()`, or kept in a `.rrpt` file (the same list as text), so the visual designer and the report files are optional (`samples/inline_report.ring`)
 
+## Install with RingPM
+
+```
+ringpm install reportdesigner
+ringpm run reportdesigner            # starts the designer
+```
+
+The package is one zip file (`extensions/reportdesigner.zip`) that `setup.ring` extracts into the Ring folder: the project goes to `ring/tools/reportdesigner/` (library, designer, samples, tests and documentation) and a loader goes to `ring/bin/load/reportlib.ring`. Any program can then use the report engine with:
+
+```ring
+load "reportlib.ring"
+```
+
+The samples are in `ring/tools/reportdesigner/samples`; run them from that folder. After a change in the project, rebuild the zip with `ring tools/makepackage.ring`.
+
 ## Documentation
 
 The full documentation is in `docs/` (made with ringdoc). Open `docs/html/index.html`. To rebuild it :
@@ -14,10 +29,8 @@ The full documentation is in `docs/` (made with ringdoc). Open `docs/html/index.
 ```
 cd docs
 ring tools/makeshots.ring                       # the pictures
-ring ......
-ing	ools
-ingdoc
-ingdoc.ring build --refresh
+ring ../../ring/tools/ringdoc/ringdoc.ring build --refresh     # the pages (use the path of your Ring folder)
+ring ../../ring/tools/ringdoc/ringdoc.ring check
 ```
 
 ## Run the designer
