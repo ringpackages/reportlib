@@ -11,6 +11,11 @@ for i = 3 to len(sysargv) {
 	if sysargv[i] = "--pdf" { lPDF = true else cWhich = sysargv[i] }
 }
 
+if not find([ "invoice", "catalog", "directory" ], cWhich) {
+	see "Unknown report : " + cWhich + nl + "Use : ring showcase.ring [invoice | catalog | directory] [--pdf]" + nl
+	bye
+}
+
 new qApp {
 	oReport = new Report(cWhich + ".rrpt")
 	switch cWhich {

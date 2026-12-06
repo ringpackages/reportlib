@@ -266,7 +266,6 @@ func rptIsLinux
 	return isLinux()
 
 # Error reporting (the engine never shows dialogs - the host decides)
-$cRptLastError = ""
 
 func rptSetError cMsg
 	$cRptLastError = cMsg

@@ -29,7 +29,6 @@ class DesignerDialogs from DesignerActions
 		# A horizontal layout with OK / Cancel buttons
 		oOK = new qPushButton(NULL) {
 			setText("OK")
-			setDefault(true)
 			setClickEvent(this.Method(:dialogOK))
 		}
 		oCancel = new qPushButton(NULL) {

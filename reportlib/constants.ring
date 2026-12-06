@@ -67,3 +67,6 @@
 
 # Cache used by the designer (installed font families)
 $aRptFontFamilies = []
+
+# Last error message (see rptLastError())
+$cRptLastError = ""
