@@ -18,6 +18,7 @@
 	C_IT_SHAPE   = 3
 	C_IT_IMAGE   = 4		# data = file name
 	C_IT_BARCODE = 5		# data = text to encode
+	C_IT_SUBREPORT = 8		# data = [ items (relative to the element), used height, design placeholder ]
 	C_IT_CROSSTAB = 7		# data = [ column labels, row labels, matrix, row totals, column totals, grand total ]
 	C_IT_CHART   = 6		# data = [ labels, series names, values (series x labels) ]
 
@@ -83,9 +84,15 @@ class ReportGenerator
 	aSecCount   = []		# pages per section (current pass)
 	nFooterH    = 0
 	aDupLast    = []
+	lSubReport  = false		# generating a sub-report : one tall page, no page header / footer
+	nUsedHeight = 0			# height used by the content (sub-reports)
+	aSubGens    = []		# one generator per sub-report element
 
 	func init oFontsObject
 		oFonts = ref(oFontsObject)
+
+	func setSubReport
+		lSubReport = true
 
 	func setTemplate aTemplateData, cDir
 		aTpl = aTemplateData
@@ -129,6 +136,7 @@ class ReportGenerator
 
 		nFooterH = 0
 		for aBand in aTpl[:bands] {
+			if lSubReport and ( aBand[:type] = C_BAND_PAGEHEADER or aBand[:type] = C_BAND_PAGEFOOTER ) { loop }
 			aCB = compileBand(aBand)
 			aBands + aCB
 			if aCB[:type] = C_BAND_PAGEFOOTER { nFooterH = aCB[:h] }
@@ -305,6 +313,8 @@ class ReportGenerator
 				compileChart(aDef, nScope, nLevel)
 			case C_EL_CROSSTAB
 				compileCrosstab(aDef, nScope, nLevel)
+			case C_EL_SUBREPORT
+				compileSubreport(aDef, nScope, nLevel)
 			case C_EL_LINE
 				aDef[:lwu] = rptMax(1, rptU(aDef[:linewidth]))
 			case C_EL_SHAPE
@@ -347,6 +357,90 @@ class ReportGenerator
 		aColors = rptSplitTop(aDef[:colors], ",")
 		if len(aColors) = 0 { aColors = rptChartPalette() }
 		aDef[:colorlist] = aColors
+
+	# Sub-reports
+	#--------------------------------------------------------------------------
+
+	func compileSubreport aDef, nScope, nLevel
+		aDef[:font] = oFonts.fontIndex(C_RPT_DEFAULTFONT, rptFontPx(8), 0, 0, 0)
+		aDef[:subidx] = 0
+		aDef[:subbase] = 0
+		aDef[:subname] = "main"
+		aDef[:subpars] = []
+		aDef[:suberror] = ""
+		aDef[:srcast] = []
+		if trim(aDef[:source]) != "" { aDef[:srcast] = oParser.parse(aDef[:source], nScope, nLevel) }
+		aDef[:pairs] = []
+		for cPair in rptSplit(aDef[:params], ";") {
+			nEq = substr(cPair, "=")
+			if nEq < 2 { loop }
+			aDef[:pairs] + [ lower(trim(left(cPair, nEq - 1))), oParser.parse(trim(substr(cPair, nEq + 1)), nScope, nLevel) ]
+		}
+		aDef[:grow] = ( aDef[:grow] != 0 )
+		if lDesignMode or trim(aDef[:file]) = "" { return }
+		cFile = rptResolvePath(aDef[:file], cBaseDir)
+		oSubTpl = new ReportTemplate()
+		if not oSubTpl.loadFile(cFile) {
+			aDef[:suberror] = rptLastError()
+			return
+		}
+		aSubData = oSubTpl.aData
+		# One tall page without margins as wide as the element
+		aSubData[:page][:width] = aDef[:w]
+		aSubData[:page][:height] = 5000
+		aSubData[:page][:ml] = 0
+		aSubData[:page][:mr] = 0
+		aSubData[:page][:mt] = 0
+		aSubData[:page][:mb] = 0
+		aSubData[:page][:startpage] = 1
+		aSubGens + new ReportGenerator(ref(oFonts))
+		nGen = len(aSubGens)
+		aSubGens[nGen].setSubReport()
+		aSubGens[nGen].setTemplate(aSubData, rptFileDir(cFile))
+		aSubGens[nGen].compile()
+		aDef[:subidx] = nGen
+		if trim(aSubData[:dataset]) != "" { aDef[:subname] = trim(aSubData[:dataset]) }
+		aDef[:subpars] = oSubTpl.defaultParams()
+		# The definitions of the sub-report elements follow the ones of this report
+		aDef[:subbase] = len(aElDefs)
+		for aSubDef in aSubGens[nGen].aElDefs {
+			aElDefs + aSubDef
+			aDupLast + ""
+		}
+
+	func setSubParam aList, cName, value
+		nPos = find(aList, cName, 1)
+		if nPos > 0 { aList[nPos][2] = value else aList + [ cName, value ] }
+
+	func runSubreport nEl
+		# Generates the sub-report for the current row : [ items, used height, design flag ]
+		aDef = aElDefs[nEl]
+		nGen = aDef[:subidx]
+		if nGen = 0 { return [ [], 0, false ] }
+		aSubPars = []
+		for aPair in aDef[:subpars] { setSubParam(aSubPars, lower(aPair[1]), aPair[2]) }
+		for aPair in aParams { setSubParam(aSubPars, lower(aPair[1]), aPair[2]) }
+		for aPair in aDef[:pairs] { setSubParam(aSubPars, aPair[1], rptEval(aPair[2], oCtx)) }
+		aSubDS = aDataSets
+		if len(aDef[:srcast]) > 0 {
+			aSubDS = []
+			xSource = rptEval(aDef[:srcast], oCtx)
+			if islist(xSource) {
+				aSubDS = [ rptMakeDataSet(aDef[:subname], xSource, []) ]
+			elseif isstring(xSource)
+				nDS = oCtx.dataSetIndex(xSource)
+				if nDS > 0 {
+					aOne = oCtx.aDataSets[nDS]
+					aOne[:name] = aDef[:subname]
+					aSubDS = [ aOne ]
+				}
+			}
+		}
+		aSubGens[nGen].setData(aSubDS, aSubPars)
+		aSubGens[nGen].generate()
+		aItems = aSubGens[nGen].pageItems(1)
+		for i = 1 to len(aItems) { aItems[i][C_I_EL] += aDef[:subbase] }
+		return [ aItems, aSubGens[nGen].nUsedHeight, false ]
 
 	func compileCrosstab aDef, nScope, nLevel
 		aDef[:font] = oFonts.fontIndex(aDef[:fontname], rptFontPx(aDef[:fontsize]), 0, 0, 0)
@@ -686,6 +780,7 @@ class ReportGenerator
 		if nMainDS > 0 { oCtx.popFrame() }
 		oCtx.clearFrames()
 		printReportFooter()
+		nUsedHeight = nY
 		finishPage()
 
 	# Pages and bands
@@ -954,7 +1049,7 @@ class ReportGenerator
 			aItem = evalElement(nEl)
 			if len(aItem) = 0 { loop }
 			aItems + aItem
-			if ( aElDefs[nEl][:type] = C_EL_TEXT or aElDefs[nEl][:type] = C_EL_CROSSTAB ) and aElDefs[nEl][:grow] {
+			if ( aElDefs[nEl][:type] = C_EL_TEXT or aElDefs[nEl][:type] = C_EL_CROSSTAB or aElDefs[nEl][:type] = C_EL_SUBREPORT ) and aElDefs[nEl][:grow] {
 				if aItem[C_I_Y] + aItem[C_I_H] > nHeight { nHeight = aItem[C_I_Y] + aItem[C_I_H] }
 			}
 		}
@@ -1036,6 +1131,11 @@ class ReportGenerator
 			case C_EL_CHART
 				if lDesignMode { aChart = chartSampleData(nEl) else aChart = chartData(nEl) }
 				return [ C_IT_CHART, nX, nYpos, nW, nH, nEl, aChart ]
+			case C_EL_SUBREPORT
+				if lDesignMode { return [ C_IT_SUBREPORT, nX, nYpos, nW, nH, nEl, [ [], 0, true ] ] }
+				aSub = runSubreport(nEl)
+				if aElDefs[nEl][:grow] and aSub[2] > nH { nH = aSub[2] }
+				return [ C_IT_SUBREPORT, nX, nYpos, nW, nH, nEl, aSub ]
 			case C_EL_CROSSTAB
 				if lDesignMode { aTable = crosstabSampleData(nEl) else aTable = crosstabData(nEl) }
 				# A growing table takes the height of its rows (the band grows with it)

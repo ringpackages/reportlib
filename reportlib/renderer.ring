@@ -113,7 +113,30 @@ class ReportRenderer from ReportCrosstabPainter
 			case C_IT_BARCODE	drawBarcode(oPainter, aItem)
 			case C_IT_CHART	drawChart(oPainter, aItem)
 			case C_IT_CROSSTAB	drawCrosstab(oPainter, aItem)
+			case C_IT_SUBREPORT	drawSubreport(oPainter, aItem)
 		}
+
+	func drawSubreport oPainter, aItem
+		x = aItem[C_I_X]
+		y = aItem[C_I_Y]
+		w = aItem[C_I_W]
+		h = aItem[C_I_H]
+		oPainter.save()
+		oPainter.setClipRect(x, y, w, h, 1)
+		if aItem[C_I_DATA][3] {
+			# Designer placeholder
+			fillBox(oPainter, x, y, w, h, "#f3f6f9")
+			oPainter.setPen(pen("#90a4ae", 2, 2))
+			setNoBrush(oPainter)
+			oPainter.drawRect(x, y, w, h)
+			cFile = aDefs[aItem[C_I_EL]][:file]
+			if cFile = "" { cFile = "(no file)" }
+			chartText(oPainter, aDefs[aItem[C_I_EL]][:font], "Sub-report : " + cFile, x + 30, y + 30, "left", "#546e7a")
+		else
+			oPainter.translate(x, y)
+			for aSub in aItem[C_I_DATA][1] { drawItem(oPainter, aSub) }
+		}
+		oPainter.restore()
 
 	func setNoBrush oPainter
 		oPainter.setBrush(new qBrush())		# NoBrush is the default style (0)

@@ -156,6 +156,15 @@ func rptDrawIcon oP, cName
 			rptIconFill(oP, C_ICON_DARK)
 			for aPos in [ [6,6], [22,6], [6,22] ] { oP.drawRect(aPos[1], aPos[2], 4, 4) }
 			for aPos in [ [16,16], [22,16], [16,22], [26,22], [22,26], [26,26] ] { oP.drawRect(aPos[1], aPos[2], 3, 3) }
+		case "subreport"
+			rptIconPen(oP, C_ICON_DARK, 1)
+			rptIconFill(oP, "#ffffff")
+			oP.drawRect(4, 4, 24, 24)
+			rptIconFill(oP, C_ICON_BLUE)
+			oP.drawRect(8, 9, 16, 4)
+			rptIconFill(oP, "#eceff1")
+			oP.drawRect(8, 14, 16, 4)
+			oP.drawRect(8, 19, 16, 4)
 		case "crosstab"
 			rptIconPen(oP, C_ICON_DARK, 1)
 			rptIconFill(oP, C_ICON_BLUE)

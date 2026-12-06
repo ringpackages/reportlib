@@ -108,6 +108,13 @@ func rptPropSchema cType
 			aRows + [ "gradient", "Gradient direction", "combo", [ "vertical", "horizontal" ] ]
 			aRows + [ "bordercolor", "Border color", "color", "" ]
 			aRows + [ "borderwidth", "Border width (mm)", "num", "" ]
+		case C_EL_SUBREPORT
+			aRows + [ "", "Sub-report", "sec", "" ]
+			aRows + [ "rotate", "Rotation (degrees)", "num", "" ]
+			aRows + [ "file", "Report file (.rrpt)", "str", "" ]
+			aRows + [ "source", "Data : list expression or data set (empty = parent data)", "expr", "" ]
+			aRows + [ "params", "Parameters (name=expression; ...)", "str", "" ]
+			aRows + [ "grow", "Grow with the content", "bool", "" ]
 		case C_EL_CROSSTAB
 			aRows + [ "", "Cross-tab", "sec", "" ]
 			aRows + [ "rotate", "Rotation (degrees)", "num", "" ]

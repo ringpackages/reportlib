@@ -743,6 +743,7 @@ class DesignerCanvas from DesignerState
 			case "qr"	return C_EL_BARCODE
 			case "chart"	return C_EL_CHART
 			case "crosstab"	return C_EL_CROSSTAB
+			case "subreport"	return C_EL_SUBREPORT
 		}
 		return C_EL_TEXT
 
@@ -755,6 +756,7 @@ class DesignerCanvas from DesignerState
 			case C_EL_BARCODE	return [ 50, 14 ]
 			case C_EL_CHART		return [ 90, 60 ]
 			case C_EL_CROSSTAB	return [ 120, 35 ]
+			case C_EL_SUBREPORT	return [ 120, 30 ]
 		}
 		return [ 30, 6 ]
 

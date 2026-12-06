@@ -69,6 +69,10 @@ func rptElementDefaults cType
 				[ :heat, 0 ], [ :heatcolor, "#2e86de" ],
 				[ :gridcolor, "#d5dde4" ], [ :bordercolor, "#b0bec5" ], [ :borderwidth, 0.2 ]
 			])
+		case C_EL_SUBREPORT
+			return rptMergeLists(aCommon, [
+				[ :file, "" ], [ :source, "" ], [ :params, "" ], [ :grow, 1 ]
+			])
 		case C_EL_BARCODE
 			return rptMergeLists(aCommon, [
 				[ :data, "123456789" ], [ :kind, "code39" ], [ :showtext, 1 ],

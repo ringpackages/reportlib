@@ -150,6 +150,19 @@ The **Cross-tab** tool (or element type `crosstab`) builds a pivot table from Ri
 
 The table is one element : it is not split across pages, so place it in the report header/footer or in a band of its own (the band grows with `grow`), and the columns are shared equally inside the element width. The designer canvas shows sample data. Tests : `tests/test_crosstab.ring`.
 
+## Sub-reports
+
+The **Sub-report** element prints another report file (`.rrpt`) inside a band, fed by its own list : the usual way to print an order with its items, a customer with its invoices, or a department with its staff.
+
+| Property | Meaning |
+|---|---|
+| `file` | the report file, relative to the parent report's folder |
+| `source` | a list expression of the current row (for example `items`, a nested list of hash tables) or the name of a parent data set. Empty = the sub-report gets all the data sets of the parent |
+| `params` | `name=expression; name=expression` : parameters of the sub-report (the parent's own parameters are passed too) |
+| `grow` | the band grows with the printed content |
+
+The sub-report is an ordinary report : groups, aggregates, charts, cross-tabs, conditional formatting and even other sub-reports work. It is printed as one block as wide as the element, without its page header and page footer. A sub-report is not split across pages (it moves to the next page when it does not fit), so use it for blocks shorter than a page. The designer canvas shows a placeholder with the file name. Sample : `samples/subreport_report.ring` (`make_subreport.ring` builds `order_items.rrpt` and `orders_sub.rrpt`). Tests : `tests/test_subreport.ring`.
+
 ## Barcodes
 
 Barcode `kind`: `code39`, `code128` (character set A, B or C chosen automatically; `code128a`, `code128b`, `code128c` force one), `ean13` (12 or 13 digits, check digit added) and `qr`. `data` can contain expressions. Code 128 uses the pure-Ring [ringbc](https://github.com/gaiamap/ringbc) library (MIT, unmodified, in `reportlib/thirdparty/ringbc`).

@@ -1,0 +1,170 @@
+{
+	"version": 1,
+	"title": "Orders with their items",
+	"dataset": "orders",
+	"filter": "",
+	"sort": "",
+	"sampledata": "",
+	"page": {
+		"size": "A4",
+		"orientation": "portrait",
+		"width": 210,
+		"height": 297,
+		"ml": 15,
+		"mt": 15,
+		"mr": 15,
+		"mb": 15,
+		"startpage": 1
+	},
+	"datasets": [],
+	"params": [
+		{
+			"name": "currency",
+			"default": "USD"
+		}
+	],
+	"groups": [],
+	"bands": [
+		{
+			"type": "reportheader",
+			"level": 0,
+			"height": 18,
+			"visible": "",
+			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 1,
+					"type": "text",
+					"x": 0,
+					"y": 2,
+					"w": 180,
+					"h": 12,
+					"text": "Orders with their items",
+					"fontsize": 20,
+					"bold": 1,
+					"align": "center"
+				}
+			]
+		},
+		{
+			"type": "pageheader",
+			"level": 0,
+			"height": 8,
+			"visible": "",
+			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": []
+		},
+		{
+			"type": "columnheader",
+			"level": 0,
+			"height": 8,
+			"visible": "",
+			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": []
+		},
+		{
+			"type": "detail",
+			"level": 0,
+			"height": 12,
+			"visible": "",
+			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 5,
+					"type": "text",
+					"x": 0,
+					"y": 1,
+					"w": 100,
+					"h": 7,
+					"text": "Order #{number}  -  {customer}",
+					"bold": 1,
+					"fontsize": 11,
+					"fill": "#e3f2fd",
+					"color": "#0d47a1"
+				},
+				{
+					"id": 6,
+					"type": "text",
+					"x": 100,
+					"y": 1,
+					"w": 40,
+					"h": 7,
+					"text": "{date}",
+					"align": "right",
+					"color": "#607d8b",
+					"fill": "#e3f2fd"
+				},
+				{
+					"id": 7,
+					"type": "subreport",
+					"x": 10,
+					"y": 9,
+					"w": 140,
+					"h": 10,
+					"file": "order_items.rrpt",
+					"source": "items",
+					"params": "currency=@currency"
+				}
+			]
+		},
+		{
+			"type": "pagefooter",
+			"level": 0,
+			"height": 10,
+			"visible": "",
+			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 2,
+					"type": "line",
+					"x": 0,
+					"y": 0,
+					"w": 180,
+					"h": 0
+				},
+				{
+					"id": 3,
+					"type": "text",
+					"x": 0,
+					"y": 2,
+					"w": 60,
+					"h": 6,
+					"text": "{#date}",
+					"fontsize": 8
+				},
+				{
+					"id": 4,
+					"type": "text",
+					"x": 120,
+					"y": 2,
+					"w": 60,
+					"h": 6,
+					"text": "Page {#page} of {#pages}",
+					"fontsize": 8,
+					"align": "right"
+				}
+			]
+		}
+	],
+	"nextid": 8
+}
