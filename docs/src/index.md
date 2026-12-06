@@ -31,11 +31,29 @@ The program opens the preview window, with the report filled with the data:
 
 The window has buttons to print the report, to save it as a PDF, as images, as an HTML page or as a CSV file, and to move between the pages and zoom.
 
-### A report in the code, without the designer
+## What a report can do
+
+* **Data from plain Ring lists**: 2D lists, lists of hash tables, nested lists for master/detail ([Data](data.html)).
+* **Eight element types**: text, line, shape, image, barcode and QR code, chart, cross-tab, sub-report ([Elements](elements.html)).
+* **Expressions** in `{braces}` with fields, parameters, system variables, aggregates and functions ([Expressions](expressions.html)).
+* **Bands and groups** with page numbering, page-break controls, repeated headers and keep-together ([Bands, groups and pages](layout.html)).
+* **Conditional formatting**, rich text and rotation of every element ([Formatting](formatting.html)).
+* **Pivot tables and sub-reports** ([Cross-tabs and sub-reports](crosstabs-subreports.html)).
+* **Output**: preview window, printer, PDF, PNG pages, HTML and CSV ([Export](export.html)).
+
+## A report from a Ring app
+
+{{file:docs/examples/list_report.ring}}
+
+Its output:
+
+{{output:docs/examples/list_report.ring}}
+
+## A report in the code, without the designer
 
 {{file:docs/examples/code_report.ring}}
 
-It opens the same preview window as the report file above (the picture is the one in the previous section), because the list in the code is the same one that the file holds.
+It opens the same preview window as the report file in [A report file, used from Ring code](#a-report-file-used-from-ring-code) (see the picture there), because the list in the code is the same one that the file holds.
 
 What the list contains:
 
@@ -57,24 +75,6 @@ oTpl.saveFile("pricelist.rrpt")
 
 And a report that you drew in the designer can be loaded with `new Report("pricelist.rrpt")`, or the text of the file can be pasted into your program: it is already `aReport = [ ... ]`.
 
-
-## What a report can do
-
-* **Data from plain Ring lists**: 2D lists, lists of hash tables, nested lists for master/detail ([Data](data.html)).
-* **Eight element types**: text, line, shape, image, barcode and QR code, chart, cross-tab, sub-report ([Elements](elements.html)).
-* **Expressions** in `{braces}` with fields, parameters, system variables, aggregates and functions ([Expressions](expressions.html)).
-* **Bands and groups** with page numbering, page-break controls, repeated headers and keep-together ([Bands, groups and pages](layout.html)).
-* **Conditional formatting**, rich text and rotation of every element ([Formatting](formatting.html)).
-* **Pivot tables and sub-reports** ([Cross-tabs and sub-reports](crosstabs-subreports.html)).
-* **Output**: preview window, printer, PDF, PNG pages, HTML and CSV ([Export](export.html)).
-
-## A report from a Ring app
-
-{{file:docs/examples/list_report.ring}}
-
-Its output:
-
-{{output:docs/examples/list_report.ring}}
 
 ## Requirements
 

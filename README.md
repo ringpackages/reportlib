@@ -239,7 +239,7 @@ Text elements contain `{expressions}` (`{{` / `}}` give literal braces). No `eva
 | System | `{#page}` `{#pages}` `{#sheet}` `{#sheets}` `{#row}` `{#grouprow}` `{#recordcount}` `{#date}` `{#time}` `{#now}` `{#title}` |
 | Operators | `+ - * / % ^ & = != < > <= >= and or not` |
 | Aggregates | `sum(x) count() avg(x) min(x) max(x) first(x) last(x)`, optional scope: `sum(x,"report")`, `"page"`, `"group"`, `"group2"` |
-| Functions | `iif(c,a,b) format(v,pattern) upper lower left right mid round` and date functions |
+| Functions | the Ring functions (`upper lower left right substr char number fabs copy sqrt` ...) plus `iif format round coalesce` and date functions |
 
 Formats: numbers `#,##0.00`, `0%`; dates `dd/MM/yyyy`, `dd MMM yyyy`. `{#pages}` and `{#sheets}` trigger a two pass generation.
 

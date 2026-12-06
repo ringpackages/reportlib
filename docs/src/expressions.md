@@ -12,7 +12,7 @@ Text elements contain `{expressions}`; `{{` and `}}` print literal braces. The e
 | System variables | `{#page}` `{#pages}` `{#sheet}` `{#sheets}` `{#row}` `{#grouprow}` `{#recordcount}` `{#date}` `{#time}` `{#now}` `{#title}` |
 | Operators | `+ - * / % ^ & = != < > <= >= and or not` |
 | Aggregates | `sum(x)` `count()` `avg(x)` `min(x)` `max(x)` `first(x)` `last(x)` |
-| Functions | `iif(c,a,b)` `format(v,pattern)` `upper` `lower` `left` `right` `mid` `round`, date functions, `roman` `romanlower` `alpha` |
+| Functions | the Ring functions you know (`upper` `lower` `left` `right` `substr` `char` `number` `fabs` `copy` `sqrt` ...) and a few report functions (`iif` `format` `round` `coalesce` `monthname` ...) |
 
 `&` joins text, `iif` is the conditional: `{iif(qty < minqty, 'LOW', 'ok')}`.
 
@@ -29,26 +29,44 @@ An aggregate in a group band is computed for that group, in a report footer for 
 
 ## Functions
 
-Names are not case sensitive. A call with an unknown name prints `#Error: unknown function name` in place of the value.
+The functions have the names and the arguments of the Ring standard functions, so what you know from Ring works here. Names are not case sensitive. A call with an unknown name prints `#Error: unknown function name` in place of the value.
+
+### Ring functions
 
 | Group | Functions |
 |---|---|
-| Text | `upper(s)` `lower(s)` `trim(s)` `len(s)` `str(v)` `left(s,n)` `right(s,n)` `mid(s,start[,count])` `replace(s,old,new)` `contains(s,part)` `repeat(s,n)` `space(n)` `chr(code)` `padleft(s,n[,pad])` `padright(s,n[,pad])` `concat(a,b,...)` |
-| Numbers | `val(s)` `round(x[,decimals])` `int(x)` `floor(x)` `ceil(x)` `abs(x)` `sqrt(x)` `pow(x,y)` `min(a,b,...)` `max(a,b,...)` |
-| Tests | `iif(cond,a,b)` `isnull(v)` `isempty(v)` `coalesce(a,b,...)` (the first value that is not empty) `nz(v[,default])` (0 or the default for an empty value) |
+| Text | `upper(s)` `lower(s)` `trim(s)` `len(s)` `left(s,n)` `right(s,n)` `copy(s,n)` `reverse(s)` `space(n)` `char(code)` `ascii(s)` `string(v)` |
+| `substr` | `substr(s,str)` the position of `str` in `s` (0 when not found); `substr(s,pos)` and `substr(s,pos,count)` a part of `s`; `substr(s,old,new)` replaces. Like in Ring, the second argument decides: a number is a position, text is a search |
+| Numbers | `number(s)` `fabs(x)` `floor(x)` `ceil(x)` `sqrt(x)` `pow(x,y)` `exp(x)` `log(x)` `log10(x)` `sin(x)` `cos(x)` `tan(x)` `asin(x)` `acos(x)` `atan(x)` `atan2(y,x)` `min(a,b,...)` `max(a,b,...)` |
+| Tests | `isnull(v)` `isnumber(v)` `isstring(v)` `isalpha(s)` `isdigit(s)` |
+| Dates | `date()` `time()` `adddays(d,n)` `diffdays(d1,d2)` |
+
+`min` and `max` with one argument are aggregates over the rows of the scope; with two or more arguments they compare values of the current row. `diffdays(d1,d2)` is the number of days from `d2` to `d1`. Dates are text as `dd/mm/yyyy` or `yyyy-mm-dd`.
+
+### Report functions
+
+Ring has no equivalent for these, they exist for reports:
+
+| Group | Functions |
+|---|---|
+| Conditional | `iif(cond,a,b)` (only the chosen branch is evaluated) |
+| Empty values | `isempty(v)` `coalesce(a,b,...)` (the first value that is not empty) `nz(v[,default])` (0 or the default for an empty value) |
+| Numbers | `round(x[,decimals])` |
+| Text | `padleft(s,n[,pad])` `padright(s,n[,pad])` |
 | Formats | `format(v,pattern)` |
-| Dates | `date()` `time()` `now()` `year(d)` `month(d)` `day(d)` `adddays(d,n)` `dayname(d)` `monthname(n)` |
+| Dates | `now()` `year(d)` `month(d)` `day(d)` `dayname(d)` `monthname(n)` |
 | Page numbers | `roman(n)` `romanlower(n)` `alpha(n)` |
 | Aggregates | `sum(x)` `count()` `avg(x)` `min(x)` `max(x)` `first(x)` `last(x)`, with an optional scope as the last argument |
 
-`min` and `max` with one argument are aggregates over the rows of the scope; with two or more arguments they compare values of the current row.
-
 ```
-{iif(qty < minqty, 'LOW', 'ok')}            a conditional text
-{upper(left(name, 1)) & mid(name, 2)}       the first letter in capitals
-{format(sum(sales), '$ #,##0')}             a formatted total
-{coalesce(nickname, name)}                  the nickname or else the name
-{monthname(month(d))} {year(d)}               December 2026 (d is a date field)
+{iif(qty < minqty, 'LOW', 'ok')}                a conditional text
+{upper(left(name, 1)) & substr(name, 2)}        the first letter in capitals
+{substr(phone, '-', ' ')}                       replace the dashes with spaces
+{copy('*', rating)}                             a rating as stars
+{fabs(balance)}                                 the amount without its sign
+{format(sum(sales), '$ #,##0')}                 a formatted total
+{coalesce(nickname, name)}                      the nickname or else the name
+{monthname(month(d))} {year(d)}                   December 2026 (d is a date field)
 ```
 
 ## Formats

@@ -13,7 +13,7 @@
 **		Params  @title      System variables  #page #pages #row #date #time
 **		Operators  + - * / % ^   &(concat)   = != < <= > >=   and or not
 **		Functions  sum() count() avg() min() max()   (aggregates)
-**			   iif() upper() lower() left() right() mid() len() round() format() ...
+**			   iif() upper() lower() left() right() substr() len() round() format() ...
 */
 
 # AST node types
@@ -219,16 +219,29 @@ func rptEvalCall cName, aArgs, oCtx
 		case "lower"	return lower(rptStr(v[1]))
 		case "trim"	return trim(rptStr(v[1]))
 		case "len"	return len(rptStr(v[1]))
-		case "str"	return rptStr(v[1])
-		case "val"	return rptNum(v[1])
+		case "string"	return rptStr(v[1])
+		case "number"	return rptNum(v[1])
 		case "left"	return left(rptStr(v[1]), rptNum(v[2]))
 		case "right"	return right(rptStr(v[1]), rptNum(v[2]))
-		case "mid"
-			if nArgs >= 3 { return substr(rptStr(v[1]), rptNum(v[2]), rptNum(v[3])) }
-			return substr(rptStr(v[1]), rptNum(v[2]))
-		case "replace"	return substr(rptStr(v[1]), rptStr(v[2]), rptStr(v[3]))
-		case "contains"	return substr(rptStr(v[1]), rptStr(v[2])) > 0
-		case "repeat"	return rptRepeat(rptStr(v[1]), rptNum(v[2]))
+		case "substr"
+			# Same forms as Ring : (s,str) position, (s,pos) (s,pos,count) part, (s,old,new) replace
+			if nArgs = 2 {
+				if isnumber(v[2]) { return substr(rptStr(v[1]), v[2]) }
+				return substr(rptStr(v[1]), rptStr(v[2]))
+			}
+			if nArgs >= 3 {
+				if isnumber(v[2]) { return substr(rptStr(v[1]), v[2], rptNum(v[3])) }
+				return substr(rptStr(v[1]), rptStr(v[2]), rptStr(v[3]))
+			}
+			return rptStr(v[1])
+		case "copy"	return rptRepeat(rptStr(v[1]), rptNum(v[2]))
+		case "reverse"	return reverse(rptStr(v[1]))
+		case "char"	return char(rptNum(v[1]))
+		case "ascii"	return ascii(rptStr(v[1]))
+		case "isnumber"	return isnumber(v[1])
+		case "isstring"	return isstring(v[1])
+		case "isalpha"	return isalpha(rptStr(v[1]))
+		case "isdigit"	return isdigit(rptStr(v[1]))
 		case "padleft"
 			cPad = " "
 			if nArgs >= 3 { cPad = rptStr(v[3]) }
@@ -237,17 +250,22 @@ func rptEvalCall cName, aArgs, oCtx
 			cPad = " "
 			if nArgs >= 3 { cPad = rptStr(v[3]) }
 			return rptPadRight(rptStr(v[1]), rptNum(v[2]), cPad)
-		case "concat"
-			cOut = ""
-			for x in v { cOut += rptStr(x) }
-			return cOut
 		case "round"
 			if nArgs >= 2 { return rptRound(rptNum(v[1]), rptNum(v[2])) }
 			return rptRound(rptNum(v[1]), 0)
-		case "int"	return floor(rptNum(v[1]))
 		case "floor"	return floor(rptNum(v[1]))
 		case "ceil"	return ceil(rptNum(v[1]))
-		case "abs"	return fabs(rptNum(v[1]))
+		case "fabs"	return fabs(rptNum(v[1]))
+		case "exp"	return exp(rptNum(v[1]))
+		case "log"	return log(rptNum(v[1]))
+		case "log10"	return log10(rptNum(v[1]))
+		case "sin"	return sin(rptNum(v[1]))
+		case "cos"	return cos(rptNum(v[1]))
+		case "tan"	return tan(rptNum(v[1]))
+		case "asin"	return asin(rptNum(v[1]))
+		case "acos"	return acos(rptNum(v[1]))
+		case "atan"	return atan(rptNum(v[1]))
+		case "atan2"	return atan2(rptNum(v[1]), rptNum(v[2]))
 		case "sqrt"	return sqrt(rptNum(v[1]))
 		case "pow"	return pow(rptNum(v[1]), rptNum(v[2]))
 		case "min"
@@ -287,6 +305,11 @@ func rptEvalCall cName, aArgs, oCtx
 			if len(aDate) = 0 { return 0 }
 			return aDate[3]
 		case "adddays"	return rptAddDays(v[1], rptNum(v[2]))
+		case "diffdays"
+			aD1 = rptParseDate(v[1])
+			aD2 = rptParseDate(v[2])
+			if len(aD1) = 0 or len(aD2) = 0 { return 0 }
+			return rptDaysFromCivil(aD1[1],aD1[2],aD1[3]) - rptDaysFromCivil(aD2[1],aD2[2],aD2[3])
 		case "dayname"
 			aDate = rptParseDate(v[1])
 			if len(aDate) = 0 { return "" }
@@ -294,7 +317,6 @@ func rptEvalCall cName, aArgs, oCtx
 		case "monthname"
 			if rptNum(v[1]) < 1 or rptNum(v[1]) > 12 { return "" }
 			return $aRptMonthNames[rptNum(v[1])]
-		case "chr"	return char(rptNum(v[1]))
 		case "space"	return rptRepeat(" ", rptNum(v[1]))
 	}
 	return "#Error: unknown function " + cName
