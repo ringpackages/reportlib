@@ -58,9 +58,9 @@ func build cMode
 	if cMode = "repeat" { oT.aData[:groups][1][:repeat] = 1 }
 	if cMode = "summary" { oT.aData[:groups][1][:summary] = 1 }
 	nDet = oT.findBand(C_BAND_DETAIL, 0)
-	oT.addElementTo(nDet, C_EL_TEXT, [ [:x,0],[:y,0],[:w,40],[:h,7],[:text,"row {n}"] ])
+	oT.addElementTo(nDet, C_EL_TEXT, [ :x = 0,:y = 0,:w = 40,:h = 7,:text = "row {n}" ])
 	nGH = oT.findBand(C_BAND_GROUPHEADER, 1)
-	oT.addElementTo(nGH, C_EL_TEXT, [ [:x,0],[:y,0],[:w,40],[:h,7],[:text,"HEAD {g}"] ])
+	oT.addElementTo(nGH, C_EL_TEXT, [ :x = 0,:y = 0,:w = 40,:h = 7,:text = "HEAD {g}" ])
 	oRep = new Report("")
 	oRep.setTemplate(oT.aData)
 	oRep.setData("rows", aRowsData, [])

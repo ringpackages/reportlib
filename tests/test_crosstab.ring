@@ -62,8 +62,8 @@ func build lHeat
 	oT.setBandProp(nDet, "visible", "0")
 	nRH = oT.findBand(C_BAND_REPORTHEADER, 0)
 	oT.setBandHeight(nRH, 60)
-	oT.addElementTo(nRH, C_EL_CROSSTAB, [ [:x,0],[:y,20],[:w,150],[:h,30],[:rows,"region"],[:cols,"quarter"],[:value,"amount"],
-		[:cornertext,"Region / Quarter"],[:format,"#,##0"],[:heat,lHeat],[:rowsort,"totaldesc"] ])
+	oT.addElementTo(nRH, C_EL_CROSSTAB, [ :x = 0,:y = 20,:w = 150,:h = 30,:rows = "region",:cols = "quarter",:value = "amount",
+		:cornertext = "Region / Quarter",:format = "#,##0",:heat = lHeat,:rowsort = "totaldesc" ])
 	oRep = new Report("")
 	oRep.setTemplate(oT.aData)
 	oRep.setData("sales", aSales, [])

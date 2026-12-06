@@ -25,18 +25,18 @@ nGroupF = oTpl.findBand(C_BAND_GROUPFOOTER, 1)
 nTotal  = oTpl.findBand(C_BAND_REPORTFOOTER, 0)
 nFoot   = oTpl.findBand(C_BAND_PAGEFOOTER, 0)
 
-oTpl.addElementTo(nHead, C_EL_TEXT, [ [:x,0],[:y,2],[:w,180],[:h,10],[:text,"Salaries by city"],[:fontsize,18],[:bold,1] ])
-oTpl.addElementTo(nCols, C_EL_TEXT, [ [:x,0],[:y,0],[:w,90],[:h,7],[:text,"Name"],[:bold,1],[:fill,"#37474f"],[:color,"#ffffff"] ])
-oTpl.addElementTo(nCols, C_EL_TEXT, [ [:x,90],[:y,0],[:w,90],[:h,7],[:text,"Salary"],[:bold,1],[:align,"right"],[:fill,"#37474f"],[:color,"#ffffff"] ])
-oTpl.addElementTo(nGroupH, C_EL_TEXT, [ [:x,0],[:y,1],[:w,180],[:h,6],[:text,"{city}"],[:bold,1],[:fill,"#eceff1"] ])
-oTpl.addElementTo(nDetail, C_EL_TEXT, [ [:x,0],[:y,0],[:w,90],[:h,6],[:text,"{name}"] ])
-oTpl.addElementTo(nDetail, C_EL_TEXT, [ [:x,90],[:y,0],[:w,90],[:h,6],[:text,"{salary}"],[:align,"right"],[:format,"#,##0.00"],
-	[:rules, [ [ [ "when", "salary >= 5000" ], [ "set", "color=#1b5e20; bold=1" ] ] ]] ])
-oTpl.addElementTo(nGroupF, C_EL_TEXT, [ [:x,0],[:y,1],[:w,90],[:h,6],[:text,"{city}: {count()} people"],[:italic,1] ])
-oTpl.addElementTo(nGroupF, C_EL_TEXT, [ [:x,90],[:y,1],[:w,90],[:h,6],[:text,"{sum(salary)}"],[:align,"right"],[:bold,1],[:format,"#,##0.00"] ])
-oTpl.addElementTo(nTotal, C_EL_TEXT, [ [:x,0],[:y,2],[:w,90],[:h,6],[:text,"All cities"],[:bold,1] ])
-oTpl.addElementTo(nTotal, C_EL_TEXT, [ [:x,90],[:y,2],[:w,90],[:h,6],[:text,"{sum(salary)}"],[:align,"right"],[:bold,1],[:format,"#,##0.00"] ])
-oTpl.addElementTo(nFoot, C_EL_TEXT, [ [:x,0],[:y,1],[:w,180],[:h,5],[:text,"Page {#page} of {#pages}"],[:align,"right"],[:fontsize,8] ])
+oTpl.addElementTo(nHead, C_EL_TEXT, [ :x = 0,:y = 2,:w = 180,:h = 10,:text = "Salaries by city",:fontsize = 18,:bold = 1 ])
+oTpl.addElementTo(nCols, C_EL_TEXT, [ :x = 0,:y = 0,:w = 90,:h = 7,:text = "Name",:bold = 1,:fill = "#37474f",:color = "#ffffff" ])
+oTpl.addElementTo(nCols, C_EL_TEXT, [ :x = 90,:y = 0,:w = 90,:h = 7,:text = "Salary",:bold = 1,:align = "right",:fill = "#37474f",:color = "#ffffff" ])
+oTpl.addElementTo(nGroupH, C_EL_TEXT, [ :x = 0,:y = 1,:w = 180,:h = 6,:text = "{city}",:bold = 1,:fill = "#eceff1" ])
+oTpl.addElementTo(nDetail, C_EL_TEXT, [ :x = 0,:y = 0,:w = 90,:h = 6,:text = "{name}" ])
+oTpl.addElementTo(nDetail, C_EL_TEXT, [ :x = 90,:y = 0,:w = 90,:h = 6,:text = "{salary}",:align = "right",:format = "#,##0.00",
+	:rules = [ [ [ "when", "salary >= 5000" ], [ "set", "color=#1b5e20; bold=1" ] ] ] ])
+oTpl.addElementTo(nGroupF, C_EL_TEXT, [ :x = 0,:y = 1,:w = 90,:h = 6,:text = "{city}: {count()} people",:italic = 1 ])
+oTpl.addElementTo(nGroupF, C_EL_TEXT, [ :x = 90,:y = 1,:w = 90,:h = 6,:text = "{sum(salary)}",:align = "right",:bold = 1,:format = "#,##0.00" ])
+oTpl.addElementTo(nTotal, C_EL_TEXT, [ :x = 0,:y = 2,:w = 90,:h = 6,:text = "All cities",:bold = 1 ])
+oTpl.addElementTo(nTotal, C_EL_TEXT, [ :x = 90,:y = 2,:w = 90,:h = 6,:text = "{sum(salary)}",:align = "right",:bold = 1,:format = "#,##0.00" ])
+oTpl.addElementTo(nFoot, C_EL_TEXT, [ :x = 0,:y = 1,:w = 180,:h = 5,:text = "Page {#page} of {#pages}",:align = "right",:fontsize = 8 ])
 
 aStaff = [
 	[ "Ali", "Cairo", 4100 ], [ "Mona", "Cairo", 5300 ], [ "Omar", "Giza", 3900 ],

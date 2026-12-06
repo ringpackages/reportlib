@@ -101,8 +101,8 @@ for aWin in aWindows {
 }
 
 
-# The preview windows of examples/code_report.ring and examples/file_report.ring : a copy of each program that grabs the window and closes it
-for aPair in [ [ "code_report", "code-preview" ], [ "file_report", "file-preview" ] ] {
+# The preview window of examples/file_report.ring : a copy of the program that grabs the window and closes it
+for aPair in [ [ "file_report", "file-preview" ] ] {
 	cCode = read("examples/" + aPair[1] + ".ring")
 	cCode = substr(cCode, "	exec()" + nl + "}", '	oTimer = new qTimer(NULL) { setInterval(2000) setTimeoutEvent("shot()") start() }' + nl + "	exec()" + nl + "}" + nl + nl +
 		"func shot" + nl + "	oW = $oRptPreviewWin.oWin" + nl + "	oRect = new qRect() { setRect(0, 0, oW.width(), oW.height()) }" + nl +

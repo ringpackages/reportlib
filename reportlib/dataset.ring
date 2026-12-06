@@ -10,11 +10,11 @@
 **		setData( "people", aRows, [ "name", "age" ] )
 **
 **	(2) List of hash tables (rows are lists of [ key, value ] pairs)
-**		aRows = [ [ [:name,"Ali"], [:age,30] ], [ [:name,"Sara"], [:age,25] ] ]
+**		aRows = [ [ :name = "Ali", :age = 30 ], [ :name = "Sara", :age = 25 ] ]
 **		setData( "people", aRows )
 **
 **	(3) Single hash table (one record) - used for headers, company data, etc.
-**		setRecord( "company", [ [:name,"Future Co"], [:city,"Cairo"] ] )
+**		setRecord( "company", [ :name = "Future Co", :city = "Cairo" ] )
 **
 **	A field value may itself be a list (nested rows) - detail bands can use it
 **	as a child data set (master/detail reports).
@@ -46,11 +46,11 @@ func rptMakeDataSet cName, aData, aColumns
 	aLower = []
 	for cField in aFields { aLower + lower(cField) }
 	return [
-		[ :name   , cName ],
-		[ :kind   , nKind ],
-		[ :fields , aFields ],
-		[ :lfields, aLower ],
-		[ :rows   , aData ]
+		:name = cName,
+		:kind = nKind,
+		:fields = aFields,
+		:lfields = aLower,
+		:rows = aData
 	]
 
 func rptCollectKeys aRows

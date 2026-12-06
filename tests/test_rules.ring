@@ -46,11 +46,11 @@ func build
 	oT.newDefaultReport()
 	oT.setValue("dataset", "rows")
 	nDet = oT.findBand(C_BAND_DETAIL, 0)
-	nTextID = oT.addElementTo(nDet, C_EL_TEXT, [ [:x,0],[:y,0],[:w,40],[:h,7],[:text,"{name}"],
-		[:rules, [
+	nTextID = oT.addElementTo(nDet, C_EL_TEXT, [ :x = 0,:y = 0,:w = 40,:h = 7,:text = "{name}",
+		:rules = [
 			[ [ "when", "n >= 8" ], [ "set", "color=#c62828; bold=1" ] ],
 			[ [ "when", "n >= 4" ], [ "set", "color=#1565c0; bold=1; fill=#e3f2fd" ] ]
-		] ] ])
+		] ])
 	oTplJson = oT.toJson()
 	oRep = new Report("")
 	oRep.setTemplate(oT.aData)

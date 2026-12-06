@@ -46,9 +46,9 @@ func build aRows, cGroup, nKeep, cMode
 	oT.addGroup("g", "g")
 	oT.aData[:groups][1][:keep] = nKeep
 	nDet = oT.findBand(C_BAND_DETAIL, 0)
-	oT.addElementTo(nDet, C_EL_TEXT, [ [:x,0],[:y,0],[:w,40],[:h,7],[:text,"row {n}"] ])
+	oT.addElementTo(nDet, C_EL_TEXT, [ :x = 0,:y = 0,:w = 40,:h = 7,:text = "row {n}" ])
 	nGH = oT.findBand(C_BAND_GROUPHEADER, 1)
-	oT.addElementTo(nGH, C_EL_TEXT, [ [:x,0],[:y,0],[:w,40],[:h,7],[:text,"HEAD {g}"] ])
+	oT.addElementTo(nGH, C_EL_TEXT, [ :x = 0,:y = 0,:w = 40,:h = 7,:text = "HEAD {g}" ])
 	if cMode = "break" {
 		oT.setBandProp(oT.findBand(C_BAND_GROUPFOOTER, 1), "breakafter", 1)
 	elseif cMode = "when"

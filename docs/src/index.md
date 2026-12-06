@@ -35,9 +35,7 @@ The window has buttons to print the report, to save it as a PDF, as images, as a
 
 {{file:docs/examples/code_report.ring}}
 
-It gives the same window as the report file above, because the list in the code is the same one that the file holds:
-
-![The preview window of the report that is defined in the code](img/shots/code-preview.png "docs/examples/code_report.ring")
+It opens the same preview window as the report file above (the picture is the one in the previous section), because the list in the code is the same one that the file holds.
 
 What the list contains:
 

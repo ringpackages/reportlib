@@ -140,8 +140,7 @@ aProducts = [
 	oReport.<span class="f">preview</span>()
 	exec()
 }</code></pre></div>
-<p>It gives the same window as the report file above, because the list in the code is the same one that the file holds:</p>
-<figure class="shot"><img src="img/shots/code-preview.png" alt="The preview window of the report that is defined in the code" loading="lazy"><figcaption>docs/examples/code_report.ring</figcaption></figure>
+<p>It opens the same preview window as the report file above (the picture is the one in the previous section), because the list in the code is the same one that the file holds.</p>
 <p>What the list contains:</p>
 <ul><li>a <strong>report header</strong> with a rounded gradient shape (<code>:fill</code>, <code>:fill2</code>, <code>:gradient</code>), the title in Georgia, and the total of the report in <code>{sum(qty * price)}</code></li><li>a <strong>column header</strong> with captions on a dark fill</li><li>a <strong>detail band</strong> that prints once for each of the 10 records. Its <code>:rules</code> give the zebra rows (<code>#row % 2 = 0</code>) and mark a quantity under 20 in red</li><li>a <strong>report footer</strong> with a line and the totals, and a <strong>page footer</strong> with <code>Page {#page} of {#pages}</code></li></ul>
 <p>The complete example, with groups, totals and page numbers, is <code>samples/inline_report.ring</code> (<a href="api.html#a-template-without-a-file">A template without a file</a>).</p>

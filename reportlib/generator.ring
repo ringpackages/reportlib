@@ -254,13 +254,13 @@ class ReportGenerator
 		aBreak = []
 		if cBreak != "" and not lDesignMode { aBreak = oParser.parse(cBreak, nScope, nScopeLevel) }
 		return [
-			[ :type, cType ], [ :level, nLevel ],
-			[ :h, rptU(aBand[:height]) ],
-			[ :newpage, rptGet(aBand, "newpage", 0) ],
-			[ :breakafter, rptGet(aBand, "breakafter", 0) ],
-			[ :breakwhen, aBreak ],
-			[ :visible, aVisible ], [ :source, cSource ], [ :sourceast, aSource ],
-			[ :filter, aFilter ], [ :els, aEls ]
+			:type = cType, :level = nLevel,
+			:h = rptU(aBand[:height]),
+			:newpage = rptGet(aBand, "newpage", 0),
+			:breakafter = rptGet(aBand, "breakafter", 0),
+			:breakwhen = aBreak,
+			:visible = aVisible, :source = cSource, :sourceast = aSource,
+			:filter = aFilter, :els = aEls
 		]
 
 	func compileParts cText, nScope, nLevel

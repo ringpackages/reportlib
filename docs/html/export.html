@@ -67,9 +67,9 @@ oReport.<span class="f">exportCSV</span>(<span class="s">"report.csv"</span>)   
 <span class="k">load</span> <span class="s">"../../reportlib/reportlib.ring"</span>
 
 aRows = [
-	[ [:name, <span class="s">"Ali"</span>],  [:department, <span class="s">"Sales"</span>],   [:age, <span class="n">31</span>], [:salary, <span class="n">4100</span>], [:city, <span class="s">"Cairo"</span>] ],
-	[ [:name, <span class="s">"Mona"</span>], [:department, <span class="s">"Support"</span>], [:age, <span class="n">28</span>], [:salary, <span class="n">3900</span>], [:city, <span class="s">"Cairo"</span>] ],
-	[ [:name, <span class="s">"Omar"</span>], [:department, <span class="s">"Sales"</span>],   [:age, <span class="n">45</span>], [:salary, <span class="n">5200</span>], [:city, <span class="s">"Giza"</span>] ]
+	[ :name = <span class="s">"Ali"</span>,  :department = <span class="s">"Sales"</span>,   :age = <span class="n">31</span>, :salary = <span class="n">4100</span>, :city = <span class="s">"Cairo"</span> ],
+	[ :name = <span class="s">"Mona"</span>, :department = <span class="s">"Support"</span>, :age = <span class="n">28</span>, :salary = <span class="n">3900</span>, :city = <span class="s">"Cairo"</span> ],
+	[ :name = <span class="s">"Omar"</span>, :department = <span class="s">"Sales"</span>,   :age = <span class="n">45</span>, :salary = <span class="n">5200</span>, :city = <span class="s">"Giza"</span> ]
 ]
 
 <span class="k">new</span> <span class="t">qApp</span> {

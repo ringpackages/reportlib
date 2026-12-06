@@ -171,11 +171,11 @@ class DesignerActions from DesignerProperties
 		nX = 0
 		for i = 1 to len(aFields) {
 			nW = rptRound(aWidths[i] * nTotalWidth / nSum, 2)
-			oTpl.addElementTo(nHeader, C_EL_TEXT, [ [ :x, nX ], [ :y, 0 ], [ :w, nW ], [ :h, 8 ],
-				[ :text, rptTitleCase(substr(aFields[i], "_", " ")) ], [ :bold, 1 ], [ :fill, "#e3eaf2" ],
-				[ :border, "B" ], [ :padding, 1 ] ])
-			oTpl.addElementTo(nDetail, C_EL_TEXT, [ [ :x, nX ], [ :y, 0 ], [ :w, nW ], [ :h, 7 ],
-				[ :text, "{" + aFields[i] + "}" ], [ :padding, 1 ] ])
+			oTpl.addElementTo(nHeader, C_EL_TEXT, [ :x = nX, :y = 0, :w = nW, :h = 8,
+				:text = rptTitleCase(substr(aFields[i], "_", " ")), :bold = 1, :fill = "#e3eaf2",
+				:border = "B", :padding = 1 ])
+			oTpl.addElementTo(nDetail, C_EL_TEXT, [ :x = nX, :y = 0, :w = nW, :h = 7,
+				:text = "{" + aFields[i] + "}", :padding = 1 ])
 			nX += nW
 		}
 		oTpl.setBandHeight(nHeader, 8)

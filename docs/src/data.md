@@ -22,7 +22,7 @@ oReport.setData("employees", aRows, [ "name", "city", "salary" ])
 
 ### A list of hash tables
 
-Each row is a list of `[key,value]` pairs, as Ring builds with `[ :name = "Ali" ]` or `[ [:name,"Ali"], [:city,"Cairo"] ]`. The columns are read from the keys:
+Each row is a list of `[key,value]` pairs, as Ring builds with `[ :name = "Ali" ]` or `[ :name = "Ali", :city = "Cairo" ]`. The columns are read from the keys:
 
 {{file:docs/examples/hash_report.ring}}
 
@@ -32,9 +32,9 @@ A value of a row can itself be a list of hash tables. A detail band whose `sourc
 
 ```ring
 aOrders = [
-	[ [:number, "A-100"], [:customer, "Delta Trading"],
-	  [:items, [ [ [:product, "Keyboard"], [:qty, 2], [:price, 25] ],
-	             [ [:product, "Monitor"],  [:qty, 1], [:price, 190] ] ]] ]
+	[ :number = "A-100", :customer = "Delta Trading",
+	  :items = [ [ :product = "Keyboard", :qty = 2, :price = 25 ],
+	             [ :product = "Monitor",  :qty = 1, :price = 190 ] ] ]
 ]
 oReport.setData("orders", aOrders, [])
 ```

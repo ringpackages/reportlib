@@ -33,7 +33,7 @@ load "guilib.ring"
 load "reportdesigner/reportlib/reportlib.ring"
 
 aRows = [ ["Ali", "Cairo", 1500], ["Mona", "Giza", 2100] ]        # 2D list
-# or list of hash tables : [ [ [:name,"Ali"], [:city,"Cairo"], [:salary,1500] ], ... ]
+# or list of hash tables : [ [ :name = "Ali", :city = "Cairo", :salary = 1500 ], ... ]
 
 new qApp {
     oReport = new Report("employees.rrpt")

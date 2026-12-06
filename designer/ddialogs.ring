@@ -550,14 +550,14 @@ class DesignerDialogs from DesignerActions
 		for i = 0 to oDlgTable1.rowCount() - 1 {
 			cName = trim(oDlgTable1.item(i, 0).text())
 			if cName != "" {
-				oTpl.aData[:datasets] + [ [ :name, cName ], [ :fields, rptSplitCSV(oDlgTable1.item(i, 1).text()) ] ]
+				oTpl.aData[:datasets] + [ :name = cName, :fields = rptSplitCSV(oDlgTable1.item(i, 1).text()) ]
 			}
 		}
 		oTpl.aData[:params] = []
 		for i = 0 to oDlgTable2.rowCount() - 1 {
 			cName = trim(oDlgTable2.item(i, 0).text())
 			if cName != "" {
-				oTpl.aData[:params] + [ [ :name, cName ], [ :default, oDlgTable2.item(i, 1).text() ] ]
+				oTpl.aData[:params] + [ :name = cName, :default = oDlgTable2.item(i, 1).text() ]
 			}
 		}
 		oTpl.lModified = true
@@ -634,8 +634,8 @@ class DesignerDialogs from DesignerActions
 		aMM = pointToBandMM(nCtxX, nCtxY, nTarget)
 		cType = elementTypeForTool(cToolName)
 		aSize = toolSize(cToolName, cType)
-		aProps = [ [ :x, rptMax(snapValue(aMM[1]), 0) ], [ :y, rptMax(snapValue(aMM[2]), 0) ],
-			   [ :w, aSize[1] ], [ :h, aSize[2] ] ]
+		aProps = [ :x = rptMax(snapValue(aMM[1]), 0), :y = rptMax(snapValue(aMM[2]), 0),
+			   :w = aSize[1], :h = aSize[2] ]
 		for aPair in initialProps(cToolName) { aProps + aPair }
 		pushUndo()
 		nID = oTpl.addElementTo(nTarget, cType, aProps)

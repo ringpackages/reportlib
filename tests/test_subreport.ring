@@ -5,13 +5,13 @@ load "../reportlib/reportlib.ring"
 
 nFail = 0
 aOrders = [
-	[ [:number, 1001], [:customer, "Delta"], [:items, [
-		[ [:product, "Keyboard"], [:qty, 5], [:price, 20] ],
-		[ [:product, "Monitor"], [:qty, 2], [:price, 100] ] ] ] ],
-	[ [:number, 1002], [:customer, "Nile"], [:items, [
-		[ [:product, "Laptop"], [:qty, 1], [:price, 900] ],
-		[ [:product, "Mouse"], [:qty, 3], [:price, 10] ],
-		[ [:product, "Cable"], [:qty, 4], [:price, 5] ] ] ] ]
+	[ :number = 1001, :customer = "Delta", :items = [
+		[ :product = "Keyboard", :qty = 5, :price = 20 ],
+		[ :product = "Monitor", :qty = 2, :price = 100 ] ] ],
+	[ :number = 1002, :customer = "Nile", :items = [
+		[ :product = "Laptop", :qty = 1, :price = 900 ],
+		[ :product = "Mouse", :qty = 3, :price = 10 ],
+		[ :product = "Cable", :qty = 4, :price = 5 ] ] ]
 ]
 
 new qApp {
@@ -45,30 +45,30 @@ func makeSub cFile
 	oT = new ReportTemplate()
 	oT.newDefaultReport()
 	oT.setValue("dataset", "")
-	oT.aData[:params] + [ [ :name, "currency" ], [ :default, "EUR" ] ]
+	oT.aData[:params] + [ :name = "currency", :default = "EUR" ]
 	# no report header / page bands content : a column header, the detail and a report footer
 	oT.removeBand(oT.findBand(C_BAND_REPORTHEADER, 0))
 	nCH = oT.findBand(C_BAND_COLUMNHEADER, 0)
-	oT.addElementTo(nCH, C_EL_TEXT, [ [:x,0],[:y,0],[:w,60],[:h,6],[:text,"Product"],[:bold,1],[:fill,"#dde6f0"] ])
-	oT.addElementTo(nCH, C_EL_TEXT, [ [:x,60],[:y,0],[:w,30],[:h,6],[:text,"Amount"],[:bold,1],[:align,"right"],[:fill,"#dde6f0"] ])
+	oT.addElementTo(nCH, C_EL_TEXT, [ :x = 0,:y = 0,:w = 60,:h = 6,:text = "Product",:bold = 1,:fill = "#dde6f0" ])
+	oT.addElementTo(nCH, C_EL_TEXT, [ :x = 60,:y = 0,:w = 30,:h = 6,:text = "Amount",:bold = 1,:align = "right",:fill = "#dde6f0" ])
 	nDet = oT.findBand(C_BAND_DETAIL, 0)
 	oT.setBandHeight(nDet, 6)
-	oT.addElementTo(nDet, C_EL_TEXT, [ [:x,0],[:y,0],[:w,60],[:h,6],[:text,"{product}"] ])
-	oT.addElementTo(nDet, C_EL_TEXT, [ [:x,60],[:y,0],[:w,30],[:h,6],[:text,"{qty * price}"],[:align,"right"] ])
+	oT.addElementTo(nDet, C_EL_TEXT, [ :x = 0,:y = 0,:w = 60,:h = 6,:text = "{product}" ])
+	oT.addElementTo(nDet, C_EL_TEXT, [ :x = 60,:y = 0,:w = 30,:h = 6,:text = "{qty * price}",:align = "right" ])
 	nRF = oT.addBand(C_BAND_REPORTFOOTER, 0, 7)
-	oT.addElementTo(nRF, C_EL_TEXT, [ [:x,0],[:y,0],[:w,90],[:h,6],[:text,"Total {sum(qty * price)}"],[:bold,1],[:align,"right"] ])
-	oT.addElementTo(nRF, C_EL_TEXT, [ [:x,0],[:y,0],[:w,30],[:h,6],[:text,"Currency {@currency}"] ])
+	oT.addElementTo(nRF, C_EL_TEXT, [ :x = 0,:y = 0,:w = 90,:h = 6,:text = "Total {sum(qty * price)}",:bold = 1,:align = "right" ])
+	oT.addElementTo(nRF, C_EL_TEXT, [ :x = 0,:y = 0,:w = 30,:h = 6,:text = "Currency {@currency}" ])
 	oT.saveFile(cFile)
 
 func buildParent lShared
 	oT = new ReportTemplate()
 	oT.newDefaultReport()
 	oT.setValue("dataset", "orders")
-	oT.aData[:params] + [ [ :name, "currency" ], [ :default, "USD" ] ]
+	oT.aData[:params] + [ :name = "currency", :default = "USD" ]
 	nDet = oT.findBand(C_BAND_DETAIL, 0)
 	oT.setBandHeight(nDet, 8)
-	oT.addElementTo(nDet, C_EL_TEXT, [ [:x,0],[:y,0],[:w,120],[:h,8],[:text,"Order {number} - {customer}"],[:bold,1] ])
-	oT.addElementTo(nDet, C_EL_SUBREPORT, [ [:x,10],[:y,8],[:w,90],[:h,10],[:file,"tmp_sub_items.rrpt"],[:source,"items"] ])
+	oT.addElementTo(nDet, C_EL_TEXT, [ :x = 0,:y = 0,:w = 120,:h = 8,:text = "Order {number} - {customer}",:bold = 1 ])
+	oT.addElementTo(nDet, C_EL_SUBREPORT, [ :x = 10,:y = 8,:w = 90,:h = 10,:file = "tmp_sub_items.rrpt",:source = "items" ])
 	oRep = new Report("")
 	oRep.setTemplate(oT.aData)
 	oRep.setBaseDir(currentdir())

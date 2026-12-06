@@ -88,7 +88,7 @@ func runTests
 
 	# QR element as created by the QR tool
 	nDet2 = d.oTpl.findBand(C_BAND_DETAIL, 0)
-	nQR = d.oTpl.addElementTo(nDet2, C_EL_BARCODE, [ [:x,0],[:y,0],[:w,30],[:h,30],[:kind,"qr"],[:showtext,0],[:data,"https://ring-lang.github.io"] ])
+	nQR = d.oTpl.addElementTo(nDet2, C_EL_BARCODE, [ :x = 0,:y = 0,:w = 30,:h = 30,:kind = "qr",:showtext = 0,:data = "https://ring-lang.github.io" ])
 	d.redraw()
 	check("qr element created", d.oTpl.elementProp(nQR, "kind") = "qr")
 	aQR = rptQRMatrix("https://ring-lang.github.io", "M")
@@ -106,12 +106,12 @@ func runTests
 
 	# Rotated text : 90 degrees wraps against the element height
 	nDet3 = d.oTpl.findBand(C_BAND_DETAIL, 0)
-	nRotID = d.oTpl.addElementTo(nDet3, C_EL_TEXT, [ [:x,0],[:y,0],[:w,10],[:h,60],[:text,"A vertical text label"],[:rotate,90],[:opacity,40] ])
+	nRotID = d.oTpl.addElementTo(nDet3, C_EL_TEXT, [ :x = 0,:y = 0,:w = 10,:h = 60,:text = "A vertical text label",:rotate = 90,:opacity = 40 ])
 	d.redraw()
 	check("rotate property stored", d.oTpl.elementProp(nRotID, "rotate") = 90)
-	nRotShape = d.oTpl.addElementTo(nDet3, C_EL_SHAPE, [ [:x,20],[:y,0],[:w,40],[:h,6],[:fill,"#ff0000"],[:rotate,45] ])
-	nRotImg = d.oTpl.addElementTo(nDet3, C_EL_IMAGE, [ [:x,70],[:y,0],[:w,20],[:h,20],[:source,"../samples/images/logo.png"],[:rotate,-10] ])
-	nRotChart = d.oTpl.addElementTo(nDet3, C_EL_CHART, [ [:x,100],[:y,0],[:w,60],[:h,40],[:rotate,90] ])
+	nRotShape = d.oTpl.addElementTo(nDet3, C_EL_SHAPE, [ :x = 20,:y = 0,:w = 40,:h = 6,:fill = "#ff0000",:rotate = 45 ])
+	nRotImg = d.oTpl.addElementTo(nDet3, C_EL_IMAGE, [ :x = 70,:y = 0,:w = 20,:h = 20,:source = "../samples/images/logo.png",:rotate = -10 ])
+	nRotChart = d.oTpl.addElementTo(nDet3, C_EL_CHART, [ :x = 100,:y = 0,:w = 60,:h = 40,:rotate = 90 ])
 	d.redraw()
 	check("rotate on shape, image, chart", d.oTpl.elementProp(nRotShape, "rotate") = 45 and d.oTpl.elementProp(nRotChart, "rotate") = 90)
 
@@ -140,7 +140,7 @@ func runTests
 	check("commit rotate", d.oTpl.elementProp(nRotShape, "rotate") = 90)
 	d.refreshOverlay()
 
-	nXT = d.oTpl.addElementTo(nDet3, C_EL_CROSSTAB, [ [:x,0],[:y,30],[:w,120],[:h,30],[:rows,"city"],[:cols,"department"],[:value,"salary"] ])
+	nXT = d.oTpl.addElementTo(nDet3, C_EL_CROSSTAB, [ :x = 0,:y = 30,:w = 120,:h = 30,:rows = "city",:cols = "department",:value = "salary" ])
 	d.redraw()
 	check("crosstab element in designer", d.oTpl.elementProp(nXT, "aggregate") = "sum" and d.elementTypeForTool("crosstab") = C_EL_CROSSTAB)
 	check("crosstab property rows", len(rptPropSchema(C_EL_CROSSTAB)) > 20)

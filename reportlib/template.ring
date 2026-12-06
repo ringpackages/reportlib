@@ -13,71 +13,71 @@
 # Default values of the element properties (only non default values are saved)
 func rptElementDefaults cType
 	aCommon = [
-		[ :x, 0 ], [ :y, 0 ], [ :w, 30 ], [ :h, 6 ],
-		[ :name, "" ], [ :visible, "" ], [ :stretch, 0 ], [ :rotate, 0 ], [ :rules, [] ]
+		:x = 0, :y = 0, :w = 30, :h = 6,
+		:name = "", :visible = "", :stretch = 0, :rotate = 0, :rules = []
 	]
 	switch cType {
 		case C_EL_TEXT
 			return rptMergeLists(aCommon, [
-				[ :text, "Text" ],
-				[ :fontname, C_RPT_DEFAULTFONT ], [ :fontsize, C_RPT_DEFAULTSIZE ],
-				[ :bold, 0 ], [ :italic, 0 ], [ :underline, 0 ],
-				[ :color, "#000000" ], [ :fill, "" ], [ :fill2, "" ], [ :gradient, "vertical" ],
-				[ :align, "left" ], [ :valign, "middle" ], [ :rotate, 0 ], [ :opacity, 100 ],
-				[ :wrap, 1 ], [ :grow, 0 ], [ :format, "" ], [ :rich, 0 ],
-				[ :border, "" ], [ :bordercolor, "#000000" ], [ :borderwidth, 0.2 ],
-				[ :padding, 0.8 ], [ :hidedup, 0 ]
+				:text = "Text",
+				:fontname = C_RPT_DEFAULTFONT, :fontsize = C_RPT_DEFAULTSIZE,
+				:bold = 0, :italic = 0, :underline = 0,
+				:color = "#000000", :fill = "", :fill2 = "", :gradient = "vertical",
+				:align = "left", :valign = "middle", :rotate = 0, :opacity = 100,
+				:wrap = 1, :grow = 0, :format = "", :rich = 0,
+				:border = "", :bordercolor = "#000000", :borderwidth = 0.2,
+				:padding = 0.8, :hidedup = 0
 			])
 		case C_EL_LINE
 			return rptMergeLists(aCommon, [
-				[ :style, "horizontal" ], [ :linecolor, "#000000" ],
-				[ :linewidth, 0.3 ], [ :pen, "solid" ]
+				:style = "horizontal", :linecolor = "#000000",
+				:linewidth = 0.3, :pen = "solid"
 			])
 		case C_EL_SHAPE
 			return rptMergeLists(aCommon, [
-				[ :shape, "rect" ], [ :fill, "" ], [ :fill2, "" ], [ :gradient, "vertical" ],
-				[ :bordercolor, "#000000" ], [ :borderwidth, 0.3 ], [ :pen, "solid" ], [ :radius, 2 ],
-				[ :opacity, 100 ], [ :shadow, 0 ], [ :percent, "" ], [ :trackcolor, "#e3e8ee" ]
+				:shape = "rect", :fill = "", :fill2 = "", :gradient = "vertical",
+				:bordercolor = "#000000", :borderwidth = 0.3, :pen = "solid", :radius = 2,
+				:opacity = 100, :shadow = 0, :percent = "", :trackcolor = "#e3e8ee"
 			])
 		case C_EL_IMAGE
 			return rptMergeLists(aCommon, [
-				[ :source, "" ], [ :fit, "keep" ], [ :border, "" ],
-				[ :bordercolor, "#000000" ], [ :borderwidth, 0.2 ], [ :fill, "" ],
-				[ :fill2, "" ], [ :gradient, "vertical" ], [ :clip, "" ], [ :radius, 2 ], [ :opacity, 100 ]
+				:source = "", :fit = "keep", :border = "",
+				:bordercolor = "#000000", :borderwidth = 0.2, :fill = "",
+				:fill2 = "", :gradient = "vertical", :clip = "", :radius = 2, :opacity = 100
 			])
 		case C_EL_CHART
 			return rptMergeLists(aCommon, [
-				[ :kind, "bar" ], [ :title, "" ], [ :source, "" ], [ :label, "" ], [ :values, "" ],
-				[ :seriesnames, "" ], [ :aggregate, "sum" ], [ :sort, "none" ], [ :top, 0 ],
-				[ :stacked, 0 ], [ :showvalues, 1 ], [ :grid, 1 ], [ :legend, "auto" ],
-				[ :colors, "" ], [ :format, "" ],
-				[ :fontname, C_RPT_DEFAULTFONT ], [ :fontsize, 8 ],
-				[ :fill, "#ffffff" ], [ :fill2, "" ], [ :gradient, "vertical" ],
-				[ :bordercolor, "#d9e0e7" ], [ :borderwidth, 0.2 ],
-				[ :titlecolor, "#1d2b36" ], [ :textcolor, "#52606d" ]
+				:kind = "bar", :title = "", :source = "", :label = "", :values = "",
+				:seriesnames = "", :aggregate = "sum", :sort = "none", :top = 0,
+				:stacked = 0, :showvalues = 1, :grid = 1, :legend = "auto",
+				:colors = "", :format = "",
+				:fontname = C_RPT_DEFAULTFONT, :fontsize = 8,
+				:fill = "#ffffff", :fill2 = "", :gradient = "vertical",
+				:bordercolor = "#d9e0e7", :borderwidth = 0.2,
+				:titlecolor = "#1d2b36", :textcolor = "#52606d"
 			])
 		case C_EL_CROSSTAB
 			return rptMergeLists(aCommon, [
-				[ :source, "" ], [ :rows, "" ], [ :cols, "" ], [ :value, "" ], [ :aggregate, "sum" ],
-				[ :rowsort, "asc" ], [ :colsort, "asc" ], [ :toprows, 0 ],
-				[ :format, "" ], [ :empty, "" ], [ :rowtotals, 1 ], [ :coltotals, 1 ], [ :totallabel, "Total" ],
-				[ :cornertext, "" ], [ :rowh, 6 ], [ :labelw, 35 ], [ :grow, 1 ],
-				[ :fontname, C_RPT_DEFAULTFONT ], [ :fontsize, 8 ],
-				[ :headfill, "#37474f" ], [ :headcolor, "#ffffff" ],
-				[ :labelfill, "#eef2f5" ], [ :labelcolor, "#1d2b36" ], [ :textcolor, "#263238" ],
-				[ :totalfill, "#dfe6ec" ], [ :zebra, 1 ], [ :zebrafill, "#f7f9fb" ],
-				[ :heat, 0 ], [ :heatcolor, "#2e86de" ],
-				[ :gridcolor, "#d5dde4" ], [ :bordercolor, "#b0bec5" ], [ :borderwidth, 0.2 ]
+				:source = "", :rows = "", :cols = "", :value = "", :aggregate = "sum",
+				:rowsort = "asc", :colsort = "asc", :toprows = 0,
+				:format = "", :empty = "", :rowtotals = 1, :coltotals = 1, :totallabel = "Total",
+				:cornertext = "", :rowh = 6, :labelw = 35, :grow = 1,
+				:fontname = C_RPT_DEFAULTFONT, :fontsize = 8,
+				:headfill = "#37474f", :headcolor = "#ffffff",
+				:labelfill = "#eef2f5", :labelcolor = "#1d2b36", :textcolor = "#263238",
+				:totalfill = "#dfe6ec", :zebra = 1, :zebrafill = "#f7f9fb",
+				:heat = 0, :heatcolor = "#2e86de",
+				:gridcolor = "#d5dde4", :bordercolor = "#b0bec5", :borderwidth = 0.2
 			])
 		case C_EL_SUBREPORT
 			return rptMergeLists(aCommon, [
-				[ :file, "" ], [ :source, "" ], [ :params, "" ], [ :grow, 1 ]
+				:file = "", :source = "", :params = "", :grow = 1
 			])
 		case C_EL_BARCODE
 			return rptMergeLists(aCommon, [
-				[ :data, "123456789" ], [ :kind, "code39" ], [ :showtext, 1 ],
-				[ :qrlevel, "M" ], [ :quiet, 2 ], [ :fill, "" ],
-				[ :color, "#000000" ], [ :fontname, C_RPT_DEFAULTFONT ], [ :fontsize, 8 ]
+				:data = "123456789", :kind = "code39", :showtext = 1,
+				:qrlevel = "M", :quiet = 2, :fill = "",
+				:color = "#000000", :fontname = C_RPT_DEFAULTFONT, :fontsize = 8
 			])
 	}
 	return aCommon
@@ -133,27 +133,27 @@ class ReportTemplate
 
 	func newReport
 		aData = [
-			[ :version  , C_RPT_FORMAT ],
-			[ :title    , "Untitled Report" ],
-			[ :dataset  , "" ],
-			[ :filter   , "" ],
-			[ :sort     , "" ],
-			[ :sampledata, "" ],
-			[ :page     , defaultPage() ],
-			[ :datasets , [] ],
-			[ :params   , [] ],
-			[ :groups   , [] ],
-			[ :bands    , [] ],
-			[ :nextid   , 1 ]
+			:version = C_RPT_FORMAT,
+			:title = "Untitled Report",
+			:dataset = "",
+			:filter = "",
+			:sort = "",
+			:sampledata = "",
+			:page = defaultPage(),
+			:datasets = [],
+			:params = [],
+			:groups = [],
+			:bands = [],
+			:nextid = 1
 		]
 		cFileName = ""
 		lModified = false
 
 	func defaultPage
 		return [
-			[ :size, "A4" ], [ :orientation, "portrait" ],
-			[ :width, 210 ], [ :height, 297 ],
-			[ :ml, 15 ], [ :mt, 15 ], [ :mr, 15 ], [ :mb, 15 ], [ :startpage, 1 ]
+			:size = "A4", :orientation = "portrait",
+			:width = 210, :height = 297,
+			:ml = 15, :mt = 15, :mr = 15, :mb = 15, :startpage = 1
 		]
 
 	func newDefaultReport
@@ -165,12 +165,12 @@ class ReportTemplate
 		addBand(C_BAND_DETAIL, 0, 7)
 		addBand(C_BAND_PAGEFOOTER, 0, 10)
 		nW = contentWidth()
-		addElementTo(1, C_EL_TEXT, [ [:x,0],[:y,2],[:w,nW],[:h,12],[:text,"Report Title"],
-			[:fontsize,20],[:bold,1],[:align,"center"] ])
-		addElementTo(5, C_EL_LINE, [ [:x,0],[:y,0],[:w,nW],[:h,0] ])
-		addElementTo(5, C_EL_TEXT, [ [:x,0],[:y,2],[:w,60],[:h,6],[:text,"{#date}"],[:fontsize,8] ])
-		addElementTo(5, C_EL_TEXT, [ [:x,nW-60],[:y,2],[:w,60],[:h,6],
-			[:text,"Page {#page} of {#pages}"],[:fontsize,8],[:align,"right"] ])
+		addElementTo(1, C_EL_TEXT, [ :x = 0,:y = 2,:w = nW,:h = 12,:text = "Report Title",
+			:fontsize = 20,:bold = 1,:align = "center" ])
+		addElementTo(5, C_EL_LINE, [ :x = 0,:y = 0,:w = nW,:h = 0 ])
+		addElementTo(5, C_EL_TEXT, [ :x = 0,:y = 2,:w = 60,:h = 6,:text = "{#date}",:fontsize = 8 ])
+		addElementTo(5, C_EL_TEXT, [ :x = nW-60,:y = 2,:w = 60,:h = 6,
+			:text = "Page {#page} of {#pages}",:fontsize = 8,:align = "right" ])
 		lModified = false
 
 	func toCode
@@ -227,10 +227,10 @@ class ReportTemplate
 	func normalize
 		# Make sure all required keys exist (files written by other versions)
 		aDefault = [
-			[ :version, C_RPT_FORMAT ], [ :title, "" ], [ :dataset, "" ],
-			[ :filter, "" ], [ :sort, "" ], [ :sampledata, "" ], [ :page, defaultPage() ],
-			[ :datasets, [] ], [ :params, [] ], [ :groups, [] ], [ :bands, [] ],
-			[ :nextid, 1 ]
+			:version = C_RPT_FORMAT, :title = "", :dataset = "",
+			:filter = "", :sort = "", :sampledata = "", :page = defaultPage(),
+			:datasets = [], :params = [], :groups = [], :bands = [],
+			:nextid = 1
 		]
 		for aPair in aDefault {
 			if not rptHasKey(aData, aPair[1]) { aData + aPair }
@@ -328,7 +328,7 @@ class ReportTemplate
 				return
 			}
 		}
-		aData[:datasets] + [ [ :name, cName ], [ :fields, aFields ] ]
+		aData[:datasets] + [ :name = cName, :fields = aFields ]
 		lModified = true
 
 	func removeDataSetSchema cName
@@ -360,8 +360,8 @@ class ReportTemplate
 		return len(aData[:groups])
 
 	func addGroup cName, cExpr
-		aData[:groups] + [ [ :name, cName ], [ :expr, cExpr ], [ :newpage, 0 ], [ :restart, 0 ], [ :keep, 0 ], [ :minrows, 1 ],
-			 [ :desc, 0 ], [ :repeat, 0 ], [ :summary, 0 ] ]
+		aData[:groups] + [ :name = cName, :expr = cExpr, :newpage = 0, :restart = 0, :keep = 0, :minrows = 1,
+			 :desc = 0, :repeat = 0, :summary = 0 ]
 		nLevel = len(aData[:groups])
 		addBand(C_BAND_GROUPHEADER, nLevel, 8)
 		addBand(C_BAND_GROUPFOOTER, nLevel, 8)
@@ -450,9 +450,9 @@ class ReportTemplate
 	func addBand cType, nLevel, nHeight
 		# Returns the band index
 		aBand = [
-			[ :type, cType ], [ :level, nLevel ], [ :height, nHeight ],
-			[ :visible, "" ], [ :newpage, 0 ], [ :breakafter, 0 ], [ :breakwhen, "" ], [ :source, "" ], [ :filter, "" ],
-			[ :elements, [] ]
+			:type = cType, :level = nLevel, :height = nHeight,
+			:visible = "", :newpage = 0, :breakafter = 0, :breakwhen = "", :source = "", :filter = "",
+			:elements = []
 		]
 		aData[:bands] + aBand
 		sortBands()
@@ -506,7 +506,7 @@ class ReportTemplate
 
 	func addElementTo nBand, cType, aProps
 		# Add an element, aProps = hash table of non default properties
-		aEl = [ [ :id, nextID() ], [ :type, cType ] ]
+		aEl = [ :id = nextID(), :type = cType ]
 		for aPair in aProps { aEl + aPair }
 		aData[:bands][nBand][:elements] + aEl
 		lModified = true
@@ -583,7 +583,7 @@ class ReportTemplate
 		return aCopy
 
 	func pasteElement nBand, aCopy
-		aEl = [ [ :id, nextID() ] ]
+		aEl = [ :id = nextID() ]
 		for aPair in aCopy { aEl + aPair }
 		aData[:bands][nBand][:elements] + aEl
 		lModified = true

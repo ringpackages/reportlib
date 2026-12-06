@@ -36,9 +36,9 @@ func build lRestart, nStart
 	oT.addGroup("g", "grp")
 	if lRestart { oT.aData[:groups][1][:restart] = 1 }
 	nDet = oT.findBand(C_BAND_DETAIL, 0)
-	oT.addElementTo(nDet, C_EL_TEXT, [ [:x,0],[:y,0],[:w,40],[:h,7],[:text,"{n}"] ])
+	oT.addElementTo(nDet, C_EL_TEXT, [ :x = 0,:y = 0,:w = 40,:h = 7,:text = "{n}" ])
 	nFoot = oT.findBand(C_BAND_PAGEFOOTER, 0)
-	oT.addElementTo(nFoot, C_EL_TEXT, [ [:x,0],[:y,0],[:w,80],[:h,6],[:text,"P{#page}/{#pages} S{#sheet}/{#sheets} {roman(#page)} {alpha(#page)}"] ])
+	oT.addElementTo(nFoot, C_EL_TEXT, [ :x = 0,:y = 0,:w = 80,:h = 6,:text = "P{#page}/{#pages} S{#sheet}/{#sheets} {roman(#page)} {alpha(#page)}" ])
 	oRep = new Report("")
 	oRep.setTemplate(oT.aData)
 	oRep.setData("rows", aRowsData, [])

@@ -708,7 +708,7 @@ class DesignerCanvas from DesignerState
 		nNewY = rptMax(snapValue(aMM[2]), 0)
 		nNewW = snapValue(aRect[3] / nScale)
 		nNewH = snapValue(aRect[4] / nScale)
-		aProps = [ [ :x, nNewX ], [ :y, nNewY ] ]
+		aProps = [ :x = nNewX, :y = nNewY ]
 		cTypeName = cTool
 		cType = elementTypeForTool(cTool)
 		if lClick {
@@ -767,11 +767,11 @@ class DesignerCanvas from DesignerState
 	func initialProps cToolName
 		# Extra properties of new elements
 		if cToolName = "qr" {
-			return [ [ :kind, "qr" ], [ :showtext, 0 ], [ :data, "https://ring-lang.github.io" ] ]
+			return [ :kind = "qr", :showtext = 0, :data = "https://ring-lang.github.io" ]
 		}
-		if cToolName = "ellipse" { return [ [ :shape, "ellipse" ] ] }
+		if cToolName = "ellipse" { return [ :shape = "ellipse" ] }
 		if cToolName = "text" {
-			return [ [ :text, "Text" ], [ :name, oTpl.uniqueName("text") ] ]
+			return [ :text = "Text", :name = oTpl.uniqueName("text") ]
 		}
 		return []
 

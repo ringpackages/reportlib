@@ -42,8 +42,8 @@ new qApp {
 	oT.setValue("dataset", "rows")
 	nDet = oT.findBand(C_BAND_DETAIL, 0)
 	oT.setBandHeight(nDet, 8)
-	oT.addElementTo(nDet, C_EL_TEXT, [ [:x,0],[:y,0],[:w,120],[:h,8],[:rich,1],
-		[:text,'Name: <b>{name}</b> - qty <font color="#c62828" size="12">{qty}</font>'] ])
+	oT.addElementTo(nDet, C_EL_TEXT, [ :x = 0,:y = 0,:w = 120,:h = 8,:rich = 1,
+		:text = 'Name: <b>{name}</b> - qty <font color="#c62828" size="12">{qty}</font>' ])
 	oRep = new Report("")
 	oRep.setTemplate(oT.aData)
 	oRep.setData("rows", aRows, [])

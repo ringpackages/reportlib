@@ -496,9 +496,9 @@ class DesignerProperties from DesignerCanvas
 		nWidth = 35
 		if nNextX + nWidth > oTpl.contentWidth() { nNextX = 0 }
 		pushUndo()
-		nNew = oTpl.addElementTo(nTarget, C_EL_TEXT, [ [ :x, nNextX ], [ :y, 0.5 ], [ :w, nWidth ],
-			[ :h, rptMax(oTpl.bandHeight(nTarget) - 1, 4) ], [ :text, cText ],
-			[ :name, oTpl.uniqueName("text") ] ])
+		nNew = oTpl.addElementTo(nTarget, C_EL_TEXT, [ :x = nNextX, :y = 0.5, :w = nWidth,
+			:h = rptMax(oTpl.bandHeight(nTarget) - 1, 4), :text = cText,
+			:name = oTpl.uniqueName("text") ])
 		selectOnly(nNew)
 		refreshAll()
 

@@ -3,9 +3,9 @@ load "guilib.ring"
 load "../../reportlib/reportlib.ring"
 
 aRows = [
-	[ [:name, "Ali"],  [:department, "Sales"],   [:age, 31], [:salary, 4100], [:city, "Cairo"] ],
-	[ [:name, "Mona"], [:department, "Support"], [:age, 28], [:salary, 3900], [:city, "Cairo"] ],
-	[ [:name, "Omar"], [:department, "Sales"],   [:age, 45], [:salary, 5200], [:city, "Giza"] ]
+	[ :name = "Ali",  :department = "Sales",   :age = 31, :salary = 4100, :city = "Cairo" ],
+	[ :name = "Mona", :department = "Support", :age = 28, :salary = 3900, :city = "Cairo" ],
+	[ :name = "Omar", :department = "Sales",   :age = 45, :salary = 5200, :city = "Giza" ]
 ]
 
 new qApp {
