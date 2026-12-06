@@ -471,7 +471,8 @@ class DesignerDialogs from DesignerActions
 		}
 		aNames = oTpl.dataSetNames()
 		oDlgTable1.setRowCount(len(aNames))
-		for i = 1 to len(aNames) {
+		nLenNames3 = len(aNames)
+		for i = 1 to nLenNames3 {
 			oDlgTable1.setItem(i - 1, 0, new qTableWidgetItem(aNames[i]))
 			oDlgTable1.setItem(i - 1, 1, new qTableWidgetItem(rptJoin(oTpl.fieldNames(aNames[i]), ", ")))
 		}
@@ -483,7 +484,8 @@ class DesignerDialogs from DesignerActions
 		}
 		aParams = oTpl.aData[:params]
 		oDlgTable2.setRowCount(len(aParams))
-		for i = 1 to len(aParams) {
+		nLenParams = len(aParams)
+		for i = 1 to nLenParams {
 			oDlgTable2.setItem(i - 1, 0, new qTableWidgetItem(aParams[i][:name]))
 			oDlgTable2.setItem(i - 1, 1, new qTableWidgetItem(rptStr(aParams[i][:default])))
 		}

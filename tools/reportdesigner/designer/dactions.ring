@@ -67,7 +67,8 @@ class DesignerActions from DesignerProperties
 		pushUndo()
 		aKeys = []
 		aIdx = []
-		for i = 1 to len(aSel) {
+		nLenSel = len(aSel)
+		for i = 1 to nLenSel {
 			if cDirection = "h" { aKeys + oTpl.elementProp(aSel[i], "x") else aKeys + oTpl.elementProp(aSel[i], "y") }
 			aIdx + i
 		}
@@ -169,7 +170,8 @@ class DesignerActions from DesignerProperties
 			nSum += nW
 		}
 		nX = 0
-		for i = 1 to len(aFields) {
+		nLenFields = len(aFields)
+		for i = 1 to nLenFields {
 			nW = rptRound(aWidths[i] * nTotalWidth / nSum, 2)
 			oTpl.addElementTo(nHeader, C_EL_TEXT, [ :x = nX, :y = 0, :w = nW, :h = 8,
 				:text = rptTitleCase(substr(aFields[i], "_", " ")), :bold = 1, :fill = "#e3eaf2",

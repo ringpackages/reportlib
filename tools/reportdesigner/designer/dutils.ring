@@ -56,7 +56,8 @@ func rptSplitCSV cText
 
 func rptJoin aList, cSep
 	cOut = ""
-	for i = 1 to len(aList) {
+	nLenList = len(aList)
+	for i = 1 to nLenList {
 		if i > 1 { cOut += cSep }
 		cOut += rptStr(aList[i])
 	}

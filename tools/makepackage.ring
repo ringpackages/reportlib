@@ -22,7 +22,8 @@ func main
 	# the root of the project : the folder above this program
 	cProgram = substr(sysargv[2], "\", "/")
 	nSlash = 0
-	for nChar = 1 to len(cProgram)
+	nProgramLen = len(cProgram)
+	for nChar = 1 to nProgramLen
 		if cProgram[nChar] = "/" { nSlash = nChar }
 	next
 	if nSlash > 0
@@ -52,7 +53,8 @@ func main
 		zip_entry_open(oZip, cFolder)
 		zip_entry_close(oZip)
 	next
-	for nFile = 1 to len(aFiles)
+	nFileCount = len(aFiles)
+	for nFile = 1 to nFileCount
 		zip_entry_open(oZip, aNames[nFile])
 		zip_entry_fwrite(oZip, aFiles[nFile])
 		zip_entry_close(oZip)
@@ -100,7 +102,8 @@ func folderList aFiles
 	aSeen = []
 	aFolders = []
 	for cFile in aFiles
-		for nChar = 1 to len(cFile)
+		nFileLen = len(cFile)
+		for nChar = 1 to nFileLen
 			if cFile[nChar] = "/"
 				cFolder = left(cFile, nChar)
 				if find(aSeen, cFolder) = 0

@@ -48,7 +48,8 @@ class ReportDesignerController from DesignerDialogs
 	func openStartupFile
 		# ring reportdesigner.ring myreport.rrpt
 		cShot = ""
-		for nArg = 3 to len(sysargv) {
+		nLenSysargv2 = len(sysargv)
+		for nArg = 3 to nLenSysargv2 {
 			cArg = sysargv[nArg]
 			if cArg = "--shot" and nArg < len(sysargv) {
 				cShot = sysargv[nArg + 1]

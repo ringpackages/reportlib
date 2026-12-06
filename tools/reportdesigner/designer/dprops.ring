@@ -108,7 +108,8 @@ class DesignerProperties from DesignerCanvas
 		oPropTable.setRowCount(len(aPropRows))
 		oPropTable.setColumnCount(2)
 		oPropTable.setHorizontalHeaderLabels(rptStringList([ "Property", "Value" ]))
-		for i = 1 to len(aPropRows) {
+		nLenPropRows = len(aPropRows)
+		for i = 1 to nLenPropRows {
 			aRow = aPropRows[i]
 			cKind = aRow[3]
 			oLabel = new qTableWidgetItem(aRow[2])
@@ -243,7 +244,8 @@ class DesignerProperties from DesignerCanvas
 				nOptionRow = nRow + 1
 				aOptionList = aRow[4]
 				oMenu = new qMenu(NULL)
-				for i = 1 to len(aOptionList) {
+				nLenOptionList = len(aOptionList)
+				for i = 1 to nLenOptionList {
 					cCaption = aOptionList[i]
 					if cCaption = "" { cCaption = "(none)" }
 					oAction = new qAction(oMenu) {

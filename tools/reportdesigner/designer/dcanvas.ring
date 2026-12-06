@@ -98,7 +98,8 @@ class DesignerCanvas from DesignerState
 
 	func bandAtY y
 		# Band index under the pixel y (0 = none)
-		for b = 1 to len(aBandTop) {
+		nLenBandTop = len(aBandTop)
+		for b = 1 to nLenBandTop {
 			if y >= aBandTop[b] and y <= aBandTop[b] + aBandPxH[b] + C_D_BANDGAP - 1 { return b }
 		}
 		return 0
@@ -452,7 +453,8 @@ class DesignerCanvas from DesignerState
 		if px < C_D_GUTTER - 6 { return [ 4, nBandIdx ] }
 		# Elements : the last (top most) element first
 		aIDs = oTpl.elementIDs(nBandIdx)
-		for i = len(aIDs) to 1 step -1 {
+		nLenIDs = len(aIDs)
+		for i = nLenIDs to 1 step -1 {
 			if pointInRect(px, py, hitRect(elementRect(aIDs[i]))) { return [ 2, aIDs[i] ] }
 		}
 		return [ 5, nBandIdx ]
