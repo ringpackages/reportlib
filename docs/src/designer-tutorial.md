@@ -110,6 +110,10 @@ The preview window shows the finished report:
 
 From the preview you can print, export a PDF, HTML, CSV or page images.
 
+> [!TIP] **View > Sample Data** shows the rows that the preview uses, as a table with the field names as headers, and as a Ring list that you can copy into your code. It says whether the rows were loaded from your file or generated from the field names. Use it when the preview shows the wrong columns: a row is matched to the fields by position.
+
+![The Sample Data window](img/shots/dtut-12-sampledata.png)
+
 ## Use the report in a program
 
 The `.rrpt` file that you saved is what your program loads. Pass the real rows with `setData`, then preview or export:

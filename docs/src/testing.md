@@ -30,7 +30,7 @@ ring test_engine.ring
 |---|---|
 | `test_engine.ring` | the generator, expressions, aggregates, PDF and PNG output |
 | `test_designer.ring` | the designer window and its actions |
-| `test_dialogs.ring` | the dialogs of the designer |
+| `test_dialogs.ring` | the dialogs of the designer, including the Sample Data window (generated and loaded rows) |
 | `test_preview.ring` | the preview window |
 | `test_mouse.ring` | the canvas mouse and keyboard handlers, rotate handle included |
 | `test_pagenum.ring` | page numbering, restart, number styles |

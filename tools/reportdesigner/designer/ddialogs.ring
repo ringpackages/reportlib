@@ -12,6 +12,11 @@ class DesignerDialogs from DesignerActions
 	oDlgList     = NULL
 	oDlgTable1   = NULL
 	oDlgTable2   = NULL
+	oDlgTable3   = NULL		# the rows of the sample data window
+	oDlgText     = NULL		# the same rows as a Ring list
+	oDlgInfo     = NULL
+	nViewMaxRows = 1000		# the rows that the window shows
+	aViewDS      = []		# the data sets of the sample data window
 	nCtxX        = 0
 	nCtxY        = 0
 
@@ -564,6 +569,101 @@ class DesignerDialogs from DesignerActions
 		}
 		oTpl.lModified = true
 		refreshAll()
+
+	# Sample data window : the rows that the preview uses (read only)
+	#--------------------------------------------------------------------------
+
+	func sampleDataDialog
+		aViewDS = buildSampleDataSets()
+		if len(aViewDS) = 0 {
+			MsgInfo(C_APP_NAME, "There is no data set yet. Define one in Report > Data Sets, or load sample data with File > Load Sample Data")
+			return
+		}
+		newDialog("Sample Data", 760, 520)
+		oDlgCombo = new qComboBox(NULL)
+		for aDS in aViewDS { oDlgCombo.addItem(aDS[:name], 0) }
+		oDlgCombo.setCurrentIndexChangedEvent(this.Method(:viewDataSet))
+		oDlgInfo = new qLabel(NULL) { setStyleSheet("color: #607d8b;") setWordWrap(true) }
+		oDlgTable3 = new qTableWidget(NULL) {
+			setEditTriggers(0)
+			horizontalHeader().setStretchLastSection(true)
+		}
+		oDlgText = new qPlainTextEdit(NULL) { setReadOnly(true) }
+		oTabs = new qTabWidget(NULL)
+		oTabs.addTab(oDlgTable3, "Table")
+		oTabs.addTab(oDlgText, "Ring list")
+		oCopy = new qPushButton(NULL) {
+			setText("Copy as Ring list")
+			setClickEvent(this.Method(:copyViewText))
+		}
+		oClose = new qPushButton(NULL) {
+			setText("Close")
+			setClickEvent(this.Method(:dialogOK))
+		}
+		oButtons = new qHBoxLayout() {
+			addWidget(oCopy)
+			addStretch(1)
+			addWidget(oClose)
+		}
+		oLayout = new qVBoxLayout() {
+			addWidget(this.oDlgCombo)
+			addWidget(this.oDlgInfo)
+			addWidget(oTabs)
+			addLayout(oButtons)
+		}
+		oDlg.setLayout(oLayout)
+		viewDataSet()
+		oDlg.exec()
+
+	func viewDataSet
+		nIdx = oDlgCombo.currentIndex() + 1
+		if nIdx < 1 or nIdx > len(aViewDS) { return }
+		aDS = aViewDS[nIdx]
+		aFields = aDS[:fields]
+		aRows = aDS[:rows]
+		nLenFields = len(aFields)
+		nRows = len(aRows)
+		nShown = rptMin(nRows, nViewMaxRows)
+		cSource = "loaded from the sample data file"
+		if not viewIsLoaded(aDS[:name]) {
+			cSource = "generated from the field names : no sample data file is loaded for this data set"
+		}
+		cInfo = cSource + " - " + nRows + " rows, " + nLenFields + " fields (the preview uses these rows)"
+		if nShown < nRows { cInfo += ". The table shows the first " + nShown + " rows" }
+		oDlgInfo.setText(cInfo)
+		oDlgTable3.clear()
+		oDlgTable3.setColumnCount(nLenFields)
+		oDlgTable3.setRowCount(nShown)
+		oDlgTable3.setHorizontalHeaderLabels(rptStringList(aFields))
+		for r = 1 to nShown {
+			for c = 1 to nLenFields {
+				oDlgTable3.setItem(r - 1, c - 1, new qTableWidgetItem(viewCell(aDS, aRows[r], c)))
+			}
+		}
+		oDlgText.setPlainText("aSampleData = " + rptCodeValue([ [ aDS[:name], aRows ] ], 0))
+
+	func viewIsLoaded cName
+		for aDS in aSampleDS {
+			if lower(aDS[:name]) = lower(cName) { return true }
+		}
+		return false
+
+	func viewCell aDS, aRow, nField
+		# The text of one value of a row (a list row has the values in the order of the fields, a hash row has pairs)
+		if not islist(aRow) { return rptStr(aRow) }
+		if aDS[:kind] = 2 {
+			xValue = rptGet(aRow, aDS[:fields][nField], "")
+		else
+			xValue = ""
+			if nField <= len(aRow) { xValue = aRow[nField] }
+		}
+		if islist(xValue) { return "[ " + len(xValue) + " rows ]" }
+		return rptStr(xValue)
+
+	func copyViewText
+		oDlgText.selectAll()
+		oDlgText.copy()
+		showStatus("The rows of the data set are copied as a Ring list")
 
 	# Quick report
 	#--------------------------------------------------------------------------

@@ -73,6 +73,13 @@ func tutDialogStep
 	tutGrab(d.oDlg, "2-dataset-dialog")
 	d.oDlg.accept()
 
+func tutViewStep
+	# runs while the Sample Data window is open
+	oTutTimer2.stop()
+	d = $oRptDesigner
+	tutGrab(d.oDlg, "12-sampledata")
+	d.oDlg.accept()
+
 func tutPickField cField
 	# the same call as a double click on a field of the Data panel (fieldDoubleClicked)
 	$oRptDesigner.insertTextElement("{" + cField + "}")
@@ -190,6 +197,14 @@ func tutStep
 			tutGrab($oRptPreviewWin.oWin, "11-preview")
 			$oRptPreviewWin.oWin.close()
 		case 20
+			oTutTimer2 = new qTimer(NULL) {
+				setInterval(600)
+				setSingleShot(true)
+				setTimeoutEvent("tutViewStep()")
+				start()
+			}
+			d.sampleDataDialog()
+		case 21
 			tutCompress()
 			d.oWin.close()
 			bye

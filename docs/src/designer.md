@@ -61,7 +61,9 @@ Right click an element for Edit content, Conditional formatting, Cut, Copy, Past
 | **Edit** | Undo, Redo, Cut, Copy, Paste, Duplicate, Select All |
 | **Arrange** | Bring to Front, Send to Back, the Align entries, Same Width/Height, Distribute |
 | **Report** | Report Properties, Data Sets and Parameters, Groups, Conditional Formatting, Quick Report, Mirror Layout, Add Band, Delete Selected Band |
-| **View** | zoom, Fit Width, Show Grid, Snap to Grid, Grid Size |
+| **View** | zoom, Fit Width, Sample Data, Show Grid, Snap to Grid, Grid Size |
+
+**Sample Data** (View menu) shows the rows that the preview uses, one data set at a time: a table with the field names as headers, and the same rows as a Ring list (**Copy as Ring list**). A line above says if the rows were loaded from the sample data file or generated from the field names (40 rows). The window is read only and shows the first 1000 rows.
 
 **Quick Report** asks for a data set and builds a tabular layout from its fields: a column header and a detail row.
 

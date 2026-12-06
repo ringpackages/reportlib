@@ -208,6 +208,7 @@ class ReportDesignerController from DesignerDialogs
 		addMenuAction(oView, "Zoom Out", "zoomout", "Ctrl+-", this.Method(:zoomOut))
 		addMenuAction(oView, "Zoom 100%", "", "Ctrl+0", this.Method(:zoomReset))
 		addMenuAction(oView, "Fit Width", "fitwidth", "", this.Method(:zoomFitWidth))
+		addMenuAction(oView, "Sample Data...", "data", "", this.Method(:sampleDataDialog))
 		oView.addSeparator()
 		oActGrid = addMenuAction(oView, "Show Grid", "grid", "", this.Method(:toggleGrid))
 		oActGrid.setCheckable(true)
