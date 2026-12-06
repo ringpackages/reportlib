@@ -277,7 +277,8 @@ class ReportRenderer from ReportCrosstabPainter
 			if aDefs[nEl][:rtl] { oPainter.setLayoutDirection(1) }
 			nAscent = oFonts.ascent(nFont)
 			cAlign = aDefs[nEl][:align]
-			for i = 1 to len(aLines) {
+			nLenLines = len(aLines)
+			for i = 1 to nLenLines {
 				cLine = aLines[i]
 				if cLine != "" {
 					nWidth = oFonts.textWidth(nFont, cLine)

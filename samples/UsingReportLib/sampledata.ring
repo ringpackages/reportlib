@@ -44,7 +44,8 @@ func sampleStaff
 	aPositions = [ "Sales Manager", "Support Engineer", "Senior Developer", "Financial Analyst", "UX Designer", "QA Lead" ]
 	aDeps = [ "Sales", "Support", "Development", "Finance" ]
 	aRows = []
-	for i = 1 to len(aNames) {
+	nLenNames = len(aNames)
+	for i = 1 to nLenNames {
 		cMail = lower(substr(aNames[i], " ", ".")) + "@ringsystems.example"
 		aRows + [ :name = aNames[i], :position = aPositions[i % 6 + 1], :department = aDeps[i % 4 + 1],
 			  :email = cMail, :phone = "+20 10 " + (1000 + i * 137) + " " + (2000 + i * 91),
@@ -61,7 +62,8 @@ func sampleSales
 	aRows = []
 	for m = 1 to 12 {
 		for r = 1 to 3 {
-			for p = 1 to len(aProducts) {
+			nLenProducts = len(aProducts)
+			for p = 1 to nLenProducts {
 				nUnits = 4 + (m * 7 + r * 5 + p * 3) % 9 + floor(m / 3)
 				nSales = nUnits * aProducts[p][3]
 				nCost = nSales * (0.55 + ((m + p) % 4) * 0.04)
@@ -78,11 +80,13 @@ func sampleGrades
 		   "Mazen", "Nour", "Omar", "Perla", "Qais", "Rana", "Sami", "Tala", "Usama", "Vera", "Wael", "Xena", "Yara", "Ziad" ]
 	aLast = [ "Haddad", "Mansour", "Saleh", "Nasser", "Farouk", "Khoury", "Barakat", "Aziz", "Darwish", "Hakim", "Issa", "Jaber" ]
 	aRows = []
+	nLenFirst = len(aFirst)
+	nLenLast = len(aLast)
 	for c = 1 to 3 {
 		for s = 1 to 34 {
 			nSeed = c * 131 + s * 17
 			aRows + [ :class = "Class " + char(64 + c) + (c + 6),
-				  :student = aFirst[(s * 3 + c) % len(aFirst) + 1] + " " + aLast[(s * 5 + c * 2) % len(aLast) + 1],
+				  :student = aFirst[(s * 3 + c) % nLenFirst + 1] + " " + aLast[(s * 5 + c * 2) % nLenLast + 1],
 				  :math = 35 + (nSeed * 7) % 66, :science = 40 + (nSeed * 11) % 61,
 				  :english = 38 + (nSeed * 13) % 63, :history = 42 + (nSeed * 5) % 59 ]
 		}
@@ -97,8 +101,10 @@ func sampleStock
 		   [ "USB-C Dock", "Accessories", 95 ], [ "Router", "Network", 70 ], [ "Switch 24p", "Network", 210 ],
 		   [ "Label Printer", "Printers", 260 ], [ "Laser Printer", "Printers", 330 ], [ "Webcam", "Accessories", 45 ] ]
 	aRows = []
-	for w = 1 to len(aWare) {
-		for i = 1 to len(aItems) {
+	nLenWare = len(aWare)
+	for w = 1 to nLenWare {
+		nLenItems = len(aItems)
+		for i = 1 to nLenItems {
 			nSeed = w * 53 + i * 29
 			nMin = 8 + (nSeed % 12)
 			nQty = (nSeed * 7) % 60

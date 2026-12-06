@@ -3,7 +3,8 @@
 load "guilib.ring"
 load "reportlib.ring"
 
-for i = 3 to len(sysargv) {
+nLenSysargv = len(sysargv)
+for i = 3 to nLenSysargv {
 	oTpl = new ReportTemplate()
 	if oTpl.loadFile(sysargv[i]) and oTpl.saveFile(sysargv[i]) {
 		see sysargv[i] + " : converted" + nl

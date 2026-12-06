@@ -245,9 +245,11 @@ class ReportTemplate
 			}
 		}
 		aData[:nextid] = nMaxID + 1
-		for b = 1 to len(aData[:bands]) {
+		nLenDataBands2 = len(aData[:bands])
+		for b = 1 to nLenDataBands2 {
 			if not rptHasKey(aData[:bands][b], "elements") { aData[:bands][b][:elements] = [] }
-			for e = 1 to len(aData[:bands][b][:elements]) {
+			nLenDataBandsBElements2 = len(aData[:bands][b][:elements])
+			for e = 1 to nLenDataBandsBElements2 {
 				if rptGet(aData[:bands][b][:elements][e], "id", 0) = 0 {
 					aData[:bands][b][:elements][e][:id] = aData[:nextid]
 					aData[:nextid]++
@@ -311,8 +313,10 @@ class ReportTemplate
 		# column of a table goes to the right) ; text alignments, borders and margins are
 		# swapped too, and the report is marked right to left. Calling it twice restores the layout.
 		nW = contentWidth()
-		for b = 1 to len(aData[:bands]) {
-			for e = 1 to len(aData[:bands][b][:elements]) {
+		nLenDataBands2 = len(aData[:bands])
+		for b = 1 to nLenDataBands2 {
+			nLenDataBandsBElements2 = len(aData[:bands][b][:elements])
+			for e = 1 to nLenDataBandsBElements2 {
 				aEl = aData[:bands][b][:elements][e]
 				nElW = rptNum(rptGet(aEl, "w", 30))
 				aData[:bands][b][:elements][e][:x] = nW - rptNum(rptGet(aEl, "x", 0)) - nElW
@@ -328,7 +332,8 @@ class ReportTemplate
 				cBorder = upper(rptGet(aEl, "border", ""))
 				if cBorder != "" {
 					cNew = ""
-					for i = 1 to len(cBorder) {
+					nLenBorder = len(cBorder)
+					for i = 1 to nLenBorder {
 						c = cBorder[i]
 						if c = "L" { c = "R" elseif c = "R" c = "L" }
 						cNew += c
@@ -358,7 +363,8 @@ class ReportTemplate
 		return []
 
 	func setDataSetSchema cName, aFields
-		for i = 1 to len(aData[:datasets]) {
+		nLenDataDatasets = len(aData[:datasets])
+		for i = 1 to nLenDataDatasets {
 			if lower(aData[:datasets][i][:name]) = lower(cName) {
 				aData[:datasets][i][:fields] = aFields
 				lModified = true
@@ -369,7 +375,8 @@ class ReportTemplate
 		lModified = true
 
 	func removeDataSetSchema cName
-		for i = 1 to len(aData[:datasets]) {
+		nLenDataDatasets = len(aData[:datasets])
+		for i = 1 to nLenDataDatasets {
 			if lower(aData[:datasets][i][:name]) = lower(cName) {
 				del(aData[:datasets], i)
 				lModified = true
@@ -408,7 +415,8 @@ class ReportTemplate
 	func removeGroup nLevel
 		# Remove the group and its bands, re-number the deeper groups
 		del(aData[:groups], nLevel)
-		for b = len(aData[:bands]) to 1 step -1 {
+		nLenDataBands2 = len(aData[:bands])
+		for b = nLenDataBands2 to 1 step -1 {
 			cType = aData[:bands][b][:type]
 			if cType = C_BAND_GROUPHEADER or cType = C_BAND_GROUPFOOTER {
 				nBandLevel = aData[:bands][b][:level]
@@ -429,7 +437,8 @@ class ReportTemplate
 		aTemp = aData[:groups][nLevel]
 		aData[:groups][nLevel] = aData[:groups][nOther]
 		aData[:groups][nOther] = aTemp
-		for b = 1 to len(aData[:bands]) {
+		nLenDataBands2 = len(aData[:bands])
+		for b = 1 to nLenDataBands2 {
 			cType = aData[:bands][b][:type]
 			if cType = C_BAND_GROUPHEADER or cType = C_BAND_GROUPFOOTER {
 				nBandLevel = aData[:bands][b][:level]
@@ -474,7 +483,8 @@ class ReportTemplate
 		return cTitle
 
 	func findBand cType, nLevel
-		for i = 1 to len(aData[:bands]) {
+		nLenDataBands = len(aData[:bands])
+		for i = 1 to nLenDataBands {
 			if aData[:bands][i][:type] = cType and rptGet(aData[:bands][i], "level", 0) = nLevel {
 				return i
 			}
@@ -496,7 +506,8 @@ class ReportTemplate
 		lModified = true
 		# Find it again (after sorting) : the last band with this type/level
 		nFound = 0
-		for i = 1 to len(aData[:bands]) {
+		nLenDataBands = len(aData[:bands])
+		for i = 1 to nLenDataBands {
 			if aData[:bands][i][:type] = cType and aData[:bands][i][:level] = nLevel { nFound = i }
 		}
 		return nFound
@@ -509,7 +520,8 @@ class ReportTemplate
 		# Keep the bands in printing order (stable, using the rank, level and order)
 		aKeys = []
 		aIdx = []
-		for i = 1 to len(aData[:bands]) {
+		nLenDataBands = len(aData[:bands])
+		for i = 1 to nLenDataBands {
 			cType = aData[:bands][i][:type]
 			nLevel = rptGet(aData[:bands][i], "level", 0)
 			nKey = rptBandRank(cType) * 10000 + i
@@ -555,8 +567,10 @@ class ReportTemplate
 
 	func findElement nID
 		# Returns [ band, element ] positions or [0,0]
-		for b = 1 to len(aData[:bands]) {
-			for e = 1 to len(aData[:bands][b][:elements]) {
+		nLenDataBands = len(aData[:bands])
+		for b = 1 to nLenDataBands {
+			nLenDataBandsBElements = len(aData[:bands][b][:elements])
+			for e = 1 to nLenDataBandsBElements {
 				if aData[:bands][b][:elements][e][:id] = nID { return [ b, e ] }
 			}
 		}
@@ -606,7 +620,8 @@ class ReportTemplate
 
 	func allElementIDs
 		aIDs = []
-		for b = 1 to len(aData[:bands]) {
+		nLenDataBands = len(aData[:bands])
+		for b = 1 to nLenDataBands {
 			for aEl in aData[:bands][b][:elements] { aIDs + aEl[:id] }
 		}
 		return aIDs
@@ -648,7 +663,8 @@ class ReportTemplate
 		while true {
 			cName = cPrefix + nCount
 			lFree = true
-			for b = 1 to len(aData[:bands]) {
+			nLenDataBands = len(aData[:bands])
+			for b = 1 to nLenDataBands {
 				for aEl in aData[:bands][b][:elements] {
 					if rptGet(aEl, "name", "") = cName { lFree = false exit }
 				}

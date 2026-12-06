@@ -85,7 +85,8 @@ func rptKeepExprLtr cText
 	if substr(cText, "{") = 0 { return cText }
 	cOut = ""
 	nDepth = 0
-	for i = 1 to len(cText) {
+	nLenText = len(cText)
+	for i = 1 to nLenText {
 		c = cText[i]
 		if c = "{" {
 			if nDepth = 0 { cOut += char(226) + char(128) + char(170) }
@@ -102,7 +103,8 @@ func rptKeepExprLtr cText
 func rptArabicDigits cText
 	# 0-9 -> Arabic-Indic digits (U+0660..), "," -> U+066C, "." -> U+066B (UTF-8 strings)
 	cOut = ""
-	for i = 1 to len(cText) {
+	nLenText = len(cText)
+	for i = 1 to nLenText {
 		c = cText[i]
 		if isdigit(c) {
 			cOut += char(217) + char(160 + ascii(c) - 48)
@@ -258,21 +260,24 @@ func rptFileName cPath
 	# File name without the folder
 	cPath = substr(cPath, "\", "/")
 	nPos = 0
-	for i = len(cPath) to 1 step -1 {
+	nLenPath = len(cPath)
+	for i = nLenPath to 1 step -1 {
 		if cPath[i] = "/" { nPos = i exit }
 	}
 	return substr(cPath, nPos + 1)
 
 func rptFileDir cPath
 	cPath = substr(cPath, "\", "/")
-	for i = len(cPath) to 1 step -1 {
+	nLenPath = len(cPath)
+	for i = nLenPath to 1 step -1 {
 		if cPath[i] = "/" { return left(cPath, i - 1) }
 	}
 	return ""
 
 func rptBaseName cPath
 	cName = rptFileName(cPath)
-	for i = len(cName) to 1 step -1 {
+	nLenName = len(cName)
+	for i = nLenName to 1 step -1 {
 		if cName[i] = "." { return left(cName, i - 1) }
 	}
 	return cName
@@ -344,7 +349,8 @@ func rptRoman nValue, lLower
 	aVals = [ 1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1 ]
 	aSyms = [ "M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I" ]
 	cOut = ""
-	for i = 1 to len(aVals) {
+	nLenVals = len(aVals)
+	for i = 1 to nLenVals {
 		while nValue >= aVals[i] {
 			cOut += aSyms[i]
 			nValue -= aVals[i]
@@ -375,7 +381,8 @@ func rptParseStyle cSet
 		cVal = trim(substr(cPart, nEq + 1))
 		if cKey = "" { loop }
 		lNum = ( cVal != "" and cVal != "-" and cVal != "." )
-		for i = 1 to len(cVal) {
+		nLenVal = len(cVal)
+		for i = 1 to nLenVal {
 			if not find([ "0","1","2","3","4","5","6","7","8","9","." ], substr(cVal, i, 1)) and not ( i = 1 and substr(cVal, 1, 1) = "-" ) {
 				lNum = false
 				exit
@@ -448,7 +455,8 @@ func rptStringLiteral cText
 	if substr(cText, "`") = 0 { return "`" + cText + "`" }
 	cOut = ""
 	cPiece = ""
-	for i = 1 to len(cText) {
+	nLenText = len(cText)
+	for i = 1 to nLenText {
 		c = cText[i]
 		if c = '"' {
 			if cPiece != "" {
@@ -471,7 +479,8 @@ func rptStringLiteral cText
 func rptKeyOk cKey
 	# Can :key be written ? (a name, that is not a keyword of Ring: the security check refuses the keywords)
 	if cKey = "" { return false }
-	for i = 1 to len(cKey) {
+	nLenKey = len(cKey)
+	for i = 1 to nLenKey {
 		c = cKey[i]
 		if not (isalnum(c) or c = "_") { return false }
 	}

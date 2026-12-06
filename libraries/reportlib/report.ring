@@ -94,7 +94,8 @@ class Report
 		lGenerated = false
 
 	func findDataSet cName
-		for i = 1 to len(aDataSets) {
+		nLenDataSets = len(aDataSets)
+		for i = 1 to nLenDataSets {
 			if lower(aDataSets[i][:name]) = lower(cName) { return i }
 		}
 		return 0

@@ -173,7 +173,8 @@ func makeCatalog
 		   [ "INVENTORY VALUE", "{sum(price * stock)}", "#f7971e", "#ffd200", "$#,##0" ],
 		   [ "AVERAGE PRICE", "{avg(price)}", "#11998e", "#38ef7d", "$#,##0.00" ],
 		   [ "AVERAGE RATING", "{avg(rating)}", "#ee0979", "#ff6a00", "0.0" ] ]
-	for i = 1 to len(aTiles) {
+	nLenTiles = len(aTiles)
+	for i = 1 to nLenTiles {
 		nX = 14 + (i - 1) * 69
 		shp(oTpl, nHead, nX, 38, 63, 28, [:shape = "rounded",:radius = 4,:fill = aTiles[i][3],:fill2 = aTiles[i][4],
 			:gradient = "horizontal",:bordercolor = "",:shadow = 1.2])
@@ -293,7 +294,8 @@ func makeDashboard
 		   [ "TOTAL COST", "{sum(cost)}", "$#,##0", "#f7971e", "#ffd200" ],
 		   [ "PROFIT", "{sum(sales - cost)}", "$#,##0", "#11998e", "#38ef7d" ],
 		   [ "MARGIN", "{round(sum(sales - cost) / sum(sales) * 100, 1)}", "", "#ee0979", "#ff6a00" ] ]
-	for i = 1 to len(aTiles) {
+	nLenTiles = len(aTiles)
+	for i = 1 to nLenTiles {
 		nX = 14 + (i - 1) * 68.7
 		shp(oTpl, nHead, nX, 24, 62, 22, [:shape = "rounded",:radius = 3.5,:fill = aTiles[i][4],:fill2 = aTiles[i][5],
 			:gradient = "horizontal",:bordercolor = "",:shadow = 1])

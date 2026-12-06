@@ -412,7 +412,9 @@ class ReportGenerator
 			aDef[:valueasts] + oParser.parse(cValue, C_SCOPE_REPORT, 0)
 		}
 		aNames = rptSplitTop(aDef[:seriesnames], ",")
-		for i = len(aNames) + 1 to len(aDef[:valuetexts]) { aNames + aDef[:valuetexts][i] }
+		nLenNames2 = len(aNames)
+		nLenDefValuetexts = len(aDef[:valuetexts])
+		for i = nLenNames2 + 1 to nLenDefValuetexts { aNames + aDef[:valuetexts][i] }
 		aDef[:names] = aNames
 		aColors = rptSplitTop(aDef[:colors], ",")
 		if len(aColors) = 0 { aColors = rptChartPalette() }
@@ -499,7 +501,8 @@ class ReportGenerator
 		aSubGens[nGen].setData(aSubDS, aSubPars)
 		aSubGens[nGen].generate()
 		aItems = aSubGens[nGen].pageItems(1)
-		for i = 1 to len(aItems) { aItems[i][C_I_EL] += aDef[:subbase] }
+		nLenItems2 = len(aItems)
+		for i = 1 to nLenItems2 { aItems[i][C_I_EL] += aDef[:subbase] }
 		return [ aItems, aSubGens[nGen].nUsedHeight, false ]
 
 	func compileCrosstab aDef, nScope, nLevel
@@ -562,7 +565,8 @@ class ReportGenerator
 		if nDS = nMainDS and not lTemp {
 			aRows = aOrder
 		else
-			for r = 1 to len(oCtx.aDataSets[nDS][:rows]) { aRows + r }
+			nLenCtxADataSetsNDSRows = len(oCtx.aDataSets[nDS][:rows])
+			for r = 1 to nLenCtxADataSetsNDSRows { aRows + r }
 		}
 		oCtx.pushFrame(nDS, 0)
 		for r in aRows {
@@ -583,8 +587,9 @@ class ReportGenerator
 		aLabels = [ "A", "B", "C", "D", "E" ]
 		aNames = []
 		aValues = []
+		nLenNamesDef = len(aDef[:names])
 		for s = 1 to nSeries {
-			if s <= len(aDef[:names]) { aNames + aDef[:names][s] else aNames + ("Series " + s) }
+			if s <= nLenNamesDef { aNames + aDef[:names][s] else aNames + ("Series " + s) }
 			aSeries = []
 			for i = 1 to 5 { aSeries + ( 30 + (i * 37 + s * 23) % 60 ) }
 			aValues + aSeries
@@ -616,7 +621,8 @@ class ReportGenerator
 		if nDS = nMainDS and not lTemp {
 			aRows = aOrder
 		else
-			for r = 1 to len(oCtx.aDataSets[nDS][:rows]) { aRows + r }
+			nLenCtxADataSetsNDSRows = len(oCtx.aDataSets[nDS][:rows])
+			for r = 1 to nLenCtxADataSetsNDSRows { aRows + r }
 		}
 		aRawLabels = []
 		aRawValues = []
@@ -642,7 +648,8 @@ class ReportGenerator
 			aValues = aRawValues
 		else
 			aCounts = []
-			for r = 1 to len(aRawLabels) {
+			nLenRawLabels = len(aRawLabels)
+			for r = 1 to nLenRawLabels {
 				nPos = find(aLabels, aRawLabels[r])
 				if nPos = 0 {
 					aLabels + aRawLabels[r]
@@ -659,7 +666,8 @@ class ReportGenerator
 			}
 			if cAggregate = "avg" {
 				for s = 1 to nSeries {
-					for i = 1 to len(aLabels) { aValues[s][i] = aValues[s][i] / aCounts[i] }
+					nLenLabels = len(aLabels)
+					for i = 1 to nLenLabels { aValues[s][i] = aValues[s][i] / aCounts[i] }
 				}
 			}
 		}
@@ -667,7 +675,8 @@ class ReportGenerator
 		cSort = lower(aDef[:sort])
 		if (cSort = "asc" or cSort = "desc") and len(aLabels) > 1 {
 			aIdx = []
-			for i = 1 to len(aLabels) { aIdx + i }
+			nLenLabels = len(aLabels)
+			for i = 1 to nLenLabels { aIdx + i }
 			aIdx = rptMergeSort(aValues[1], aIdx, cSort = "desc")
 			aNewLabels = []
 			aNewValues = []
@@ -682,9 +691,17 @@ class ReportGenerator
 		nTop = floor(rptNum(aDef[:top]))
 		if nTop > 0 and len(aLabels) > nTop {
 			for s = 1 to nSeries {
-				while len(aValues[s]) > nTop { del(aValues[s], len(aValues[s])) }
+				nValueCount = len(aValues[s])
+				while nValueCount > nTop {
+					del(aValues[s], nValueCount)
+					nValueCount--
+				}
 			}
-			while len(aLabels) > nTop { del(aLabels, len(aLabels)) }
+			nLabelCount = len(aLabels)
+			while nLabelCount > nTop {
+				del(aLabels, nLabelCount)
+				nLabelCount--
+			}
 		}
 		return [ aLabels, aDef[:names], aValues ]
 
@@ -729,14 +746,16 @@ class ReportGenerator
 			for g = 1 to nGroups {
 				aKeyLists[g] + rptEval(aGroupAST[g], oCtx)
 			}
-			for s = 1 to len(aSortAST) {
+			nLenSortAST = len(aSortAST)
+			for s = 1 to nLenSortAST {
 				aKeyLists[nGroups + s] + rptEval(aSortAST[s], oCtx)
 			}
 		}
 		# Stable sort : from the least important key to the most important one
 		if nKeys > 0 and len(aOrder) > 1 {
 			aPos = []
-			for i = 1 to len(aOrder) { aPos + i }
+			nLenOrder = len(aOrder)
+			for i = 1 to nLenOrder { aPos + i }
 			for k = nKeys to 1 step -1 {
 				lDesc = false
 				if k > nGroups { lDesc = aSortDesc[k - nGroups] else lDesc = ( rptGet(aTpl[:groups][k], "desc", 0) != 0 ) }
@@ -790,7 +809,8 @@ class ReportGenerator
 		oCtx.nRow = 0
 		oCtx.nGroupRow = 0
 		oCtx.nPage = 1
-		for i = 1 to len(aDupLast) { aDupLast[i] = "" }
+		nLenDupLast = len(aDupLast)
+		for i = 1 to nLenDupLast { aDupLast[i] = "" }
 		nPageNo = 0
 		nSection = 1
 		nSecFirst = 1
@@ -851,7 +871,8 @@ class ReportGenerator
 	#--------------------------------------------------------------------------
 
 	func findBandIndex cType, nLevel
-		for i = 1 to len(aBands) {
+		nLenBands = len(aBands)
+		for i = 1 to nLenBands {
 			if aBands[i][:type] = cType and aBands[i][:level] = nLevel and aBands[i][:source] = "" {
 				return i
 			}
@@ -866,7 +887,8 @@ class ReportGenerator
 			nSecFirst = nPageNo
 			lNewSection = false
 		}
-		while len(aSecCount) < nSection { aSecCount + 0 }
+		nSecCountLen = len(aSecCount)
+		for nPad = nSecCountLen + 1 to nSection { aSecCount + 0 }
 		aSecCount[nSection]++
 		oCtx.nSheet = nPageNo
 		oCtx.nPage = nPageNo - nSecFirst + nStartPage
@@ -939,7 +961,8 @@ class ReportGenerator
 		for g = nChange to nGroups {
 			if not rptGet(aTpl[:groups][g], "keep", 0) { loop }
 			nRows = 1
-			for j = k + 1 to len(aOrder) {
+			nLenOrder = len(aOrder)
+			for j = k + 1 to nLenOrder {
 				oCtx.setRow(aOrder[j])
 				lSame = true
 				for h = 1 to g {
@@ -1002,7 +1025,8 @@ class ReportGenerator
 					aSecCount[nSection]--
 					nSection++
 					nSecFirst = nPageNo
-					while len(aSecCount) < nSection { aSecCount + 0 }
+					nSecCountLen = len(aSecCount)
+					for nPad = nSecCountLen + 1 to nSection { aSecCount + 0 }
 					aSecCount[nSection]++
 					oCtx.nPage = nStartPage
 					if nSection <= len(aSecLen) { oCtx.nPages = aSecLen[nSection] + nStartPage - 1 else oCtx.nPages = nStartPage }
@@ -1122,7 +1146,8 @@ class ReportGenerator
 				if aItem[C_I_Y] + aItem[C_I_H] > nHeight { nHeight = aItem[C_I_Y] + aItem[C_I_H] }
 			}
 		}
-		for i = 1 to len(aItems) {
+		nLenItems2 = len(aItems)
+		for i = 1 to nLenItems2 {
 			if aElDefs[aItems[i][C_I_EL]][:stretch] {
 				aItems[i][C_I_H] = nHeight - aItems[i][C_I_Y]
 			}

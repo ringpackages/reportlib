@@ -188,7 +188,8 @@ func rptDrawIcon oP, cName
 			rptIconPen(oP, C_ICON_DARK, 1)
 			aX = [4,7,9,13,15,18,21,23,26]
 			aW = [2,1,3,1,2,2,1,3,2]
-			for i = 1 to len(aX) { oP.drawRect(aX[i], 5, aW[i], 22) }
+			nLenX = len(aX)
+			for i = 1 to nLenX { oP.drawRect(aX[i], 5, aW[i], 22) }
 		case "grid"
 			rptIconPen(oP, C_ICON_DARK, 1)
 			for i = 0 to 4 {

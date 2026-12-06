@@ -39,7 +39,8 @@ func rptFormat value, cFormat
 func rptTitleCase cText
 	cOut = ""
 	lStart = true
-	for i = 1 to len(cText) {
+	nLenText = len(cText)
+	for i = 1 to nLenText {
 		c = cText[i]
 		if lStart { cOut += upper(c) else cOut += lower(c) }
 		lStart = (c = " " or c = "-" or c = "_")
@@ -72,7 +73,8 @@ func rptFormatNumber nValue, cFormat
 	nMinInt = 0
 	nMinFrac = 0
 	nMaxFrac = 0
-	for i = 1 to len(cPattern) {
+	nLenPattern = len(cPattern)
+	for i = 1 to nLenPattern {
 		c = cPattern[i]
 		if nDot = 0 or i < nDot {
 			if c = "," { lThousands = true }
@@ -92,8 +94,10 @@ func rptFormatNumber nValue, cFormat
 	if nMaxFrac = 0 { cFrac = "" }
 
 	# Remove optional fraction digits ('#') that are zeros
-	while len(cFrac) > nMinFrac and right(cFrac,1) = "0" {
-		cFrac = left(cFrac, len(cFrac) - 1)
+	nFracLen = len(cFrac)
+	while nFracLen > nMinFrac and right(cFrac,1) = "0" {
+		nFracLen--
+		cFrac = left(cFrac, nFracLen)
 	}
 	cInt = rptPadLeft(cInt, nMinInt, "0")
 	if nMinInt = 0 and cInt = "0" and cFrac != "" { cInt = "" }
@@ -162,7 +166,8 @@ func rptParseDate value
 	aTime = [0,0,0]
 	if cTime != "" {
 		aT = rptSplit(cTime, ":")
-		for i = 1 to rptMin(len(aT),3) {
+		nLenT = len(aT)
+		for i = 1 to rptMin(nLenT,3) {
 			if rptIsNumeric(aT[i]) { aTime[i] = number(aT[i]) }
 		}
 	}

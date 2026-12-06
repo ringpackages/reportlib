@@ -38,7 +38,8 @@ func rptMakeDataSet cName, aData, aColumns
 		aFields = rptCollectKeys(aData)
 	else
 		nMax = 0
-		for i = 1 to rptMin(len(aData), 50) {
+		nLenData2 = len(aData)
+		for i = 1 to rptMin(nLenData2, 50) {
 			if islist(aData[i]) and len(aData[i]) > nMax { nMax = len(aData[i]) }
 		}
 		for i = 1 to nMax { aFields + ( "col" + i ) }
@@ -56,7 +57,8 @@ func rptMakeDataSet cName, aData, aColumns
 func rptCollectKeys aRows
 	# Field names of hash rows (union of the keys of the first rows)
 	aFields = []
-	for i = 1 to rptMin(len(aRows), 100) {
+	nLenRows = len(aRows)
+	for i = 1 to rptMin(nLenRows, 100) {
 		aRow = aRows[i]
 		if not islist(aRow) { loop }
 		for aPair in aRow {
@@ -111,7 +113,8 @@ class ReportContext
 
 	func dataSetIndex cName
 		cName = lower(cName)
-		for i = 1 to len(aDataSets) {
+		nLenDataSets = len(aDataSets)
+		for i = 1 to nLenDataSets {
 			if lower(aDataSets[i][:name]) = cName { return i }
 		}
 		return 0

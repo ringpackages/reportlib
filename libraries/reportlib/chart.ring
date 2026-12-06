@@ -16,7 +16,8 @@ func rptSplitTop cText, cSeparator
 	cCurrent = ""
 	nDepth = 0
 	cQuote = ""
-	for i = 1 to len(cText) {
+	nLenText = len(cText)
+	for i = 1 to nLenText {
 		c = cText[i]
 		if cQuote != "" {
 			cCurrent += c

@@ -8,12 +8,14 @@ new qApp {
 	makeBanner()
 	aAvatarColors = [ ["#ff9a8b","#ff6a88"], ["#84fab0","#8fd3f4"], ["#a18cd1","#fbc2eb"],
 			  ["#fccb90","#d57eeb"], ["#43e97b","#38f9d7"], ["#fa709a","#fee140"] ]
-	for i = 1 to len(aAvatarColors) {
+	nLenAvatarColors = len(aAvatarColors)
+	for i = 1 to nLenAvatarColors {
 		makeAvatar("images/avatar" + i + ".png", aAvatarColors[i][1], aAvatarColors[i][2], i)
 	}
 	aProductColors = [ ["#e0eafc","#cfdef3"], ["#fdfbfb","#ebedee"], ["#ffecd2","#fcb69f"],
 			   ["#d4fc79","#96e6a1"], ["#c3cfe2","#f5f7fa"], ["#f6d365","#fda085"] ]
-	for i = 1 to len(aProductColors) {
+	nLenProductColors = len(aProductColors)
+	for i = 1 to nLenProductColors {
 		makeProduct("images/product" + i + ".png", aProductColors[i][1], aProductColors[i][2], i)
 	}
 	see "Images created in images/" + nl

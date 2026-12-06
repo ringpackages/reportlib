@@ -358,7 +358,8 @@ class ReportAggregates
 
 	func reset nScope, nLevel
 		# Reset the accumulators of a scope (groups : this level and deeper levels)
-		for i = 1 to len(aFunc) {
+		nLenFunc = len(aFunc)
+		for i = 1 to nLenFunc {
 			if aScope[i] = nScope {
 				if nScope != C_SCOPE_GROUP or aLevel[i] >= nLevel {
 					aState[i] = newState()
@@ -367,18 +368,21 @@ class ReportAggregates
 		}
 
 	func resetAll
-		for i = 1 to len(aFunc) {
+		nLenFunc = len(aFunc)
+		for i = 1 to nLenFunc {
 			aState[i] = newState()
 		}
 
 	func resetTotals
-		for i = 1 to len(aFunc) {
+		nLenFunc = len(aFunc)
+		for i = 1 to nLenFunc {
 			aTotal[i] = newState()
 		}
 
 	func accumulate oCtx, nScope, lTotals
 		# Add the current record of the context to the accumulators
-		for i = 1 to len(aFunc) {
+		nLenFunc = len(aFunc)
+		for i = 1 to nLenFunc {
 			if aScope[i] = nScope or ( lTotals and aScope[i] = C_SCOPE_REPORT ) {
 				if len(aArg[i]) = 0 {
 					v = 1

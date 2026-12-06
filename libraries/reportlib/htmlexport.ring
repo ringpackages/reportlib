@@ -49,7 +49,8 @@ func rptCsvCell cText, cSeparator
 
 func rptCsvLine aCells, cSeparator
 	cLine = ""
-	for i = 1 to len(aCells) {
+	nLenCells = len(aCells)
+	for i = 1 to nLenCells {
 		if i > 1 { cLine += cSeparator }
 		cLine += rptCsvCell(aCells[i], cSeparator)
 	}
@@ -210,7 +211,8 @@ class ReportHtmlExporter
 				cText += "</div>"
 			}
 		else
-			for i = 1 to len(aLines) {
+			nLenLines = len(aLines)
+			for i = 1 to nLenLines {
 				if i > 1 { cText += "<br>" }
 				cText += rptHtmlEscape(aLines[i])
 			}

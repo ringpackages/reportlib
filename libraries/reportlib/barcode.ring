@@ -39,7 +39,8 @@ func rptBarsFromBits cBits
 	# "10110" -> [ [1,1],[3,2] ]
 	aBars = []
 	nStart = 0
-	for i = 1 to len(cBits) {
+	nLenBits = len(cBits)
+	for i = 1 to nLenBits {
 		if cBits[i] = "1" {
 			if nStart = 0 { nStart = i }
 		else
@@ -52,13 +53,15 @@ func rptBarsFromBits cBits
 func rptCode39 cData
 	cData = upper(cData)
 	cClean = ""
-	for i = 1 to len(cData) {
+	nLenData = len(cData)
+	for i = 1 to nLenData {
 		if find($aRptCode39, cData[i], 1) > 0 and cData[i] != "*" { cClean += cData[i] }
 	}
 	cFull = "*" + cClean + "*"
 	aBars = []
 	nPos = 0
-	for i = 1 to len(cFull) {
+	nLenFull = len(cFull)
+	for i = 1 to nLenFull {
 		cPattern = $aRptCode39[ find($aRptCode39, cFull[i], 1) ][2]
 		for j = 1 to 9 {
 			if cPattern[j] = "w" { nWidth = 3 else nWidth = 1 }
@@ -80,7 +83,8 @@ func rptEAN13Check cDigits12
 func rptEAN13 cData
 	# Keep digits only, pad/truncate to 12 digits and add the check digit
 	cDigits = ""
-	for i = 1 to len(cData) {
+	nLenData = len(cData)
+	for i = 1 to nLenData {
 		if isdigit(cData[i]) { cDigits += cData[i] }
 	}
 	if len(cDigits) >= 13 { cDigits = left(cDigits, 12) }

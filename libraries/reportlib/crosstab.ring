@@ -50,7 +50,11 @@ func rptCrosstab aRowKeys, aColKeys, aValues, cAggregate, cRowSort, cColSort, nT
 	aColIdx = rptCtOrder(aCols, aColAcc, cColSort, cAggregate)
 	nTopRows = floor(rptNum(nTopRows))
 	if nTopRows > 0 {
-		while len(aRowIdx) > nTopRows { del(aRowIdx, len(aRowIdx)) }
+		nRowCount = len(aRowIdx)
+		while nRowCount > nTopRows {
+			del(aRowIdx, nRowCount)
+			nRowCount--
+		}
 	}
 	aColLabels = []
 	for c in aColIdx { aColLabels + aCols[c] }
@@ -95,12 +99,14 @@ func rptCtValue aAcc, cAggregate
 func rptCtOrder aLabels, aAcc, cSort, cAggregate
 	# Index order of the labels : asc / desc by label, totalasc / totaldesc by total, none = first seen
 	aIdx = []
-	for i = 1 to len(aLabels) { aIdx + i }
+	nLenLabels = len(aLabels)
+	for i = 1 to nLenLabels { aIdx + i }
 	cSort = lower(cSort)
 	if cSort = "asc" or cSort = "desc" { return rptMergeSort(aLabels, aIdx, cSort = "desc") }
 	if cSort = "totalasc" or cSort = "totaldesc" {
 		aTotals = []
-		for i = 1 to len(aLabels) { aTotals + rptCtValue(aAcc[i], cAggregate) }
+		nLenLabels = len(aLabels)
+		for i = 1 to nLenLabels { aTotals + rptCtValue(aAcc[i], cAggregate) }
 		return rptMergeSort(aTotals, aIdx, cSort = "totaldesc")
 	}
 	return aIdx

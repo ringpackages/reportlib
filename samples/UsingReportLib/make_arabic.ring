@@ -269,7 +269,8 @@ func makeInventory
 	txt(oTpl, nHead, 6, 11, 200, 5, "الكميات الحالية في المستودعات، والأصناف التي تحتاج إلى إعادة طلب", [ :fontsize = 9,:color = "#ffe0b2" ])
 	aCards = [ [ "عدد الأصناف", "{count()}", "#ffffff" ], [ "قيمة المخزون", "{format(sum(qty * price), '$ #,##0')}", "#ffffff" ],
 		   [ "تحتاج إعادة طلب", "{sum(iif(qty < minqty and qty > 0, 1, 0))}", "#fff3e0" ], [ "نفد المخزون", "{sum(iif(qty = 0, 1, 0))}", "#ffebee" ] ]
-	for i = 1 to len(aCards) {
+	nLenCards = len(aCards)
+	for i = 1 to nLenCards {
 		nX = (i - 1) * 69
 		shp(oTpl, nHead, nX, 22, 66, 18, [ :shape = "rounded",:radius = 2,:fill = aCards[i][3],:bordercolor = "#ffcc80",:borderwidth = 0.3 ])
 		txt(oTpl, nHead, nX + 3, 23.5, 60, 5, aCards[i][1], [ :fontsize = 8.5,:color = "#8d6e63" ])

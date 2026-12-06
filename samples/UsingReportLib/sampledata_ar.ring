@@ -14,14 +14,18 @@ func arEmployees
 	aCity = [ "القاهرة", "الرياض", "عمّان", "دبي", "الدار البيضاء", "بيروت" ]
 	aRows = []
 	nId = 1000
-	for d = 1 to len(aDept) {
+	nLenDept = len(aDept)
+	nLenFirst = len(aFirst)
+	nLenLast = len(aLast)
+	nLenCity = len(aCity)
+	for d = 1 to nLenDept {
 		for e = 1 to 8 {
 			nId++
 			nSeed = d * 37 + e * 11
 			aRows + [ :id = nId,
-				  :name = aFirst[(nSeed * 3) % len(aFirst) + 1] + " " + aLast[(nSeed * 7) % len(aLast) + 1],
+				  :name = aFirst[(nSeed * 3) % nLenFirst + 1] + " " + aLast[(nSeed * 7) % nLenLast + 1],
 				  :job = aJobs[d][e],
-				  :city = aCity[(nSeed * 5) % len(aCity) + 1],
+				  :city = aCity[(nSeed * 5) % nLenCity + 1],
 				  :hired = rptTwo(1 + (nSeed * 3) % 28) + "/" + rptTwo(1 + (nSeed * 7) % 12) + "/" + (2012 + (nSeed * 5) % 13),
 				  :salary = 3200 + (nSeed * 211) % 6800,
 				  :department = aDept[d] ]
@@ -53,11 +57,13 @@ func arGrades
 	aLast = [ "الحسن", "المصري", "الشامي", "العلي", "النجار", "الخطيب", "الحداد", "السعدي" ]
 	aClass = [ "الصف الأول", "الصف الثاني", "الصف الثالث" ]
 	aRows = []
+	nLenFirst = len(aFirst)
+	nLenLast = len(aLast)
 	for c = 1 to 3 {
 		for s = 1 to 20 {
 			nSeed = c * 131 + s * 17
 			aRows + [ :class = aClass[c],
-				  :student = aFirst[(s + c * 3) % len(aFirst) + 1] + " " + aLast[(s * 5 + c * 2) % len(aLast) + 1],
+				  :student = aFirst[(s + c * 3) % nLenFirst + 1] + " " + aLast[(s * 5 + c * 2) % nLenLast + 1],
 				  :arabic = 38 + (nSeed * 7) % 63, :math = 33 + (nSeed * 11) % 68,
 				  :science = 40 + (nSeed * 13) % 61, :english = 36 + (nSeed * 5) % 65 ]
 		}
@@ -72,8 +78,10 @@ func arStock
 		   [ "محطة ربط USB-C", "ملحقات", 95 ], [ "راوتر", "شبكات", 70 ], [ "سويتش 24 منفذ", "شبكات", 210 ],
 		   [ "طابعة ملصقات", "طابعات", 260 ], [ "طابعة ليزر", "طابعات", 330 ], [ "كاميرا ويب", "ملحقات", 45 ] ]
 	aRows = []
-	for w = 1 to len(aWare) {
-		for i = 1 to len(aItems) {
+	nLenWare = len(aWare)
+	for w = 1 to nLenWare {
+		nLenItems = len(aItems)
+		for i = 1 to nLenItems {
 			nSeed = w * 53 + i * 29
 			nMin = 8 + (nSeed % 12)
 			nQty = (nSeed * 7) % 60
@@ -90,9 +98,12 @@ func arSales
 	aRegion = [ "القاهرة", "الإسكندرية", "الرياض", "جدة", "دبي", "عمّان" ]
 	aCat = [ "إلكترونيات", "أثاث", "ملابس", "أغذية" ]
 	aRows = []
-	for m = 1 to len(aMonths) {
-		for r = 1 to len(aRegion) {
-			for c = 1 to len(aCat) {
+	nLenMonths = len(aMonths)
+	for m = 1 to nLenMonths {
+		nLenRegion = len(aRegion)
+		for r = 1 to nLenRegion {
+			nLenCat = len(aCat)
+			for c = 1 to nLenCat {
 				nSeed = m * 31 + r * 17 + c * 7
 				aRows + [ :month = aMonths[m], :region = aRegion[r], :category = aCat[c],
 					  :sales = 4000 + (nSeed * 977) % 26000 ]

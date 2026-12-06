@@ -21,8 +21,10 @@ class ReportChartPainter
 	# Shorten a text to fit a width
 	func chartFit nFont, cText, nMaxWidth
 		if oFonts.textWidth(nFont, cText) <= nMaxWidth { return cText }
-		while len(cText) > 1 {
-			cText = left(cText, len(cText) - 1)
+		nTextLen = len(cText)
+		while nTextLen > 1 {
+			nTextLen--
+			cText = left(cText, nTextLen)
 			if oFonts.textWidth(nFont, cText + "..") <= nMaxWidth { return cText + ".." }
 		}
 		return cText
@@ -108,7 +110,8 @@ class ReportChartPainter
 			nMaxW = rptMin(nMaxW, floor((nRight - nLeft) * 0.4))
 			nTotalW = nBox + 12 + nMaxW
 			if lDraw {
-				for i = 1 to len(aItems) {
+				nLenItems = len(aItems)
+				for i = 1 to nLenItems {
 					yy = nEdge + (i - 1) * nRowH
 					oPainter.fillRect(nRight - nTotalW, yy + 2, nBox, nBox, brush(chartColor(aDef, i)))
 					chartText(oPainter, nFont, chartFit(nFont, aItems[i], nMaxW), nRight - nTotalW + nBox + 12, yy, "left", aDef[:textcolor])
@@ -120,7 +123,8 @@ class ReportChartPainter
 		nRows = 1
 		xx = nLeft
 		aRowStart = []
-		for i = 1 to len(aItems) {
+		nLenItems = len(aItems)
+		for i = 1 to nLenItems {
 			nItemW = nBox + 12 + oFonts.textWidth(nFont, aItems[i]) + 30
 			if xx + nItemW > nRight and xx > nLeft {
 				nRows++
@@ -131,7 +135,8 @@ class ReportChartPainter
 		}
 		nTotalH = nRows * nRowH
 		if lDraw {
-			for i = 1 to len(aItems) {
+			nLenItems = len(aItems)
+			for i = 1 to nLenItems {
 				xx = aRowStart[i][1]
 				yy = nEdge - nTotalH + (aRowStart[i][2] - 1) * nRowH
 				oPainter.fillRect(xx, yy + 2, nBox, nBox, brush(chartColor(aDef, i)))
@@ -148,7 +153,8 @@ class ReportChartPainter
 		for i = 1 to nCats {
 			nPos = 0
 			nNeg = 0
-			for s = 1 to len(aValues) {
+			nLenValues = len(aValues)
+			for s = 1 to nLenValues {
 				v = aValues[s][i]
 				if lStack {
 					if v >= 0 { nPos += v else nNeg += v }
@@ -163,7 +169,8 @@ class ReportChartPainter
 		if aDef[:kind] = "line" {
 			# a line chart does not need the zero line
 			nLo = aValues[1][1]
-			for s = 1 to len(aValues) {
+			nLenValues = len(aValues)
+			for s = 1 to nLenValues {
 				for i = 1 to nCats { nLo = rptMin(nLo, aValues[s][i]) }
 			}
 			if nLo > 0 { nMin = nLo - (nMax - nLo) * 0.1 }

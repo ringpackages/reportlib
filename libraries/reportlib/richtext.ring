@@ -13,7 +13,8 @@
 
 func rptCharPos cText, cChar, nFrom
 	# Position of the first cChar at or after nFrom (0 when missing)
-	for k = nFrom to len(cText) {
+	nLenText = len(cText)
+	for k = nFrom to nLenText {
 		if cText[k] = cChar { return k }
 	}
 	return 0
@@ -90,7 +91,8 @@ func rptRichTag aTokens, aStack, cTag, oFonts
 		cWanted = substr(cName, 2)
 		if cWanted = "strong" { cWanted = "b" }
 		if cWanted = "em" { cWanted = "i" }
-		for k = len(aStack) to 2 step -1 {
+		nLenStack = len(aStack)
+		for k = nLenStack to 2 step -1 {
 			if aStack[k][1] = cWanted {
 				del(aStack, k)
 				exit
@@ -130,7 +132,8 @@ func rptRichText oFonts, aTokens, cRun, aStyle
 	aInfo = [ aStyle[1], aStyle[2], aStyle[3], aStyle[4], aStyle[5] ]
 	cWord = ""
 	cSpaces = ""
-	for k = 1 to len(cRun) {
+	nLenRun = len(cRun)
+	for k = 1 to nLenRun {
 		c = cRun[k]
 		if c = char(13) { loop }
 		if c = char(10) or c = " " or c = char(9) {
@@ -160,7 +163,11 @@ func rptRichText oFonts, aTokens, cRun, aStyle
 
 func rptRichLine oFonts, aTokens, aDef
 	# A finished line : merges the neighbours that share a font and a color
-	while len(aTokens) > 0 and aTokens[len(aTokens)][4] = 1 { del(aTokens, len(aTokens)) }
+	nTokenCount = len(aTokens)
+	while nTokenCount > 0 and aTokens[nTokenCount][4] = 1 {
+		del(aTokens, nTokenCount)
+		nTokenCount--
+	}
 	aSegs = []
 	nHeight = 0
 	nAscent = 0
