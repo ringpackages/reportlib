@@ -243,7 +243,7 @@ class ReportDesignerController from DesignerDialogs
 		aToolActions = []
 		for aTool in [ [ "select", "Select", "select" ], [ "text", "Text", "text" ], [ "line", "Line", "line" ],
 			       [ "shape", "Rectangle", "rect" ], [ "ellipse", "Ellipse", "ellipse" ],
-			       [ "image", "Image", "image" ], [ "barcode", "Barcode", "barcode" ] ] {
+			       [ "image", "Image", "image" ], [ "barcode", "Barcode", "barcode" ], [ "chart", "Chart", "chart" ] ] {
 			oAction = newAction(aTool[2], aTool[3], "", this.Method(:setTool + "('" + aTool[1] + "')"))
 			oAction.setCheckable(true)
 			toolAdd(oTools, oAction)

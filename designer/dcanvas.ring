@@ -642,6 +642,7 @@ class DesignerCanvas from DesignerState
 			case "ellipse"	return C_EL_SHAPE
 			case "image"	return C_EL_IMAGE
 			case "barcode"	return C_EL_BARCODE
+			case "chart"	return C_EL_CHART
 		}
 		return C_EL_TEXT
 
@@ -652,6 +653,7 @@ class DesignerCanvas from DesignerState
 			case C_EL_SHAPE		return [ 30, 15 ]
 			case C_EL_IMAGE		return [ 30, 30 ]
 			case C_EL_BARCODE	return [ 50, 14 ]
+			case C_EL_CHART		return [ 90, 60 ]
 		}
 		return [ 30, 6 ]
 

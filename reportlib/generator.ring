@@ -18,6 +18,7 @@
 	C_IT_SHAPE   = 3
 	C_IT_IMAGE   = 4		# data = file name
 	C_IT_BARCODE = 5		# data = text to encode
+	C_IT_CHART   = 6		# data = [ labels, series names, values (series x labels) ]
 
 # Display item fields
 	C_I_TYPE = 1
@@ -265,6 +266,8 @@ class ReportGenerator
 			case C_EL_BARCODE
 				aDef[:parts] = compileParts(aDef[:data], nScope, nLevel)
 				aDef[:font] = oFonts.fontIndex(aDef[:fontname], rptFontPx(aDef[:fontsize]), 0, 0, 0)
+			case C_EL_CHART
+				compileChart(aDef, nScope, nLevel)
 			case C_EL_LINE
 				aDef[:lwu] = rptMax(1, rptU(aDef[:linewidth]))
 			case C_EL_SHAPE
@@ -279,6 +282,159 @@ class ReportGenerator
 		aElDefs + aDef
 		aDupLast + ""
 		return len(aElDefs)
+
+	# Charts
+	#--------------------------------------------------------------------------
+
+	func compileChart aDef, nScope, nLevel
+		aDef[:font] = oFonts.fontIndex(aDef[:fontname], rptFontPx(aDef[:fontsize]), 0, 0, 0)
+		aDef[:fontb] = oFonts.fontIndex(aDef[:fontname], rptFontPx(aDef[:fontsize]), 1, 0, 0)
+		aDef[:fontt] = oFonts.fontIndex(aDef[:fontname], rptFontPx(aDef[:fontsize] + 3), 1, 0, 0)
+		aDef[:bwu] = rptMax(1, rptU(aDef[:borderwidth]))
+		aDef[:srcast] = []
+		if trim(aDef[:source]) != "" and not lDesignMode {
+			aDef[:srcast] = oParser.parse(aDef[:source], C_SCOPE_REPORT, 0)
+		}
+		aDef[:labelast] = []
+		if trim(aDef[:label]) != "" {
+			aDef[:labelast] = oParser.parse(aDef[:label], C_SCOPE_REPORT, 0)
+		}
+		aDef[:valuetexts] = rptSplitTop(aDef[:values], ",")
+		aDef[:valueasts] = []
+		for cValue in aDef[:valuetexts] {
+			aDef[:valueasts] + oParser.parse(cValue, C_SCOPE_REPORT, 0)
+		}
+		aNames = rptSplitTop(aDef[:seriesnames], ",")
+		for i = len(aNames) + 1 to len(aDef[:valuetexts]) { aNames + aDef[:valuetexts][i] }
+		aDef[:names] = aNames
+		aColors = rptSplitTop(aDef[:colors], ",")
+		if len(aColors) = 0 { aColors = rptChartPalette() }
+		aDef[:colorlist] = aColors
+
+	func chartSampleData nEl
+		# Design mode : fake data so the chart can be seen on the canvas
+		aDef = aElDefs[nEl]
+		nSeries = rptMax(len(aDef[:valueasts]), 1)
+		if aDef[:kind] = "pie" or aDef[:kind] = "donut" { nSeries = 1 }
+		aLabels = [ "A", "B", "C", "D", "E" ]
+		aNames = []
+		aValues = []
+		for s = 1 to nSeries {
+			if s <= len(aDef[:names]) { aNames + aDef[:names][s] else aNames + ("Series " + s) }
+			aSeries = []
+			for i = 1 to 5 { aSeries + ( 30 + (i * 37 + s * 23) % 60 ) }
+			aValues + aSeries
+		}
+		return [ aLabels, aNames, aValues ]
+
+	func chartData nEl
+		# Reads the rows of the source data set and builds [ labels, names, values ]
+		aDef = aElDefs[nEl]
+		nSeries = len(aDef[:valueasts])
+		aLabels = []
+		aValues = []
+		for s = 1 to nSeries { aValues + [] }
+		if nSeries = 0 { return [ aLabels, aDef[:names], aValues ] }
+		cSource = trim(aDef[:source])
+		lTemp = false
+		nMainDS = findMainDataSet()
+		if cSource = "" { nDS = nMainDS else nDS = oCtx.dataSetIndex(cSource) }
+		if nDS = 0 and len(aDef[:srcast]) > 0 {
+			xList = rptEval(aDef[:srcast], oCtx)
+			if islist(xList) {
+				nDS = oCtx.addDataSet(rptMakeDataSet("", xList, []))
+				lTemp = true
+			}
+		}
+		if nDS = 0 { return [ aLabels, aDef[:names], aValues ] }
+		# Rows (the main data set uses the filtered and sorted records)
+		aRows = []
+		if nDS = nMainDS and not lTemp {
+			aRows = aOrder
+		else
+			for r = 1 to len(oCtx.aDataSets[nDS][:rows]) { aRows + r }
+		}
+		aRawLabels = []
+		aRawValues = []
+		for s = 1 to nSeries { aRawValues + [] }
+		oCtx.pushFrame(nDS, 0)
+		for r in aRows {
+			oCtx.setRow(r)
+			if len(aDef[:labelast]) > 0 {
+				aRawLabels + rptStr(rptEval(aDef[:labelast], oCtx))
+			else
+				aRawLabels + ("" + (len(aRawLabels) + 1))
+			}
+			for s = 1 to nSeries {
+				aRawValues[s] + rptNum(rptEval(aDef[:valueasts][s], oCtx))
+			}
+		}
+		oCtx.popFrame()
+		if lTemp { oCtx.removeLastDataSet() }
+		# Group rows with the same label
+		cAggregate = lower(aDef[:aggregate])
+		if cAggregate = "none" or len(aDef[:labelast]) = 0 {
+			aLabels = aRawLabels
+			aValues = aRawValues
+		else
+			aCounts = []
+			for r = 1 to len(aRawLabels) {
+				nPos = find(aLabels, aRawLabels[r])
+				if nPos = 0 {
+					aLabels + aRawLabels[r]
+					aCounts + 0
+					nPos = len(aLabels)
+					for s = 1 to nSeries { aValues[s] + chartStart(cAggregate, aRawValues[s][r]) }
+				}
+				aCounts[nPos] = aCounts[nPos] + 1
+				if aCounts[nPos] > 1 {
+					for s = 1 to nSeries {
+						aValues[s][nPos] = chartJoin(cAggregate, aValues[s][nPos], aRawValues[s][r])
+					}
+				}
+			}
+			if cAggregate = "avg" {
+				for s = 1 to nSeries {
+					for i = 1 to len(aLabels) { aValues[s][i] = aValues[s][i] / aCounts[i] }
+				}
+			}
+		}
+		# Sort by the first series and keep the top N
+		cSort = lower(aDef[:sort])
+		if (cSort = "asc" or cSort = "desc") and len(aLabels) > 1 {
+			aIdx = []
+			for i = 1 to len(aLabels) { aIdx + i }
+			aIdx = rptMergeSort(aValues[1], aIdx, cSort = "desc")
+			aNewLabels = []
+			aNewValues = []
+			for s = 1 to nSeries { aNewValues + [] }
+			for i in aIdx {
+				aNewLabels + aLabels[i]
+				for s = 1 to nSeries { aNewValues[s] + aValues[s][i] }
+			}
+			aLabels = aNewLabels
+			aValues = aNewValues
+		}
+		nTop = floor(rptNum(aDef[:top]))
+		if nTop > 0 and len(aLabels) > nTop {
+			for s = 1 to nSeries {
+				while len(aValues[s]) > nTop { del(aValues[s], len(aValues[s])) }
+			}
+			while len(aLabels) > nTop { del(aLabels, len(aLabels)) }
+		}
+		return [ aLabels, aDef[:names], aValues ]
+
+	func chartStart cAggregate, nValue
+		if cAggregate = "count" { return 1 }
+		return nValue
+
+	func chartJoin cAggregate, nOld, nNew
+		switch cAggregate {
+			case "min"	return rptMin(nOld, nNew)
+			case "max"	return rptMax(nOld, nNew)
+			case "count"	return nOld + 1
+		}
+		return nOld + nNew		# sum and avg
 
 	# Records : filter + sort
 	#--------------------------------------------------------------------------
@@ -641,6 +797,9 @@ class ReportGenerator
 			case C_EL_IMAGE
 				if lDesignMode { cPath = aElDefs[nEl][:source] else cPath = evalParts(aElDefs[nEl][:parts], "") }
 				return [ C_IT_IMAGE, nX, nYpos, nW, nH, nEl, rptResolvePath(cPath, cBaseDir) ]
+			case C_EL_CHART
+				if lDesignMode { aChart = chartSampleData(nEl) else aChart = chartData(nEl) }
+				return [ C_IT_CHART, nX, nYpos, nW, nH, nEl, aChart ]
 			case C_EL_BARCODE
 				if lDesignMode { cData = aElDefs[nEl][:data] else cData = evalParts(aElDefs[nEl][:parts], "") }
 				return [ C_IT_BARCODE, nX, nYpos, nW, nH, nEl, cData ]

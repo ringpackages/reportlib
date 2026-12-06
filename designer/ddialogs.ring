@@ -358,7 +358,7 @@ class DesignerDialogs from DesignerActions
 				refreshProperties()
 				redraw()
 				for aItem in [ [ "Text", "text" ], [ "Line", "line" ], [ "Rectangle", "shape" ],
-					       [ "Ellipse", "ellipse" ], [ "Image", "image" ], [ "Barcode", "barcode" ] ] {
+					       [ "Ellipse", "ellipse" ], [ "Image", "image" ], [ "Barcode", "barcode" ], [ "Chart", "chart" ] ] {
 					oMenu.addAction(contextAction("Insert " + aItem[1], this.Method(:contextInsert + "('" + aItem[2] + "')")))
 				}
 				oMenu.addSeparator()

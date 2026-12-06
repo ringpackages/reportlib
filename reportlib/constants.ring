@@ -25,6 +25,7 @@
 	C_EL_SHAPE	= "shape"
 	C_EL_IMAGE	= "image"
 	C_EL_BARCODE	= "barcode"
+	C_EL_CHART	= "chart"
 
 # Aggregate scopes
 	C_SCOPE_REPORT	= 1

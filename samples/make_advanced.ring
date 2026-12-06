@@ -8,6 +8,7 @@ load "../reportlib/reportlib.ring"
 makeInvoice()
 makeCatalog()
 makeDirectory()
+makeDashboard()
 see "Advanced templates created." + nl
 
 # Helpers
@@ -262,3 +263,55 @@ func makeDirectory
 	txt(oTpl, nPF, 14, 2, 100, 6, "Confidential - internal use only", [[:fontsize,8],[:color,"#8a8499"]])
 	txt(oTpl, nPF, 136, 2, 60, 6, "Page {#page} of {#pages}", [[:fontsize,8],[:color,"#8a8499"],[:align,"right"]])
 	oTpl.saveFile("directory.rrpt")
+
+# Sales dashboard (landscape) : KPI tiles + bar / stacked bar / line / area / pie / donut / hbar charts
+#------------------------------------------------------------------------------
+
+func makeDashboard
+	oTpl = newPage("Sales Dashboard", "sales", [ "month", "region", "category", "product", "sales", "cost" ], "landscape", 0)
+	addParam(oTpl, "year", "2026")
+	oTpl.addBand(C_BAND_REPORTHEADER, 0, 192)
+	oTpl.addBand(C_BAND_PAGEFOOTER, 0, 12)
+	nHead = oTpl.findBand(C_BAND_REPORTHEADER, 0)
+	shp(oTpl, nHead, 0, 0, 297, 192, [[:fill,"#f2f5f9"],[:bordercolor,""]])
+	img(oTpl, nHead, 0, 0, 297, 32, "images/banner.png", [[:fit,"cover"]])
+	img(oTpl, nHead, 14, 6, 20, 20, "images/logo.png", [[:fit,"keep"]])
+	txt(oTpl, nHead, 40, 6, 170, 12, "Sales Dashboard {@year}", [[:fontname,"Georgia"],[:fontsize,24],[:bold,1],[:color,"#ffffff"]])
+	txt(oTpl, nHead, 40, 18, 170, 6, "{#recordcount} transactions  -  printed {#date}", [[:fontsize,10],[:color,"#9fb7c7"]])
+	aTiles = [ [ "TOTAL SALES", "{sum(sales)}", "$#,##0", "#00c6ff", "#0072ff" ],
+		   [ "TOTAL COST", "{sum(cost)}", "$#,##0", "#f7971e", "#ffd200" ],
+		   [ "PROFIT", "{sum(sales - cost)}", "$#,##0", "#11998e", "#38ef7d" ],
+		   [ "MARGIN", "{round(sum(sales - cost) / sum(sales) * 100, 1)}", "", "#ee0979", "#ff6a00" ] ]
+	for i = 1 to len(aTiles) {
+		nX = 14 + (i - 1) * 68.7
+		shp(oTpl, nHead, nX, 24, 62, 22, [[:shape,"rounded"],[:radius,3.5],[:fill,aTiles[i][4]],[:fill2,aTiles[i][5]],
+			[:gradient,"horizontal"],[:bordercolor,""],[:shadow,1]])
+		txt(oTpl, nHead, nX + 5, 26, 52, 5, aTiles[i][1], [[:fontsize,7.5],[:bold,1],[:color,"#e6f3ff"]])
+		cSuffix = ""
+		if i = 4 { cSuffix = "%" }
+		txt(oTpl, nHead, nX + 5, 32, 52, 12, aTiles[i][2] + cSuffix, [[:fontsize,20],[:bold,1],[:color,"#ffffff"],[:format,aTiles[i][3]]])
+	}
+	# row 1
+	chart(oTpl, nHead, 14, 52, 130, 66, "bar", "Monthly sales vs cost", "month", "sales, cost",
+		[[:seriesnames,"Sales,Cost"],[:colors,"#4facfe,#f7971e"],[:format,"$#,##0"]])
+	chart(oTpl, nHead, 150, 52, 64, 66, "donut", "Sales by region", "region", "sales", [[:legend,"bottom"]])
+	chart(oTpl, nHead, 220, 52, 63, 66, "pie", "Sales by category", "category", "sales",
+		[[:legend,"bottom"],[:colors,"#614385,#00c6ff,#38ef7d,#ffd200,#ee0979"]])
+	# row 2
+	chart(oTpl, nHead, 14, 124, 92, 62, "bar", "Stacked sales by region", "month",
+		"iif(region = 'North', sales, 0), iif(region = 'South', sales, 0), iif(region = 'East', sales, 0)",
+		[[:seriesnames,"North,South,East"],[:stacked,1],[:showvalues,0],[:colors,"#00c6ff,#0072ff,#614385"],[:format,"#,##0"]])
+	chart(oTpl, nHead, 112, 124, 84, 62, "area", "Monthly profit trend", "month", "sales - cost",
+		[[:seriesnames,"Profit"],[:colors,"#11998e"],[:showvalues,0],[:format,"$#,##0"]])
+	chart(oTpl, nHead, 202, 124, 81, 62, "hbar", "Top 5 products", "product", "sales",
+		[[:sort,"desc"],[:top,5],[:colors,"#ee0979"],[:format,"$#,##0"]])
+
+	nPF = oTpl.findBand(C_BAND_PAGEFOOTER, 0)
+	shp(oTpl, nPF, 0, 9, 297, 3, [[:fill,"#00c6ff"],[:fill2,"#0072ff"],[:gradient,"horizontal"],[:bordercolor,""]])
+	txt(oTpl, nPF, 14, 2, 150, 6, "Ring Systems Ltd.  -  Sales Dashboard {@year}", [[:fontsize,8],[:color,"#7b8da0"]])
+	txt(oTpl, nPF, 223, 2, 60, 6, "Page {#page} of {#pages}", [[:fontsize,8],[:color,"#7b8da0"],[:align,"right"]])
+	oTpl.saveFile("dashboard.rrpt")
+
+func chart oTpl, nBand, x, y, w, h, cKind, cTitle, cLabel, cValues, aMore
+	oTpl.addElementTo(nBand, C_EL_CHART, ex([ [:x,x],[:y,y],[:w,w],[:h,h],[:kind,cKind],[:title,cTitle],
+		[:label,cLabel],[:values,cValues],[:fill,"#ffffff"],[:bordercolor,"#e0e8ef"] ], aMore))

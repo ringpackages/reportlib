@@ -51,6 +51,7 @@ ring orders_report.ring             # hash tables + master/detail
 ring showcase.ring invoice          # branded invoice: banner, logo, cards, barcode, PAID stamp
 ring showcase.ring catalog          # landscape catalog: KPI tiles, product images, data bars, groups
 ring showcase.ring directory        # staff cards: circular avatars, department badges, salary bars
+ring showcase.ring dashboard        # KPI tiles + bar, stacked bar, area, donut, pie and hbar charts
 ring showcase.ring invoice --pdf    # export to PDF instead of opening the preview
 ```
 
@@ -64,6 +65,22 @@ ring showcase.ring invoice --pdf    # export to PDF instead of opening the previ
 * **Images** : fixed path or `{field}` expression; `fit` = keep / stretch / center / cover; `clip` = rounded / ellipse / pill / diamond (avatars, thumbnails); border, opacity
 * **Conditional elements** : `visible` expression on any element or band (zebra rows, badges, stamps)
 * **Fonts**, colors, borders, barcodes (Code39, EAN-13), page / group / report aggregates
+
+## Charts
+
+A **Chart** element draws `bar`, `hbar`, `line`, `area`, `pie` or `donut` charts from any data set (or a nested list):
+
+| Property | Meaning |
+|---|---|
+| `source` | data set name, or an expression returning a list (e.g. the `items` of an order). Empty = main data set (filtered and sorted) |
+| `label` | expression for the category of each row, e.g. `month` |
+| `values` | one expression per series, comma separated: `sales, cost` or `iif(region = 'East', sales, 0)` |
+| `seriesnames` | legend names, comma separated |
+| `aggregate` | rows with the same label are combined: `sum` (default), `avg`, `count`, `min`, `max`, `none` |
+| `sort`, `top` | sort by the first series (`asc`/`desc`) and keep the first N (top-N charts) |
+| `stacked`, `showvalues`, `grid`, `legend`, `colors`, `format`, `title` | appearance |
+
+Values are evaluated per row; do not use `sum()` inside them. See `samples/dashboard.rrpt`.
 
 ## Expression language
 

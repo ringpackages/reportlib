@@ -149,6 +149,15 @@ func rptDrawIcon oP, cName
 			rptIconFill(oP, C_ICON_ORANGE)
 			rptIconPen(oP, C_ICON_ORANGE, 1)
 			oP.drawEllipse(20, 8, 5, 5)
+		case "chart"
+			rptIconPen(oP, C_ICON_DARK, 1)
+			rptIconFill(oP, C_ICON_BLUE)
+			oP.drawRect(5, 16, 5, 11)
+			rptIconFill(oP, C_ICON_ORANGE)
+			oP.drawRect(13, 8, 5, 19)
+			rptIconFill(oP, C_ICON_GREEN)
+			oP.drawRect(21, 12, 5, 15)
+			oP.drawLine(3, 28, 29, 28)
 		case "barcode"
 			rptIconFill(oP, C_ICON_DARK)
 			rptIconPen(oP, C_ICON_DARK, 1)

@@ -51,3 +51,23 @@ func sampleStaff
 			  [:salary,3200 + (i * 613) % 5200], [:avatar,"images/avatar" + (i % 6 + 1) + ".png"] ]
 	}
 	return aRows
+
+# Sales transactions : list of hash tables (month x region x product)
+func sampleSales
+	aMonths = [ "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ]
+	aRegions = [ "North", "South", "East" ]
+	aProducts = [ [ "AeroBook 14", "Computers", 1250 ], [ "NovaPhone X", "Mobile", 900 ], [ "StudioBeat Pro", "Audio", 250 ],
+		      [ "PulseWatch S3", "Mobile", 200 ], [ "LensMaster R7", "Computers", 1600 ], [ "BassCube Mini", "Audio", 80 ] ]
+	aRows = []
+	for m = 1 to 12 {
+		for r = 1 to 3 {
+			for p = 1 to len(aProducts) {
+				nUnits = 4 + (m * 7 + r * 5 + p * 3) % 9 + floor(m / 3)
+				nSales = nUnits * aProducts[p][3]
+				nCost = nSales * (0.55 + ((m + p) % 4) * 0.04)
+				aRows + [ [:month,aMonths[m]], [:region,aRegions[r]], [:category,aProducts[p][2]],
+					  [:product,aProducts[p][1]], [:sales,nSales], [:cost,floor(nCost)] ]
+			}
+		}
+	}
+	return aRows
