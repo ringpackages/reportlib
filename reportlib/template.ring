@@ -14,7 +14,7 @@
 func rptElementDefaults cType
 	aCommon = [
 		[ :x, 0 ], [ :y, 0 ], [ :w, 30 ], [ :h, 6 ],
-		[ :name, "" ], [ :visible, "" ], [ :stretch, 0 ]
+		[ :name, "" ], [ :visible, "" ], [ :stretch, 0 ], [ :rotate, 0 ]
 	]
 	switch cType {
 		case C_EL_TEXT
@@ -23,7 +23,7 @@ func rptElementDefaults cType
 				[ :fontname, C_RPT_DEFAULTFONT ], [ :fontsize, C_RPT_DEFAULTSIZE ],
 				[ :bold, 0 ], [ :italic, 0 ], [ :underline, 0 ],
 				[ :color, "#000000" ], [ :fill, "" ], [ :fill2, "" ], [ :gradient, "vertical" ],
-				[ :align, "left" ], [ :valign, "middle" ],
+				[ :align, "left" ], [ :valign, "middle" ], [ :rotate, 0 ], [ :opacity, 100 ],
 				[ :wrap, 1 ], [ :grow, 0 ], [ :format, "" ],
 				[ :border, "" ], [ :bordercolor, "#000000" ], [ :borderwidth, 0.2 ],
 				[ :padding, 0.8 ], [ :hidedup, 0 ]

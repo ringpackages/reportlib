@@ -22,6 +22,7 @@
 	C_H_B  = 6
 	C_H_BL = 7
 	C_H_L  = 8
+	C_H_ROTATE = 9
 
 # Mouse modes
 	C_M_NONE      = 0
@@ -30,6 +31,7 @@
 	C_M_RUBBER    = 3
 	C_M_CREATE    = 4
 	C_M_BANDSIZE  = 5
+	C_M_ROTATE    = 6
 
 # Canvas layout (pixels)
 	C_D_GUTTER  = 104

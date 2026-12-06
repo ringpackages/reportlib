@@ -77,6 +77,34 @@ class ReportRenderer from ReportChartPainter
 		for aItem in aItems { drawItem(oPainter, aItem) }
 
 	func drawItem oPainter, aItem
+		nRot = 0
+		# Text rotates itself (see drawText) ; the other items are drawn in a rotated frame
+		if aItem[C_I_TYPE] != C_IT_TEXT { nRot = aDefs[aItem[C_I_EL]][:rotdeg] }
+		if nRot = 0 {
+			drawPlainItem(oPainter, aItem)
+			return
+		}
+		x = aItem[C_I_X]
+		y = aItem[C_I_Y]
+		w = aItem[C_I_W]
+		h = aItem[C_I_H]
+		oPainter.save()
+		oPainter.translate(x + floor(w / 2), y + floor(h / 2))
+		oPainter.rotate(nRot)
+		if aDefs[aItem[C_I_EL]][:rotswap] {
+			nTmp = w
+			w = h
+			h = nTmp
+		}
+		aRotated = aItem
+		aRotated[C_I_X] = 0 - floor(w / 2)
+		aRotated[C_I_Y] = 0 - floor(h / 2)
+		aRotated[C_I_W] = w
+		aRotated[C_I_H] = h
+		drawPlainItem(oPainter, aRotated)
+		oPainter.restore()
+
+	func drawPlainItem oPainter, aItem
 		switch aItem[C_I_TYPE] {
 			case C_IT_TEXT	drawText(oPainter, aItem)
 			case C_IT_LINE	drawLine(oPainter, aItem)
@@ -175,6 +203,25 @@ class ReportRenderer from ReportChartPainter
 		y = aItem[C_I_Y]
 		w = aItem[C_I_W]
 		h = aItem[C_I_H]
+		nRot = aDefs[nEl][:rotdeg]
+		lFade = ( aDefs[nEl][:opacity] < 100 )
+		if lFade {
+			oPainter.save()
+			oPainter.setOpacity(aDefs[nEl][:opacity] / 100)
+		}
+		if nRot != 0 {
+			# Draw in a rotated frame centred on the element
+			oPainter.save()
+			oPainter.translate(x + floor(w / 2), y + floor(h / 2))
+			oPainter.rotate(nRot)
+			if aDefs[nEl][:rotswap] {
+				nTmp = w
+				w = h
+				h = nTmp
+			}
+			x = 0 - floor(w / 2)
+			y = 0 - floor(h / 2)
+		}
 		fillElem(oPainter, x, y, w, h, aDefs[nEl])
 		aLines = aItem[C_I_DATA]
 		nFont = aDefs[nEl][:font]
@@ -218,6 +265,8 @@ class ReportRenderer from ReportChartPainter
 			oPainter.restore()
 		}
 		drawBorders(oPainter, x, y, w, h, aDefs[nEl][:border], aDefs[nEl][:bordercolor], aDefs[nEl][:bwu])
+		if nRot != 0 { oPainter.restore() }
+		if lFade { oPainter.restore() }
 
 	func drawLine oPainter, aItem
 		nEl = aItem[C_I_EL]

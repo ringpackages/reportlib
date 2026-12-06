@@ -64,7 +64,18 @@ ring showcase.ring invoice --pdf    # export to PDF instead of opening the previ
 * **Data bars** : a shape with `percent` = expression 0-100 draws a progress bar over `trackcolor`
 * **Images** : fixed path or `{field}` expression; `fit` = keep / stretch / center / cover; `clip` = rounded / ellipse / pill / diamond (avatars, thumbnails); border, opacity
 * **Conditional elements** : `visible` expression on any element or band (zebra rows, badges, stamps)
+* **Rotation** : `rotate` in degrees (clockwise) on every element (text, line, shape, image, barcode, QR, chart). 90 and 270 give vertical labels (text wraps along the element height), other angles turn the whole element around its center; fills, borders and clipping rotate with it (stamps, watermarks, corner ribbons, tilted photos). In the designer, select an element and drag the round handle above it to rotate (Shift snaps to 15 degrees, 0/90/180/270 snap automatically). Text also has `opacity`
 * **Fonts**, colors, borders, barcodes (Code39, EAN-13), page / group / report aggregates
+
+### Rotating in the designer
+
+Select one element: a round **rotate handle** with a stem appears above it (it follows the element's angle). Drag it around the element center.
+
+* angle 0 is up, positive is clockwise, whole degrees
+* snaps to 0 / 90 / 180 / 270 within 3 degrees; hold **Shift** to snap to 15 degree steps
+* a red outline and the live angle show while dragging; releasing stores `rotate` (one Undo step)
+* a rotated element shows a grey outline of its turned box next to the normal selection box
+* you can also type the angle in the `rotate` property
 
 ## Charts
 
@@ -81,6 +92,10 @@ A **Chart** element draws `bar`, `hbar`, `line`, `area`, `pie` or `donut` charts
 | `stacked`, `showvalues`, `grid`, `legend`, `colors`, `format`, `title` | appearance |
 
 Values are evaluated per row; do not use `sum()` inside them. See `samples/dashboard.rrpt`.
+
+## Barcodes
+
+Barcode `kind`: `code39`, `code128` (character set A, B or C chosen automatically; `code128a`, `code128b`, `code128c` force one), `ean13` (12 or 13 digits, check digit added) and `qr`. `data` can contain expressions. Code 128 uses the pure-Ring [ringbc](https://github.com/gaiamap/ringbc) library (MIT, unmodified, in `reportlib/thirdparty/ringbc`).
 
 ## QR codes
 
@@ -113,7 +128,7 @@ Formats: numbers `#,##0.00`, `0%`; dates `dd/MM/yyyy`, `dd MMM yyyy`. `{#pages}`
 reportlib/   engine (template, expression, generator, renderer, preview, Report API)
 designer/    designer UI layers
 samples/     templates + sample apps (employees: 2D list + groups, orders: hash lists + master/detail)
-tests/       test_engine.ring, test_designer.ring, test_preview.ring (run from tests/)
+tests/       test_engine.ring, test_designer.ring, test_preview.ring, try_rotate.ring (simulated rotate-handle drag + screenshot); run from tests/
 ```
 
 Run scripts from their own folder. Regenerate the sample templates with `ring make_templates.ring` in `samples/`.

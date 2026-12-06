@@ -727,41 +727,31 @@
 					"w": 52,
 					"h": 15,
 					"data": "{@invoiceno}",
-					"kind": "code39",
+					"kind": "code128",
 					"showtext": 1,
 					"fontsize": 7,
 					"color": "#263238"
 				},
 				{
 					"id": 51,
-					"type": "shape",
-					"x": 50,
-					"y": 54,
-					"w": 28,
+					"type": "text",
+					"x": 56,
+					"y": 57,
+					"w": 30,
 					"h": 12,
-					"shape": "rounded",
-					"radius": 2,
-					"fill": "",
+					"text": "PAID",
+					"bold": 1,
+					"fontsize": 17,
+					"color": "#27ae60",
+					"align": "center",
+					"rotate": -12,
+					"border": "LTRB",
 					"bordercolor": "#27ae60",
 					"borderwidth": 0.80,
 					"visible": "@status = 'paid'"
 				},
 				{
 					"id": 52,
-					"type": "text",
-					"x": 50,
-					"y": 54,
-					"w": 28,
-					"h": 12,
-					"text": "PAID",
-					"bold": 1,
-					"fontsize": 16,
-					"color": "#27ae60",
-					"align": "center",
-					"visible": "@status = 'paid'"
-				},
-				{
-					"id": 53,
 					"type": "line",
 					"x": 135,
 					"y": 68,
@@ -771,7 +761,7 @@
 					"pen": "dot"
 				},
 				{
-					"id": 54,
+					"id": 53,
 					"type": "text",
 					"x": 135,
 					"y": 69,
@@ -794,7 +784,7 @@
 			"filter": "",
 			"elements": [
 				{
-					"id": 55,
+					"id": 54,
 					"type": "shape",
 					"x": 0,
 					"y": 11,
@@ -806,7 +796,7 @@
 					"bordercolor": ""
 				},
 				{
-					"id": 56,
+					"id": 55,
 					"type": "text",
 					"x": 15,
 					"y": 3,
@@ -817,7 +807,7 @@
 					"color": "#7b8da0"
 				},
 				{
-					"id": 57,
+					"id": 56,
 					"type": "text",
 					"x": 135,
 					"y": 3,
@@ -831,5 +821,5 @@
 			]
 		}
 	],
-	"nextid": 58
+	"nextid": 57
 }

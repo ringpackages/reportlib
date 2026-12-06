@@ -31,6 +31,8 @@ func rptPropSchema cType
 			aRows + [ "", "Layout", "sec", "" ]
 			aRows + [ "align", "Horizontal align", "combo", [ "left", "center", "right" ] ]
 			aRows + [ "valign", "Vertical align", "combo", [ "top", "middle", "bottom" ] ]
+			aRows + [ "rotate", "Rotation (degrees)", "num", "" ]
+			aRows + [ "opacity", "Opacity (0-100)", "num", "" ]
 			aRows + [ "wrap", "Word wrap", "bool", "" ]
 			aRows + [ "grow", "Grow with text", "bool", "" ]
 			aRows + [ "hidedup", "Hide repeated values", "bool", "" ]
@@ -44,12 +46,14 @@ func rptPropSchema cType
 			aRows + [ "borderwidth", "Border width (mm)", "num", "" ]
 		case C_EL_LINE
 			aRows + [ "", "Line", "sec", "" ]
+			aRows + [ "rotate", "Rotation (degrees)", "num", "" ]
 			aRows + [ "style", "Direction", "combo", [ "horizontal", "vertical", "diagonal", "diagonal2" ] ]
 			aRows + [ "linecolor", "Color", "color", "" ]
 			aRows + [ "linewidth", "Width (mm)", "num", "" ]
 			aRows + [ "pen", "Style", "combo", [ "solid", "dash", "dot", "dashdot" ] ]
 		case C_EL_SHAPE
 			aRows + [ "", "Shape", "sec", "" ]
+			aRows + [ "rotate", "Rotation (degrees)", "num", "" ]
 			aRows + [ "shape", "Shape", "combo", [ "rect", "rounded", "pill", "ellipse", "triangle", "diamond", "arrow" ] ]
 			aRows + [ "fill", "Fill color", "color", "" ]
 			aRows + [ "fill2", "Gradient end color", "color", "" ]
@@ -63,6 +67,7 @@ func rptPropSchema cType
 			aRows + [ "radius", "Corner radius (mm)", "num", "" ]
 		case C_EL_IMAGE
 			aRows + [ "", "Image", "sec", "" ]
+			aRows + [ "rotate", "Rotation (degrees)", "num", "" ]
 			aRows + [ "source", "File / expression", "file", "" ]
 			aRows + [ "fit", "Fit", "combo", [ "keep", "stretch", "center", "cover" ] ]
 			aRows + [ "clip", "Clip shape", "combo", [ "", "rounded", "ellipse", "pill", "diamond" ] ]
@@ -76,6 +81,7 @@ func rptPropSchema cType
 			aRows + [ "borderwidth", "Border width (mm)", "num", "" ]
 		case C_EL_CHART
 			aRows + [ "", "Chart", "sec", "" ]
+			aRows + [ "rotate", "Rotation (degrees)", "num", "" ]
 			aRows + [ "kind", "Type", "combo", [ "bar", "hbar", "line", "area", "pie", "donut" ] ]
 			aRows + [ "title", "Title", "str", "" ]
 			aRows + [ "", "Data", "sec", "" ]
@@ -104,8 +110,9 @@ func rptPropSchema cType
 			aRows + [ "borderwidth", "Border width (mm)", "num", "" ]
 		case C_EL_BARCODE
 			aRows + [ "", "Barcode", "sec", "" ]
+			aRows + [ "rotate", "Rotation (degrees)", "num", "" ]
 			aRows + [ "data", "Data", "expr", "" ]
-			aRows + [ "kind", "Type", "combo", [ "code39", "ean13", "qr" ] ]
+			aRows + [ "kind", "Type", "combo", [ "code39", "code128", "code128a", "code128b", "code128c", "ean13", "qr" ] ]
 			aRows + [ "qrlevel", "QR error correction", "combo", [ "L", "M", "Q", "H" ] ]
 			aRows + [ "quiet", "QR quiet zone (modules)", "num", "" ]
 			aRows + [ "fill", "Background", "color", "" ]

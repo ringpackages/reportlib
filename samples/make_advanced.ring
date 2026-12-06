@@ -127,13 +127,11 @@ func makeInvoice
 	oTpl.addElementTo(nFoot, C_EL_BARCODE, [[:x,15],[:y,36],[:w,28],[:h,28],[:kind,"qr"],[:qrlevel,"M"],[:showtext,0],
 		[:data,"https://pay.example.com/invoice/{@invoiceno}"],[:color,"#1d2b36"],[:quiet,1]])
 	txt(oTpl, nFoot, 15, 64, 30, 4, "Scan to pay online", [[:fontsize,6.5],[:color,"#7b8da0"],[:align,"center"]])
-	oTpl.addElementTo(nFoot, C_EL_BARCODE, [[:x,50],[:y,36],[:w,52],[:h,15],[:data,"{@invoiceno}"],[:kind,"code39"],
+	oTpl.addElementTo(nFoot, C_EL_BARCODE, [[:x,50],[:y,36],[:w,52],[:h,15],[:data,"{@invoiceno}"],[:kind,"code128"],
 		[:showtext,1],[:fontsize,7],[:color,"#263238"]])
-	# PAID stamp
-	shp(oTpl, nFoot, 50, 54, 28, 12, [[:shape,"rounded"],[:radius,2],[:fill,""],[:bordercolor,"#27ae60"],
-		[:borderwidth,0.8],[:visible,"@status = 'paid'"]])
-	txt(oTpl, nFoot, 50, 54, 28, 12, "PAID", [[:bold,1],[:fontsize,16],[:color,"#27ae60"],[:align,"center"],
-		[:visible,"@status = 'paid'"]])
+	# PAID stamp : text rotated by -12 degrees with a border
+	txt(oTpl, nFoot, 56, 57, 30, 12, "PAID", [[:bold,1],[:fontsize,17],[:color,"#27ae60"],[:align,"center"],
+		[:rotate,-12],[:border,"LTRB"],[:bordercolor,"#27ae60"],[:borderwidth,0.8],[:visible,"@status = 'paid'"]])
 	# signature
 	lin(oTpl, nFoot, 135, 68, 60, [[:linecolor,"#9aa8b5"],[:pen,"dot"]])
 	txt(oTpl, nFoot, 135, 69, 60, 5, "Authorized signature", [[:fontsize,8],[:color,"#7b8da0"],[:align,"center"]])
@@ -163,6 +161,13 @@ func makeCatalog
 	img(oTpl, nHead, 14, 11, 26, 26, "images/logo.png", [[:fit,"keep"]])
 	txt(oTpl, nHead, 46, 10, 180, 14, "Product Catalog", [[:fontname,"Georgia"],[:fontsize,28],[:bold,1],[:color,"#ffffff"]])
 	txt(oTpl, nHead, 46, 26, 180, 8, "{@season}  -  {#recordcount} products", [[:fontsize,12],[:color,"#9fb7c7"]])
+	# corner ribbon : a shape and a text rotated by 45 degrees
+	shp(oTpl, nHead, 244, 14.5, 70, 9, [[:shape,"rect"],[:fill,"#ff5f6d"],[:fill2,"#ffc371"],[:gradient,"horizontal"],
+		[:bordercolor,""],[:rotate,45],[:shadow,0.6]])
+	txt(oTpl, nHead, 244, 14.5, 70, 9, "SPRING SALE", [[:bold,1],[:fontsize,10],[:color,"#ffffff"],[:align,"center"],[:rotate,45]])
+	# tilted product photo
+	img(oTpl, nHead, 196, 6, 22, 22, "images/product3.png", [[:fit,"cover"],[:clip,"rounded"],[:radius,2],[:border,"LTRB"],
+		[:bordercolor,"#ffffff"],[:borderwidth,1],[:rotate,-8]])
 	# KPI tiles overlapping the banner
 	aTiles = [ [ "PRODUCTS", "{count()}", "#00c6ff", "#0072ff", "" ],
 		   [ "INVENTORY VALUE", "{sum(price * stock)}", "#f7971e", "#ffd200", "$#,##0" ],
@@ -237,6 +242,9 @@ func makeDirectory
 	shp(oTpl, nHead, -15, 30, 55, 55, [[:shape,"ellipse"],[:fill,"#ffffff"],[:bordercolor,""],[:opacity,7]])
 	txt(oTpl, nHead, 18, 14, 150, 18, "Staff Directory", [[:fontname,"Georgia"],[:fontsize,32],[:bold,1],[:color,"#ffffff"]])
 	txt(oTpl, nHead, 18, 33, 150, 8, "Ring Systems Ltd.  -  {#recordcount} people  -  {#date}", [[:fontsize,11],[:color,"#e2d9f3"]])
+	txt(oTpl, nHead, 183, 4, 20, 50, "CONFIDENTIAL", [[:fontsize,10],[:bold,1],[:color,"#e2d9f3"],[:align,"center"],[:rotate,90]])
+	txt(oTpl, nHead, 100, 8, 100, 40, "TEAM", [[:fontname,"Georgia"],[:fontsize,70],[:bold,1],[:color,"#ffffff"],
+		[:align,"center"],[:rotate,-8],[:opacity,10]])
 	shp(oTpl, nHead, 18, 44, 40, 1.2, [[:fill,"#ffd200"],[:fill2,"#f7971e"],[:gradient,"horizontal"],[:bordercolor,""]])
 
 	nDet = oTpl.findBand(C_BAND_DETAIL, 0)

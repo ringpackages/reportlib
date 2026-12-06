@@ -27,7 +27,11 @@ $aRptEAN_P = ["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LG
 
 func rptBarcode cKind, cData
 	switch lower(cKind) {
-		case "ean13"	return rptEAN13(cData)
+		case "ean13"		return rptEAN13(cData)
+		case "code128"		return rptCode128(cData, "CODE128")
+		case "code128a"		return rptCode128(cData, "CODE128A")
+		case "code128b"		return rptCode128(cData, "CODE128B")
+		case "code128c"		return rptCode128(cData, "CODE128C")
 	}
 	return rptCode39(cData)
 
@@ -131,3 +135,18 @@ func rptQRMatrix cData, cLevel
 		aRows + cRow
 	}
 	return [ nSize, aRows ]
+
+# Code 128 (uses the ringbc library, see thirdparty/ringbc)
+#------------------------------------------------------------------------------
+
+func rptCode128 cData, cType
+	# "CODE128" picks the character set automatically (A, B or C) ; same result as rptCode39
+	if len(cData) = 0 { return [ [], 0, "" ] }
+	try {
+		bc_generate(cData, cType, 1, 10, 0, [ "info" ])
+	catch
+		rptSetError("Code 128 : " + cCatchError)
+		return [ [], 0, "" ]
+	}
+	if $bcwidth = 0 { return [ [], 0, "" ] }
+	return [ rptBarsFromBits($bcflat), $bcwidth, cData ]

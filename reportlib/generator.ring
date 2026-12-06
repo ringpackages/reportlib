@@ -246,6 +246,11 @@ class ReportGenerator
 		aDef[:uy] = rptU(aDef[:y])
 		aDef[:uw] = rptU(aDef[:w])
 		aDef[:uh] = rptU(aDef[:h])
+		# Rotation (degrees, clockwise) : 90 and 270 swap the width and the height of the content
+		nRot = rptNum(aDef[:rotate]) % 360
+		if nRot < 0 { nRot += 360 }
+		aDef[:rotdeg] = nRot
+		aDef[:rotswap] = ( nRot = 90 or nRot = 270 )
 		aDef[:vis] = []
 		if trim(aDef[:visible]) != "" and not lDesignMode {
 			aDef[:vis] = oParser.parse(aDef[:visible], nScope, nLevel)
@@ -777,11 +782,13 @@ class ReportGenerator
 					}
 				}
 				nPad = aElDefs[nEl][:padu]
-				nInner = nW - 2 * nPad
+				# A text rotated by 90 or 270 degrees runs along the height of the element
+				if aElDefs[nEl][:rotswap] { nFrame = nH else nFrame = nW }
+				nInner = nFrame - 2 * nPad
 				if substr(aElDefs[nEl][:border], "L") > 0 { nInner -= aElDefs[nEl][:bwu] }
 				if substr(aElDefs[nEl][:border], "R") > 0 { nInner -= aElDefs[nEl][:bwu] }
 				aLines = oFonts.wrap(aElDefs[nEl][:font], cText, rptMax(nInner, 1), aElDefs[nEl][:wrap])
-				if aElDefs[nEl][:grow] and not lDesignMode {
+				if aElDefs[nEl][:grow] and aElDefs[nEl][:rotdeg] = 0 and not lDesignMode {
 					nNeed = len(aLines) * oFonts.lineHeight(aElDefs[nEl][:font]) + 2 * nPad
 					if nNeed > nH { nH = nNeed }
 				}

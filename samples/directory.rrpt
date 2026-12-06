@@ -115,6 +115,36 @@
 				},
 				{
 					"id": 7,
+					"type": "text",
+					"x": 183,
+					"y": 4,
+					"w": 20,
+					"h": 50,
+					"text": "CONFIDENTIAL",
+					"fontsize": 10,
+					"bold": 1,
+					"color": "#e2d9f3",
+					"align": "center",
+					"rotate": 90
+				},
+				{
+					"id": 8,
+					"type": "text",
+					"x": 100,
+					"y": 8,
+					"w": 100,
+					"h": 40,
+					"text": "TEAM",
+					"fontname": "Georgia",
+					"fontsize": 70,
+					"bold": 1,
+					"color": "#ffffff",
+					"align": "center",
+					"rotate": -8,
+					"opacity": 10
+				},
+				{
+					"id": 9,
 					"type": "shape",
 					"x": 18,
 					"y": 44,
@@ -147,7 +177,7 @@
 			"filter": "",
 			"elements": [
 				{
-					"id": 8,
+					"id": 10,
 					"type": "shape",
 					"x": 14,
 					"y": 2,
@@ -163,7 +193,7 @@
 					"shadow": 0.90
 				},
 				{
-					"id": 9,
+					"id": 11,
 					"type": "image",
 					"x": 19,
 					"y": 5,
@@ -177,7 +207,7 @@
 					"borderwidth": 1.20
 				},
 				{
-					"id": 10,
+					"id": 12,
 					"type": "text",
 					"x": 48,
 					"y": 5,
@@ -190,7 +220,7 @@
 					"color": "#2d2250"
 				},
 				{
-					"id": 11,
+					"id": 13,
 					"type": "text",
 					"x": 48,
 					"y": 12,
@@ -201,7 +231,7 @@
 					"color": "#6d6485"
 				},
 				{
-					"id": 12,
+					"id": 14,
 					"type": "text",
 					"x": 48,
 					"y": 18,
@@ -212,7 +242,7 @@
 					"color": "#516395"
 				},
 				{
-					"id": 13,
+					"id": 15,
 					"type": "text",
 					"x": 48,
 					"y": 23,
@@ -223,7 +253,7 @@
 					"color": "#8a8499"
 				},
 				{
-					"id": 14,
+					"id": 16,
 					"type": "shape",
 					"x": 140,
 					"y": 6,
@@ -237,7 +267,7 @@
 					"visible": "department = 'Sales'"
 				},
 				{
-					"id": 15,
+					"id": 17,
 					"type": "text",
 					"x": 140,
 					"y": 6,
@@ -251,7 +281,7 @@
 					"visible": "department = 'Sales'"
 				},
 				{
-					"id": 16,
+					"id": 18,
 					"type": "shape",
 					"x": 140,
 					"y": 6,
@@ -265,7 +295,7 @@
 					"visible": "department = 'Support'"
 				},
 				{
-					"id": 17,
+					"id": 19,
 					"type": "text",
 					"x": 140,
 					"y": 6,
@@ -279,7 +309,7 @@
 					"visible": "department = 'Support'"
 				},
 				{
-					"id": 18,
+					"id": 20,
 					"type": "shape",
 					"x": 140,
 					"y": 6,
@@ -293,7 +323,7 @@
 					"visible": "department = 'Development'"
 				},
 				{
-					"id": 19,
+					"id": 21,
 					"type": "text",
 					"x": 140,
 					"y": 6,
@@ -307,7 +337,7 @@
 					"visible": "department = 'Development'"
 				},
 				{
-					"id": 20,
+					"id": 22,
 					"type": "shape",
 					"x": 140,
 					"y": 6,
@@ -321,7 +351,7 @@
 					"visible": "department = 'Finance'"
 				},
 				{
-					"id": 21,
+					"id": 23,
 					"type": "text",
 					"x": 140,
 					"y": 6,
@@ -335,7 +365,7 @@
 					"visible": "department = 'Finance'"
 				},
 				{
-					"id": 22,
+					"id": 24,
 					"type": "text",
 					"x": 140,
 					"y": 15,
@@ -348,7 +378,7 @@
 					"format": ""
 				},
 				{
-					"id": 23,
+					"id": 25,
 					"type": "shape",
 					"x": 140,
 					"y": 20,
@@ -374,7 +404,7 @@
 			"filter": "",
 			"elements": [
 				{
-					"id": 24,
+					"id": 26,
 					"type": "shape",
 					"x": 0,
 					"y": 9,
@@ -386,7 +416,7 @@
 					"bordercolor": ""
 				},
 				{
-					"id": 25,
+					"id": 27,
 					"type": "text",
 					"x": 14,
 					"y": 2,
@@ -397,7 +427,7 @@
 					"color": "#8a8499"
 				},
 				{
-					"id": 26,
+					"id": 28,
 					"type": "text",
 					"x": 136,
 					"y": 2,
@@ -411,5 +441,5 @@
 			]
 		}
 	],
-	"nextid": 27
+	"nextid": 29
 }

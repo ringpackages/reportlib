@@ -35,6 +35,7 @@ class DesignerCanvas from DesignerState
 	nCurY        = 0
 	aOrig        = []		# original geometry of the dragged elements [ id, band, x, y, w, h ]
 	nHandle      = 0
+	nRotAngle    = 0
 	nDragBand    = 0
 	lDragMoved   = false
 	nOrigHeight  = 0
@@ -139,6 +140,59 @@ class DesignerCanvas from DesignerState
 			[ x + w, y + h ], [ x + floor(w/2), y + h ], [ x, y + h ],
 			[ x, y + floor(h/2) ]
 		]
+
+	func rotateHandlePos nID, nAngle
+		# [ handleX, handleY, centerX, centerY, stemX, stemY ] : the rotate handle sits above the
+		# element (following its angle) at a fixed distance from the visual top edge
+		aRect = elementRect(nID)
+		nCX = aRect[1] + aRect[3] / 2
+		nCY = aRect[2] + aRect[4] / 2
+		nHalf = aRect[4] / 2
+		if nAngle = 90 or nAngle = 270 { nHalf = aRect[3] / 2 }
+		nA = nAngle * 3.14159265358979 / 180
+		nS = sin(nA)
+		nC = cos(nA)
+		nR = nHalf + 22
+		return [ floor(nCX + nR * nS), floor(nCY - nR * nC), floor(nCX), floor(nCY),
+			 floor(nCX + nHalf * nS), floor(nCY - nHalf * nC) ]
+
+	func rotatedCorners nID, nAngle
+		# The 4 corners of the element after rotating it around its center
+		aRect = elementRect(nID)
+		nCX = aRect[1] + aRect[3] / 2
+		nCY = aRect[2] + aRect[4] / 2
+		nA = nAngle * 3.14159265358979 / 180
+		nS = sin(nA)
+		nC = cos(nA)
+		aOut = []
+		for aOff in [ [-1,-1], [1,-1], [1,1], [-1,1] ] {
+			nDX = aOff[1] * aRect[3] / 2
+			nDY = aOff[2] * aRect[4] / 2
+			aOut + [ floor(nCX + nDX * nC - nDY * nS), floor(nCY + nDX * nS + nDY * nC) ]
+		}
+		return aOut
+
+	func elementAngle nID
+		nAngle = oTpl.elementProp(nID, "rotate")
+		if not isnumber(nAngle) { return 0 }
+		return nAngle
+
+	func angleFromMouse nID
+		# Angle (degrees, 0 = up, clockwise) from the element center to the mouse
+		aRect = elementRect(nID)
+		nDX = nCurX - (aRect[1] + aRect[3] / 2)
+		nDY = nCurY - (aRect[2] + aRect[4] / 2)
+		nDeg = floor(atan2(nDX, -nDY) * 180 / 3.14159265358979 + 0.5)
+		if isShiftDown() {
+			nDeg = floor(nDeg / 15 + 0.5) * 15
+		else
+			for nSnap in [ -180, -90, 0, 90, 180 ] {
+				if fabs(nDeg - nSnap) <= 3 { nDeg = nSnap }
+			}
+		}
+		if nDeg = 180 { nDeg = -180 }
+		if nDeg < 0 { nDeg += 360 }
+		return nDeg
 
 	func pointInRect px, py, aRect
 		return px >= aRect[1] and px <= aRect[1] + aRect[3] and py >= aRect[2] and py <= aRect[2] + aRect[4]
@@ -291,14 +345,33 @@ class DesignerCanvas from DesignerState
 			if nMode = C_M_MOVE and lDragMoved { loop }
 			oPainter.setPen(rptPen("#1e88e5", 1, 2))
 			oPainter.drawRect(aRect[1], aRect[2], aRect[3], aRect[4])
+			nAng = elementAngle(nID)
+			if nAng != 0 and nAng != 180 and nMode != C_M_ROTATE {
+				drawPolygon(oPainter, rotatedCorners(nID, nAng), "#90a4ae")
+			}
 		}
 		if len(aSel) = 1 and not ( nMode = C_M_MOVE and lDragMoved ) {
+			nAng = elementAngle(aSel[1])
+			if nMode = C_M_ROTATE { nAng = nRotAngle }
+			aRot = rotateHandlePos(aSel[1], nAng)
+			oPainter.setPen(rptPen("#1e88e5", 1, 1))
+			oPainter.drawLine(aRot[5], aRot[6], aRot[1], aRot[2])
+			oPainter.setBrush(rptBrush("#ffffff"))
+			oPainter.drawEllipse(aRot[1] - 5, aRot[2] - 5, 10, 10)
+			oPainter.setBrush(new qBrush())
 			aPoints = handlePoints(elementRect(aSel[1]))
 			for aPoint in aPoints {
 				oPainter.fillRect(aPoint[1] - 3, aPoint[2] - 3, 7, 7, rptBrush("#ffffff"))
 				oPainter.setPen(rptPen("#1e88e5", 1, 1))
 				oPainter.drawRect(aPoint[1] - 3, aPoint[2] - 3, 6, 6)
 			}
+		}
+
+	func drawPolygon oPainter, aPts, cColor
+		oPainter.setPen(rptPen(cColor, 1, 2))
+		for i = 1 to 4 {
+			j = i % 4 + 1
+			oPainter.drawLine(aPts[i][1], aPts[i][2], aPts[j][1], aPts[j][2])
 		}
 
 	func drawDragFeedback oPainter
@@ -313,6 +386,11 @@ class DesignerCanvas from DesignerState
 						oPainter.drawRect(aRect[1] + snapPx(nDX), aRect[2] + snapPy(nDY), aRect[3], aRect[4])
 					}
 				}
+			case C_M_ROTATE
+				drawPolygon(oPainter, rotatedCorners(aSel[1], nRotAngle), "#e53935")
+				aRect = elementRect(aSel[1])
+				oPainter.setPen(rptPen("#e53935", 1, 1))
+				oPainter.drawText(aRect[1] + aRect[3] / 2 + 14, aRect[2] + aRect[4] / 2, "" + nRotAngle + " deg")
 			case C_M_RESIZE
 				aRect = resizedRect()
 				oPainter.setPen(rptPen("#e53935", 1, 2))
@@ -358,6 +436,8 @@ class DesignerCanvas from DesignerState
 		# Returns [ kind, value ] : 1 handle (value = handle) 2 element (id) 3 band bottom edge (band)
 		#                           4 band label (band) 5 band body (band) 0 nothing
 		if len(aSel) = 1 {
+			aRot = rotateHandlePos(aSel[1], elementAngle(aSel[1]))
+			if fabs(px - aRot[1]) <= 6 and fabs(py - aRot[2]) <= 6 { return [ 1, C_H_ROTATE ] }
 			aPoints = handlePoints(elementRect(aSel[1]))
 			for i = 1 to 8 {
 				if fabs(px - aPoints[i][1]) <= 5 and fabs(py - aPoints[i][2]) <= 5 { return [ 1, i ] }
@@ -387,6 +467,7 @@ class DesignerCanvas from DesignerState
 			case C_H_L		return Qt_SizeHorCursor
 			case C_H_R		return Qt_SizeHorCursor
 		}
+		if nHnd = C_H_ROTATE { return Qt_PointingHandCursor }
 		return Qt_ArrowCursor
 
 	# Mouse events
@@ -415,10 +496,15 @@ class DesignerCanvas from DesignerState
 		}
 		aHit = hitTest(nX, nY)
 		switch aHit[1] {
-			case 1		# resize handle
-				nMode = C_M_RESIZE
+			case 1		# resize / rotate handle
 				nHandle = aHit[2]
-				aOrig = [ origGeometry(aSel[1]) ]
+				if nHandle = C_H_ROTATE {
+					nMode = C_M_ROTATE
+					nRotAngle = elementAngle(aSel[1])
+				else
+					nMode = C_M_RESIZE
+					aOrig = [ origGeometry(aSel[1]) ]
+				}
 			case 2		# element
 				nID = aHit[2]
 				if lShift {
@@ -472,6 +558,8 @@ class DesignerCanvas from DesignerState
 					lDragMoved = true
 					setCursorShape(Qt_SizeAllCursor)
 				}
+			case C_M_ROTATE
+				nRotAngle = angleFromMouse(aSel[1])
 			case C_M_BANDSIZE
 				nMinY = aBandTop[nDragBand] + 8
 				if nCurY < nMinY { nCurY = nMinY }
@@ -518,6 +606,8 @@ class DesignerCanvas from DesignerState
 				setCursorShape(Qt_ArrowCursor)
 			case C_M_RESIZE
 				commitResize()
+			case C_M_ROTATE
+				commitRotate()
 			case C_M_RUBBER
 				commitRubber()
 			case C_M_CREATE
@@ -528,6 +618,13 @@ class DesignerCanvas from DesignerState
 		lDragMoved = false
 		refreshProperties()
 		refreshOverlay()
+
+	func commitRotate
+		nRotAngle = angleFromMouse(aSel[1])
+		if nRotAngle = elementAngle(aSel[1]) { return }
+		pushUndo()
+		oTpl.setElementProp(aSel[1], "rotate", nRotAngle)
+		redraw()
 
 	func commitMove
 		nDX = snapPx(nCurX - nDownX) / nScale

@@ -96,6 +96,50 @@ func runTests
 	check("qr finder pattern", left(aQR[2][1], 7) = "1111111" and left(aQR[2][7], 7) = "1111111")
 	check("qr too long rejected", rptQRMatrix(copy("x", 5000), "L")[1] = 0)
 
+	# Code 128 : start B pattern, stop pattern, width = (chars + start + check) * 11 + 13
+	aC128 = rptBarcode("code128", "INV-2026-0142")
+	check("code128 width", aC128[2] = (13 + 2) * 11 + 13)
+	check("code128 first bar starts at 0", len(aC128[1]) > 0 and aC128[1][1][1] = 0)
+	aDigits = rptBarcode("code128", "1234567890")
+	check("code128 set C is shorter", aDigits[2] = (5 + 2) * 11 + 13)
+	check("code128 empty data", rptBarcode("code128", "")[2] = 0)
+
+	# Rotated text : 90 degrees wraps against the element height
+	nDet3 = d.oTpl.findBand(C_BAND_DETAIL, 0)
+	nRotID = d.oTpl.addElementTo(nDet3, C_EL_TEXT, [ [:x,0],[:y,0],[:w,10],[:h,60],[:text,"A vertical text label"],[:rotate,90],[:opacity,40] ])
+	d.redraw()
+	check("rotate property stored", d.oTpl.elementProp(nRotID, "rotate") = 90)
+	nRotShape = d.oTpl.addElementTo(nDet3, C_EL_SHAPE, [ [:x,20],[:y,0],[:w,40],[:h,6],[:fill,"#ff0000"],[:rotate,45] ])
+	nRotImg = d.oTpl.addElementTo(nDet3, C_EL_IMAGE, [ [:x,70],[:y,0],[:w,20],[:h,20],[:source,"../samples/images/logo.png"],[:rotate,-10] ])
+	nRotChart = d.oTpl.addElementTo(nDet3, C_EL_CHART, [ [:x,100],[:y,0],[:w,60],[:h,40],[:rotate,90] ])
+	d.redraw()
+	check("rotate on shape, image, chart", d.oTpl.elementProp(nRotShape, "rotate") = 45 and d.oTpl.elementProp(nRotChart, "rotate") = 90)
+
+	# Rotation handle : geometry, angle from the mouse, commit
+	d.selectOnly(nRotShape)
+	d.redraw()
+	aRH = d.rotateHandlePos(nRotShape, 0)
+	check("rotate handle above element", aRH[2] < d.elementRect(nRotShape)[2] and aRH[1] = aRH[3])
+	aRH90 = d.rotateHandlePos(nRotShape, 90)
+	check("rotate handle follows angle", aRH90[1] > aRH90[3] and fabs(aRH90[2] - aRH90[4]) <= 1)
+	aRect = d.elementRect(nRotShape)
+	d.nCurX = aRect[1] + aRect[3] / 2 + 100
+	d.nCurY = aRect[2] + aRect[4] / 2
+	check("angle from mouse (right = 90)", d.angleFromMouse(nRotShape) = 90)
+	d.nCurX = aRect[1] + aRect[3] / 2
+	d.nCurY = aRect[2] + aRect[4] / 2 + 100
+	check("angle from mouse (down = 180)", d.angleFromMouse(nRotShape) = 180)
+	d.nCurX = aRect[1] + aRect[3] / 2 - 100
+	d.nCurY = aRect[2] + aRect[4] / 2
+	check("angle from mouse (left = 270)", d.angleFromMouse(nRotShape) = 270)
+	d.aSel = [ nRotShape ]
+	check("hit test finds rotate handle", d.hitTest(d.rotateHandlePos(nRotShape, 45)[1], d.rotateHandlePos(nRotShape, 45)[2])[2] = C_H_ROTATE)
+	d.nCurX = aRect[1] + aRect[3] / 2 + 100
+	d.nCurY = aRect[2] + aRect[4] / 2
+	d.commitRotate()
+	check("commit rotate", d.oTpl.elementProp(nRotShape, "rotate") = 90)
+	d.refreshOverlay()
+
 	oRep = d.buildReport()
 	check("build report", oRep.generate() >= 1)
 	oRep.exportPDF("tmp_designer.pdf")
