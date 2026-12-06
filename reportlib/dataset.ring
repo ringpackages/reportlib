@@ -89,6 +89,8 @@ class ReportContext
 	lGrand     = false	# true while printing header bands (report totals)
 	nPage      = 1
 	nPages     = 1
+	nSheet     = 1
+	nSheets    = 1
 	nRow       = 0		# record number in the main data set
 	nGroupRow  = 0		# record number in the innermost group
 	nRecords   = 0
@@ -198,6 +200,8 @@ class ReportContext
 		switch cName {
 			case "page"		return nPage
 			case "pages"		return nPages
+			case "sheet"		return nSheet
+			case "sheets"		return nSheets
 			case "row"		return nRow
 			case "grouprow"		return nGroupRow
 			case "recordcount"	return nRecords

@@ -72,6 +72,12 @@ class ReportGenerator
 	nBottom     = 0
 	nBodyStart  = 0
 	nPageNo     = 0
+	nStartPage  = 1
+	nSection    = 1		# page numbering section (restarts at groups)
+	nSecFirst   = 1		# physical page where the section starts
+	lNewSection = false
+	aSecLen     = []		# pages per section (previous pass)
+	aSecCount   = []		# pages per section (current pass)
 	nFooterH    = 0
 	aDupLast    = []
 
@@ -106,6 +112,7 @@ class ReportGenerator
 		nMarginT = rptU(aPageInfo[:mt])
 		nContentW = nPageW - nMarginL - rptU(aPageInfo[:mr])
 		nContentH = nPageH - nMarginT - rptU(aPageInfo[:mb])
+		nStartPage = floor(rptNum(rptGet(aPageInfo, "startpage", 1)))
 
 		aGroupAST = []
 		for aGroup in aTpl[:groups] {
@@ -191,6 +198,7 @@ class ReportGenerator
 	func compileParts cText, nScope, nLevel
 		# Text with {expression} placeholders -> [ [0,"literal"], [1,AST] ... ]
 		if lower(cText) != substr(lower(cText), "#pages", "") { lNeedPages = true }
+		if lower(cText) != substr(lower(cText), "#sheets", "") { lNeedPages = true }
 		aParts = []
 		nLen = len(cText)
 		cLit = ""
@@ -512,9 +520,11 @@ class ReportGenerator
 			}
 			oCtx.popFrame()
 		}
+		aSecLen = []
 		if lNeedPages {
 			runPass()
-			oCtx.nPages = len(aPages)
+			aSecLen = aSecCount
+			oCtx.nSheets = len(aPages)
 		}
 		runPass()
 		return len(aPages)
@@ -528,6 +538,10 @@ class ReportGenerator
 		oCtx.nPage = 1
 		for i = 1 to len(aDupLast) { aDupLast[i] = "" }
 		nPageNo = 0
+		nSection = 1
+		nSecFirst = 1
+		lNewSection = false
+		aSecCount = []
 		beginPage(true)
 		nRecords = len(aOrder)
 		aPrevKeys = []
@@ -587,7 +601,20 @@ class ReportGenerator
 
 	func beginPage lFirst
 		nPageNo++
-		oCtx.nPage = nPageNo
+		if lNewSection {
+			nSection++
+			nSecFirst = nPageNo
+			lNewSection = false
+		}
+		while len(aSecCount) < nSection { aSecCount + 0 }
+		aSecCount[nSection]++
+		oCtx.nSheet = nPageNo
+		oCtx.nPage = nPageNo - nSecFirst + nStartPage
+		if nSection <= len(aSecLen) {
+			oCtx.nPages = aSecLen[nSection] + nStartPage - 1
+		else
+			oCtx.nPages = oCtx.nPage
+		}
 		aPageItems = []
 		nY = 0
 		nBottom = nContentH - nFooterH
@@ -639,9 +666,23 @@ class ReportGenerator
 		aB = aBands[nIdx]
 		if cType = C_BAND_GROUPHEADER {
 			oCtx.lGrand = true
-			if nLevel <= len(aTpl[:groups]) and rptGet(aTpl[:groups][nLevel], "newpage", 0) and
-			   not lFirstRecord and nY > nBodyStart {
-				pageBreak()
+			if nLevel <= len(aTpl[:groups]) and not lFirstRecord {
+				lRestart = rptGet(aTpl[:groups][nLevel], "restart", 0)
+				if nY > nBodyStart {
+					if rptGet(aTpl[:groups][nLevel], "newpage", 0) or lRestart {
+						if lRestart { lNewSection = true }
+						pageBreak()
+					}
+				elseif lRestart
+					# The page is still empty : the new numbering section starts on it
+					aSecCount[nSection]--
+					nSection++
+					nSecFirst = nPageNo
+					while len(aSecCount) < nSection { aSecCount + 0 }
+					aSecCount[nSection]++
+					oCtx.nPage = nStartPage
+					if nSection <= len(aSecLen) { oCtx.nPages = aSecLen[nSection] + nStartPage - 1 else oCtx.nPages = nStartPage }
+				}
 			}
 		}
 		aEval = evalBand(aB)

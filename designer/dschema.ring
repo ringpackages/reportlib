@@ -155,6 +155,7 @@ func rptReportSchema
 	aRows + [ "p.mt", "Top margin (mm)", "num", "" ]
 	aRows + [ "p.mr", "Right margin (mm)", "num", "" ]
 	aRows + [ "p.mb", "Bottom margin (mm)", "num", "" ]
+	aRows + [ "p.startpage", "First page number", "num", "" ]
 	return aRows
 
 func rptPaperNames

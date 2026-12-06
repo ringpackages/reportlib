@@ -173,6 +173,7 @@ class DesignerDialogs from DesignerActions
 			aGroup = oTpl.aData[:groups][i]
 			cText = "" + i + " : " + aGroup[:expr]
 			if aGroup[:newpage] { cText += "   (new page)" }
+			if rptGet(aGroup, "restart", 0) { cText += "   (restart page numbers)" }
 			oDlgList.addItem(cText)
 		}
 
@@ -193,6 +194,8 @@ class DesignerDialogs from DesignerActions
 		oTpl.aData[:groups][nRow][:expr] = trim(cExpr)
 		lNewPage = ( confirmMsg("Group " + nRow, "Start every group on a new page ?") = 1 )
 		if lNewPage { oTpl.aData[:groups][nRow][:newpage] = 1 else oTpl.aData[:groups][nRow][:newpage] = 0 }
+		lRestart = ( confirmMsg("Group " + nRow, "Restart page numbering at every group (#page, #pages count inside the group) ?") = 1 )
+		if lRestart { oTpl.aData[:groups][nRow][:restart] = 1 else oTpl.aData[:groups][nRow][:restart] = 0 }
 		oTpl.lModified = true
 		fillGroupsList()
 

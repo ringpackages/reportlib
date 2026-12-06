@@ -278,3 +278,31 @@ func rptLastError
 func rptSplit cText, cSeparator
 	if len(cText) = 0 { return [] }
 	return split(cText, cSeparator)
+
+func rptRoman nValue, lLower
+	# 1 -> I, 4 -> IV ... (1..3999), other values are returned as text
+	nValue = floor(nValue)
+	if nValue < 1 or nValue > 3999 { return "" + nValue }
+	aVals = [ 1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1 ]
+	aSyms = [ "M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I" ]
+	cOut = ""
+	for i = 1 to len(aVals) {
+		while nValue >= aVals[i] {
+			cOut += aSyms[i]
+			nValue -= aVals[i]
+		}
+	}
+	if lLower { return lower(cOut) }
+	return cOut
+
+func rptAlpha nValue
+	# 1 -> A, 26 -> Z, 27 -> AA
+	nValue = floor(nValue)
+	if nValue < 1 { return "" + nValue }
+	cOut = ""
+	while nValue > 0 {
+		nRem = (nValue - 1) % 26
+		cOut = char(65 + nRem) + cOut
+		nValue = floor((nValue - 1) / 26)
+	}
+	return cOut

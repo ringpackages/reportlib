@@ -212,6 +212,9 @@ func rptEvalCall cName, aArgs, oCtx
 	v = rptEvalArgs(aArgs, oCtx)
 	if nArgs = 0 { v = [""] }
 	switch cName {
+		case "roman"	return rptRoman(rptNum(v[1]), false)
+		case "romanlower"	return rptRoman(rptNum(v[1]), true)
+		case "alpha"	return rptAlpha(rptNum(v[1]))
 		case "upper"	return upper(rptStr(v[1]))
 		case "lower"	return lower(rptStr(v[1]))
 		case "trim"	return trim(rptStr(v[1]))

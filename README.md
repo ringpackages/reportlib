@@ -111,12 +111,21 @@ Text elements contain `{expressions}` (`{{` / `}}` give literal braces). No `eva
 |---|---|
 | Fields | `{name}`, `{[Unit Price]}`, `{master.id}`, `{orders.number}` |
 | Parameters | `{@company}` |
-| System | `{#page}` `{#pages}` `{#row}` `{#grouprow}` `{#recordcount}` `{#date}` `{#time}` `{#now}` `{#title}` |
+| System | `{#page}` `{#pages}` `{#sheet}` `{#sheets}` `{#row}` `{#grouprow}` `{#recordcount}` `{#date}` `{#time}` `{#now}` `{#title}` |
 | Operators | `+ - * / % ^ & = <> < > <= >= and or not` |
 | Aggregates | `sum(x) count() avg(x) min(x) max(x) first(x) last(x)`, optional scope: `sum(x,"report")`, `"page"`, `"group"`, `"group2"` |
 | Functions | `iif(c,a,b) format(v,pattern) upper lower left right mid round` and date functions |
 
-Formats: numbers `#,##0.00`, `0%`; dates `dd/MM/yyyy`, `dd MMM yyyy`. `{#pages}` triggers a two pass generation.
+Formats: numbers `#,##0.00`, `0%`; dates `dd/MM/yyyy`, `dd MMM yyyy`. `{#pages}` and `{#sheets}` trigger a two pass generation.
+
+### Page numbering
+
+* `{#page}` / `{#pages}` : displayed page number and total. **Page > First page number** sets where numbering starts (default 1); the total follows it (start 5 with 3 pages gives 5..7).
+* **Restart page numbers** (Report > Groups > edit group): every group starts on a new page and numbers from the start again, so `{#page}` / `{#pages}` count inside the group (Page 2 of 4 for that customer).
+* `{#sheet}` / `{#sheets}` : the physical page and the total sheets, never restarted.
+* Number styles : `{roman(#page)}` (IV), `{romanlower(#page)}` (iv), `{alpha(#page)}` (D). Example : `Page {#page} of {#pages}  -  {roman(#sheet)}`
+* Hide a page header on the first page with the band or element `visible` expression `#page > 1`.
+* Tests : `tests/test_pagenum.ring`.
 
 ## File format
 

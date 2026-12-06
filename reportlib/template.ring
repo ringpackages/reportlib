@@ -136,7 +136,7 @@ class ReportTemplate
 		return [
 			[ :size, "A4" ], [ :orientation, "portrait" ],
 			[ :width, 210 ], [ :height, 297 ],
-			[ :ml, 15 ], [ :mt, 15 ], [ :mr, 15 ], [ :mb, 15 ]
+			[ :ml, 15 ], [ :mt, 15 ], [ :mr, 15 ], [ :mb, 15 ], [ :startpage, 1 ]
 		]
 
 	func newDefaultReport
@@ -319,7 +319,7 @@ class ReportTemplate
 		return len(aData[:groups])
 
 	func addGroup cName, cExpr
-		aData[:groups] + [ [ :name, cName ], [ :expr, cExpr ], [ :newpage, 0 ] ]
+		aData[:groups] + [ [ :name, cName ], [ :expr, cExpr ], [ :newpage, 0 ], [ :restart, 0 ] ]
 		nLevel = len(aData[:groups])
 		addBand(C_BAND_GROUPHEADER, nLevel, 8)
 		addBand(C_BAND_GROUPFOOTER, nLevel, 8)
