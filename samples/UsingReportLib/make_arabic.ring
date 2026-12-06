@@ -83,7 +83,7 @@ func makeEmployees
 	oTpl.setBandHeight(nGH, 10)
 	oTpl.setBandHeight(nGF, 11)
 	shp(oTpl, nHead, 0, 0, 186, 22, [ :shape = "rounded",:radius = 2,:fill = "#004d40",:fill2 = "#26a69a",:gradient = "horizontal",:bordercolor = "" ])
-	txt(oTpl, nHead, 6, 3, 130, 10, "قائمة الموظفين", [ :fontsize = 20,:bold = 1,:color = "#ffffff" ])
+	txt(oTpl, nHead, 6, 3, 130, 10.5, "قائمة الموظفين", [ :fontsize = 20,:bold = 1,:color = "#ffffff" ])
 	txt(oTpl, nHead, 6, 13, 140, 6, "الموظفون موزعون على الأقسام، مع إجمالي الرواتب لكل قسم", [ :fontsize = 9,:color = "#b2dfdb" ])
 	txt(oTpl, nHead, 134, 6, 46, 10, "{count()} موظفاً", [ :fontsize = 12,:bold = 1,:color = "#ffffff",:align = "right" ])
 	aCols = [ [ "الرقم", 0, 14, "left" ], [ "الاسم", 14, 50, "left" ], [ "الوظيفة", 64, 40, "left" ], [ "المدينة", 104, 26, "left" ],
@@ -91,7 +91,7 @@ func makeEmployees
 	for aCol in aCols {
 		txt(oTpl, nColH, aCol[2], 0, aCol[3], 8, aCol[1], [ :bold = 1,:align = aCol[4],:fill = "#37474f",:color = "#ffffff",:fontsize = 9 ])
 	}
-	txt(oTpl, nGH, 0, 1, 186, 8, "القسم : {department}", [ :bold = 1,:fontsize = 12,:fill = "#e0f2f1",:color = "#004d40",:padding = 2 ])
+	txt(oTpl, nGH, 0, 1, 186, 9.5, "القسم : {department}", [ :bold = 1,:fontsize = 12,:fill = "#e0f2f1",:color = "#004d40",:padding = 2 ])
 	txt(oTpl, nGF, 0, 2, 140, 7, "{department} : {count()} موظفين، متوسط الراتب {round(avg(salary), 0)}", [ :italic = 1,:fontsize = 9 ])
 	txt(oTpl, nGF, 154, 2, 32, 7, "{sum(salary)}", [ :format = "#,##0",:bold = 1,:align = "right",:fill = "#e0f2f1" ])
 	lin(oTpl, nGF, 0, 0.5, 186, [ :linecolor = "#80cbc4",:linewidth = 0.3 ])
@@ -149,7 +149,7 @@ func makeInvoice
 	txt(oTpl, nHead, 142, 44, 40, 5, "تاريخ الاستحقاق", [ :fontsize = 8,:bold = 1,:color = "#7b8da0" ])
 	txt(oTpl, nHead, 142, 50, 40, 7, "{arabicdigits(@due)}", [ :fontsize = 11,:bold = 1,:color = "#c0392b" ])
 	txt(oTpl, nHead, 100, 59, 40, 5, "عدد البنود", [ :fontsize = 8,:bold = 1,:color = "#7b8da0" ])
-	txt(oTpl, nHead, 100, 64, 40, 6, "{arabicdigits(#recordcount)}", [ :fontsize = 11,:bold = 1,:color = "#1d2b36" ])
+	txt(oTpl, nHead, 100, 64, 40, 6.5, "{arabicdigits(#recordcount)}", [ :fontsize = 11,:bold = 1,:color = "#1d2b36" ])
 	aCols = [ [ "م", 0, 10, "center" ], [ "الصنف", 10, 66, "left" ], [ "ملاحظات", 76, 38, "left" ], [ "الكمية", 114, 16, "right" ],
 		  [ "السعر", 130, 26, "right" ], [ "الإجمالي", 156, 30, "right" ] ]
 	for aCol in aCols {
@@ -174,7 +174,7 @@ func makeInvoice
 	txt(oTpl, nRF, 140, 21, 42, 13, "{arabicdigits(format(" + cSub + " + " + cTax + ", '#,##0.00'))}", [ :fontsize = 13,:bold = 1,:color = "#ffffff",:align = "right" ])
 	oTpl.addElementTo(nRF, C_EL_BARCODE, [ :x = 0,:y = 4,:w = 28,:h = 28,:kind = "qr",:qrlevel = "M",:showtext = 0,
 		:data = "https://pay.example.com/invoice/{@invoiceno}",:color = "#1d2b36",:quiet = 1 ])
-	txt(oTpl, nRF, 0, 33, 28, 4, "امسح للدفع الإلكتروني", [ :fontsize = 6.5,:color = "#7b8da0",:align = "center" ])
+	txt(oTpl, nRF, 0, 33, 28, 4.5, "امسح للدفع الإلكتروني", [ :fontsize = 6.5,:color = "#7b8da0",:align = "center" ])
 	txt(oTpl, nRF, 34, 4, 60, 24,
 		'شكراً لتعاملكم معنا. الدفع خلال <b>30 يوماً</b> من تاريخ الفاتورة، وأي تأخير قد يترتب عليه <font color="#c62828"><b>غرامة شهرية 1.5٪</b></font>.',
 		[ :fontsize = 9,:color = "#52606d",:valign = "top",:rich = 1 ])
@@ -211,7 +211,7 @@ func makeStudents
 	oTpl.setBandHeight(nGF, 11)
 	cAvg = "(arabic + math + science + english) / 4"
 	shp(oTpl, nHead, 0, 0, 186, 20, [ :shape = "rounded",:radius = 2,:fill = "#4a148c",:fill2 = "#8e24aa",:gradient = "horizontal",:bordercolor = "" ])
-	txt(oTpl, nHead, 5, 2.5, 140, 9, "كشف درجات الطلاب", [ :fontsize = 18,:bold = 1,:color = "#ffffff" ])
+	txt(oTpl, nHead, 5, 2.5, 140, 9.5, "كشف درجات الطلاب", [ :fontsize = 18,:bold = 1,:color = "#ffffff" ])
 	txt(oTpl, nHead, 5, 12, 150, 6, 'الدرجات الأقل من <b>50</b> باللون <font color="#ffcdd2"><b>الأحمر</b></font>، وما فوق <b>90</b> باللون <font color="#c8e6c9"><b>الأخضر</b></font>', [ :fontsize = 9,:color = "#e1bee7",:rich = 1 ])
 	txt(oTpl, nHead, 140, 5, 40, 8, "{count()} طالباً", [ :align = "right",:color = "#ffffff",:bold = 1 ])
 	aCols = [ [ "الطالب", 0, 50, "left" ], [ "العربية", 52, 16, "right" ], [ "الرياضيات", 68, 16, "right" ], [ "العلوم", 84, 16, "right" ],
@@ -220,7 +220,7 @@ func makeStudents
 		txt(oTpl, nColH, aCol[2], 0, aCol[3], 8, aCol[1], [ :bold = 1,:align = aCol[4],:fill = "#37474f",:color = "#ffffff",:fontsize = 9 ])
 	}
 	txt(oTpl, nColH, 138, 0, 48, 8, "مستوى التحصيل", [ :bold = 1,:fill = "#37474f",:color = "#ffffff",:fontsize = 9,:align = "center" ])
-	txt(oTpl, nGH, 0, 1, 186, 8, "{class}", [ :bold = 1,:fontsize = 12,:fill = "#ede7f6",:color = "#311b92",:padding = 2 ])
+	txt(oTpl, nGH, 0, 1, 186, 9.5, "{class}", [ :bold = 1,:fontsize = 12,:fill = "#ede7f6",:color = "#311b92",:padding = 2 ])
 	txt(oTpl, nGF, 0, 2, 118, 7, "{class} : {count()} طالباً، معدل الصف {round(avg(" + cAvg + "), 1)}", [ :italic = 1,:fontsize = 9 ])
 	txt(oTpl, nGF, 120, 2, 16, 7, "{round(avg(" + cAvg + "), 1)}", [ :bold = 1,:align = "right",:fill = "#ede7f6" ])
 	lin(oTpl, nGF, 0, 0.5, 186, [ :linecolor = "#b39ddb",:linewidth = 0.3 ])
@@ -265,15 +265,15 @@ func makeInventory
 	oTpl.setBandHeight(nGH, 10)
 	oTpl.setBandHeight(nGF, 10)
 	shp(oTpl, nHead, 0, 0, 273, 18, [ :shape = "rounded",:radius = 2,:fill = "#e65100",:fill2 = "#fb8c00",:gradient = "horizontal",:bordercolor = "" ])
-	txt(oTpl, nHead, 6, 2, 160, 9, "تقرير المخزون", [ :fontsize = 19,:bold = 1,:color = "#ffffff" ])
-	txt(oTpl, nHead, 6, 11, 200, 5, "الكميات الحالية في المستودعات، والأصناف التي تحتاج إلى إعادة طلب", [ :fontsize = 9,:color = "#ffe0b2" ])
+	txt(oTpl, nHead, 6, 2, 160, 10, "تقرير المخزون", [ :fontsize = 19,:bold = 1,:color = "#ffffff" ])
+	txt(oTpl, nHead, 6, 11, 200, 5.5, "الكميات الحالية في المستودعات، والأصناف التي تحتاج إلى إعادة طلب", [ :fontsize = 9,:color = "#ffe0b2" ])
 	aCards = [ [ "عدد الأصناف", "{count()}", "#ffffff" ], [ "قيمة المخزون", "{format(sum(qty * price), '$ #,##0')}", "#ffffff" ],
 		   [ "تحتاج إعادة طلب", "{sum(iif(qty < minqty and qty > 0, 1, 0))}", "#fff3e0" ], [ "نفد المخزون", "{sum(iif(qty = 0, 1, 0))}", "#ffebee" ] ]
 	nLenCards = len(aCards)
 	for i = 1 to nLenCards {
 		nX = (i - 1) * 69
 		shp(oTpl, nHead, nX, 22, 66, 18, [ :shape = "rounded",:radius = 2,:fill = aCards[i][3],:bordercolor = "#ffcc80",:borderwidth = 0.3 ])
-		txt(oTpl, nHead, nX + 3, 23.5, 60, 5, aCards[i][1], [ :fontsize = 8.5,:color = "#8d6e63" ])
+		txt(oTpl, nHead, nX + 3, 23.5, 60, 5.5, aCards[i][1], [ :fontsize = 8.5,:color = "#8d6e63" ])
 		txt(oTpl, nHead, nX + 3, 29, 60, 9, aCards[i][2], [ :fontsize = 16,:bold = 1,:color = "#bf360c" ])
 	}
 	aCols = [ [ "الصنف", 0, 60, "left" ], [ "الفئة", 60, 40, "left" ], [ "الكمية", 100, 22, "right" ], [ "الحد الأدنى", 122, 28, "right" ],
@@ -281,7 +281,7 @@ func makeInventory
 	for aCol in aCols {
 		txt(oTpl, nColH, aCol[2], 0, aCol[3], 8, aCol[1], [ :bold = 1,:align = aCol[4],:fill = "#37474f",:color = "#ffffff",:fontsize = 9 ])
 	}
-	txt(oTpl, nGH, 0, 1, 273, 8, "{warehouse}", [ :bold = 1,:fontsize = 12,:fill = "#fff3e0",:color = "#bf360c",:padding = 2 ])
+	txt(oTpl, nGH, 0, 1, 273, 9.5, "{warehouse}", [ :bold = 1,:fontsize = 12,:fill = "#fff3e0",:color = "#bf360c",:padding = 2 ])
 	txt(oTpl, nGF, 0, 1.5, 180, 7, "{warehouse} : {count()} صنفاً", [ :italic = 1,:fontsize = 9 ])
 	txt(oTpl, nGF, 180, 1.5, 36, 7, "{sum(qty * price)}", [ :format = "#,##0",:bold = 1,:align = "right",:fill = "#fff3e0" ])
 	lin(oTpl, nGF, 0, 0.5, 273, [ :linecolor = "#ffcc80",:linewidth = 0.3 ])
@@ -307,17 +307,17 @@ func makeSales
 	nHead = oTpl.findBand(C_BAND_REPORTHEADER, 0)
 	nFoot = oTpl.findBand(C_BAND_PAGEFOOTER, 0)
 	shp(oTpl, nHead, 0, 0, 273, 20, [ :shape = "rounded",:radius = 2,:fill = "#0d47a1",:fill2 = "#1976d2",:gradient = "horizontal",:bordercolor = "" ])
-	txt(oTpl, nHead, 6, 2.5, 200, 10, "مصفوفة المبيعات - النصف الأول 2026", [ :fontsize = 20,:bold = 1,:color = "#ffffff" ])
+	txt(oTpl, nHead, 6, 2.5, 200, 10.5, "مصفوفة المبيعات - النصف الأول 2026", [ :fontsize = 20,:bold = 1,:color = "#ffffff" ])
 	txt(oTpl, nHead, 6, 12, 200, 6, "المبيعات حسب المنطقة والفئة والشهر، كل خلية تجمع مبيعات سجلاتها", [ :fontsize = 9,:color = "#bbdefb" ])
 	txt(oTpl, nHead, 213, 6, 54, 8, "{count()} سجلاً", [ :align = "right",:color = "#ffffff",:fontsize = 10,:bold = 1 ])
-	txt(oTpl, nHead, 0, 24, 132, 5, "المبيعات حسب المنطقة والفئة", [ :bold = 1,:fontsize = 9,:color = "#37474f" ])
+	txt(oTpl, nHead, 0, 24, 132, 5.5, "المبيعات حسب المنطقة والفئة", [ :bold = 1,:fontsize = 9,:color = "#37474f" ])
 	oTpl.addElementTo(nHead, C_EL_CROSSTAB, [ :x = 0,:y = 30,:w = 132,:h = 56,:rows = "region",:cols = "category",:value = "sales",
 		:cornertext = "المنطقة",:totallabel = "الإجمالي",:format = "#,##0",:heat = 1,:heatcolor = "#1976d2",:rowsort = "totaldesc",
 		:labelw = 28,:rowh = 7,:headfill = "#0d47a1",:fontname = $cArFont ])
-	txt(oTpl, nHead, 140, 24, 133, 5, "حصة كل فئة من المبيعات", [ :bold = 1,:fontsize = 9,:color = "#37474f" ])
+	txt(oTpl, nHead, 140, 24, 133, 5.5, "حصة كل فئة من المبيعات", [ :bold = 1,:fontsize = 9,:color = "#37474f" ])
 	oTpl.addElementTo(nHead, C_EL_CHART, [ :x = 140,:y = 30,:w = 133,:h = 58,:kind = "donut",:title = "المبيعات حسب الفئة",
 		:label = "category",:values = "sales",:aggregate = "sum",:format = "#,##0",:legend = "right",:showvalues = 0,:fontname = $cArFont ])
-	txt(oTpl, nHead, 0, 92, 273, 5, "مبيعات كل منطقة في الأشهر الستة", [ :bold = 1,:fontsize = 9,:color = "#37474f" ])
+	txt(oTpl, nHead, 0, 92, 273, 5.5, "مبيعات كل منطقة في الأشهر الستة", [ :bold = 1,:fontsize = 9,:color = "#37474f" ])
 	oTpl.addElementTo(nHead, C_EL_CROSSTAB, [ :x = 0,:y = 98,:w = 273,:h = 56,:rows = "region",:cols = "month",:value = "sales",
 		:cornertext = "المنطقة",:totallabel = "الإجمالي",:format = "#,##0",:heat = 1,:heatcolor = "#2e7d32",:rowsort = "totaldesc",:colsort = "none",
 		:labelw = 38,:rowh = 7,:headfill = "#1b5e20",:fontsize = 8,:fontname = $cArFont ])
@@ -412,7 +412,7 @@ func makeContacts
 	img(oTpl, nDet, 6, 3, 18, 18, "{avatar}", [ :fit = "cover",:clip = "ellipse" ])
 	txt(oTpl, nDet, 28, 4, 80, 8, "{name}", [ :fontsize = 13,:bold = 1,:color = "#004d57" ])
 	txt(oTpl, nDet, 28, 12, 80, 6, "{title}", [ :fontsize = 9.5,:color = "#52606d" ])
-	txt(oTpl, nDet, 28, 17, 80, 5, "{city}", [ :fontsize = 8.5,:color = "#00838f" ])
+	txt(oTpl, nDet, 28, 17, 80, 5.5, "{city}", [ :fontsize = 8.5,:color = "#00838f" ])
 	txt(oTpl, nDet, 110, 5, 70, 6, "{phone}", [ :fontsize = 10,:bold = 1,:align = "right",:rtl = "ltr",:color = "#1d2b36" ])
 	txt(oTpl, nDet, 110, 12, 70, 6, "{email}", [ :fontsize = 9,:align = "right",:rtl = "ltr",:color = "#00838f" ])
 	pageFooter(oTpl, nFoot, 186, "#80deea")

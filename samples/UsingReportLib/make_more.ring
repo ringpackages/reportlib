@@ -54,13 +54,13 @@ func makeSalesMatrix
 	txt(oTpl, nHead, 6, 2.5, 200, 10, "Sales Matrix 2026", [ :fontsize = 20,:bold = 1,:color = "#ffffff" ])
 	txt(oTpl, nHead, 6, 12, 200, 6, "Region, category and product pivots - every cell adds the sales of its records", [ :fontsize = 9,:color = "#bbdefb" ])
 	txt(oTpl, nHead, 213, 6, 54, 8, "{count()} records", [ :align = "right",:color = "#ffffff",:fontsize = 10,:bold = 1 ])
-	txt(oTpl, nHead, 0, 24, 132, 5, "Sales by region and category", [ :bold = 1,:fontsize = 9,:color = "#37474f" ])
+	txt(oTpl, nHead, 0, 24, 132, 5.5, "Sales by region and category", [ :bold = 1,:fontsize = 9,:color = "#37474f" ])
 	oTpl.addElementTo(nHead, C_EL_CROSSTAB, [ :x = 0,:y = 30,:w = 132,:h = 30,:rows = "region",:cols = "category",:value = "sales",
 		:cornertext = "Region",:format = "#,##0",:heat = 1,:heatcolor = "#1976d2",:rowsort = "totaldesc",:labelw = 26,:rowh = 7,:headfill = "#0d47a1" ])
-	txt(oTpl, nHead, 140, 24, 133, 5, "Share of every category", [ :bold = 1,:fontsize = 9,:color = "#37474f" ])
+	txt(oTpl, nHead, 140, 24, 133, 5.5, "Share of every category", [ :bold = 1,:fontsize = 9,:color = "#37474f" ])
 	oTpl.addElementTo(nHead, C_EL_CHART, [ :x = 140,:y = 30,:w = 133,:h = 58,:kind = "donut",:title = "Sales by category",
 		:label = "category",:values = "sales",:aggregate = "sum",:format = "#,##0",:legend = "right",:showvalues = 0 ])
-	txt(oTpl, nHead, 0, 92, 273, 5, "Units sold per product and month", [ :bold = 1,:fontsize = 9,:color = "#37474f" ])
+	txt(oTpl, nHead, 0, 92, 273, 5.5, "Units sold per product and month", [ :bold = 1,:fontsize = 9,:color = "#37474f" ])
 	oTpl.addElementTo(nHead, C_EL_CROSSTAB, [ :x = 0,:y = 98,:w = 273,:h = 56,:rows = "product",:cols = "month",:value = "sales",
 		:cornertext = "Product",:format = "#,##0",:heat = 1,:heatcolor = "#2e7d32",:rowsort = "totaldesc",:colsort = "none",
 		:labelw = 38,:rowh = 7,:headfill = "#1b5e20",:fontsize = 7.5 ])
@@ -95,7 +95,7 @@ func makeGradebook
 	nDet = oTpl.findBand(C_BAND_DETAIL, 0)  nFoot = oTpl.findBand(C_BAND_PAGEFOOTER, 0)  nRF = oTpl.findBand(C_BAND_REPORTFOOTER, 0)
 	oTpl.setBandHeight(nGH, 10)  oTpl.setBandHeight(nGF, 11)
 	shp(oTpl, nHead, 0, 0, 186, 20, [ :fill = "#4a148c",:fill2 = "#7b1fa2",:gradient = "horizontal",:bordercolor = "",:shape = "rounded",:radius = 2 ])
-	txt(oTpl, nHead, 5, 2.5, 140, 9, "Annual Gradebook", [ :fontsize = 18,:bold = 1,:color = "#ffffff" ])
+	txt(oTpl, nHead, 5, 2.5, 140, 9.5, "Annual Gradebook", [ :fontsize = 18,:bold = 1,:color = "#ffffff" ])
 	txt(oTpl, nHead, 5, 12, 150, 6, 'Scores below <b>50</b> are marked <font color="#ffcdd2"><b>red</b></font>, above <b>90</b> <font color="#c8e6c9"><b>green</b></font>', [ :fontsize = 9,:color = "#e1bee7",:rich = 1 ])
 	txt(oTpl, nHead, 145, 5, 36, 8, "{count()} students", [ :align = "right",:color = "#ffffff",:bold = 1 ])
 	aCols = [ [ "Student", 0, 50, "left" ], [ "Math", 52, 16, "right" ], [ "Science", 68, 16, "right" ], [ "English", 84, 16, "right" ], [ "History", 100, 16, "right" ], [ "Average", 118, 18, "right" ] ]
@@ -103,7 +103,7 @@ func makeGradebook
 		txt(oTpl, nColH, aCol[2], 0, aCol[3], 8, aCol[1], [ :bold = 1,:align = aCol[4],:fill = "#37474f",:color = "#ffffff",:fontsize = 9 ])
 	}
 	txt(oTpl, nColH, 138, 0, 48, 8, "Progress", [ :bold = 1,:fill = "#37474f",:color = "#ffffff",:fontsize = 9,:align = "center" ])
-	txt(oTpl, nGH, 0, 1, 186, 8, "{class}", [ :bold = 1,:fontsize = 12,:fill = "#ede7f6",:color = "#311b92",:padding = 2 ])
+	txt(oTpl, nGH, 0, 1, 186, 9.5, "{class}", [ :bold = 1,:fontsize = 12,:fill = "#ede7f6",:color = "#311b92",:padding = 2 ])
 	txt(oTpl, nGF, 0, 2, 118, 7, "{class} : {count()} students, class average {round(avg((math + science + english + history) / 4), 1)}", [ :italic = 1,:fontsize = 9 ])
 	txt(oTpl, nGF, 118, 2, 18, 7, "{round(avg((math + science + english + history) / 4), 1)}", [ :bold = 1,:align = "right",:fill = "#ede7f6" ])
 	lin(oTpl, nGF, 0, 0.5, 186, [ :linecolor = "#b39ddb",:linewidth = 0.3 ])
@@ -173,12 +173,12 @@ func makeStock
 	for aCol in aCols {
 		txt(oTpl, nColH, aCol[2], 0, aCol[3], 8, aCol[1], [ :bold = 1,:align = aCol[4],:fill = "#243b53",:color = "#ffffff",:fontsize = 9,:padding = 1.5 ])
 	}
-	txt(oTpl, nGH, 0, 1, 186, 8, "{warehouse}", [ :bold = 1,:fontsize = 12,:fill = "#d9e2ec",:color = "#102a43",:padding = 2 ])
+	txt(oTpl, nGH, 0, 1, 186, 9.5, "{warehouse}", [ :bold = 1,:fontsize = 12,:fill = "#d9e2ec",:color = "#102a43",:padding = 2 ])
 	txt(oTpl, nGF, 0, 2, 114, 7, "{warehouse} : {count()} items, {sum(iif(qty < minqty, 1, 0))} below minimum", [ :italic = 1,:fontsize = 9 ])
 	txt(oTpl, nGF, 114, 2, 72, 7, "{sum(qty * price)}", [ :bold = 1,:align = "right",:format = "$ #,##0",:fill = "#d9e2ec" ])
 	lin(oTpl, nGF, 0, 0.5, 186, [ :linecolor = "#9fb3c8",:linewidth = 0.3 ])
 	aLow = [ rule("qty = 0", "color=#ffffff; fill=#c62828; bold=1"), rule("qty < minqty", "color=#b71c1c; fill=#ffebee; bold=1"), rule("#grouprow % 2 = 0", "fill=#f0f4f8") ]
-	txt(oTpl, nDet, 0, 0, 56, 6, "{item}", [ :fontsize = 9,:padding = 1.5,:rules = aLow ])
+	txt(oTpl, nDet, 0, 0, 56, 7, "{item}", [ :fontsize = 9,:padding = 1.5,:rules = aLow ])
 	txt(oTpl, nDet, 56, 0, 40, 6, "{category}", [ :fontsize = 9,:color = "#52606d",:rules = aLow ])
 	txt(oTpl, nDet, 96, 0, 18, 6, "{qty}", [ :fontsize = 9,:align = "right",:rules = aLow ])
 	txt(oTpl, nDet, 114, 0, 18, 6, "{minqty}", [ :fontsize = 9,:align = "right",:color = "#7b8794",:rules = aLow ])

@@ -15,7 +15,8 @@ aReport = [
 		:mt = 15,
 		:mr = 15,
 		:mb = 15,
-		:startpage = 1
+		:startpage = 1,
+		:rtl = 0
 	],
 	:datasets = [
 		[
@@ -139,7 +140,7 @@ aReport = [
 					:x = 5,
 					:y = 0,
 					:w = 85,
-					:h = 5.50,
+					:h = 6,
 					:text = "{product}"
 				],
 				[
@@ -148,7 +149,7 @@ aReport = [
 					:x = 90,
 					:y = 0,
 					:w = 20,
-					:h = 5.50,
+					:h = 6,
 					:text = "{qty}",
 					:align = "right"
 				],
@@ -158,7 +159,7 @@ aReport = [
 					:x = 110,
 					:y = 0,
 					:w = 25,
-					:h = 5.50,
+					:h = 6,
 					:text = "{price}",
 					:format = "#,##0.00",
 					:align = "right"
@@ -169,7 +170,7 @@ aReport = [
 					:x = 135,
 					:y = 0,
 					:w = 35,
-					:h = 5.50,
+					:h = 6,
 					:text = "{qty * price}",
 					:format = "#,##0.00",
 					:align = "right"

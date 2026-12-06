@@ -66,7 +66,7 @@ func makeInvoice
 	shp(oTpl, nHead, 148, 10, 47, 14, [:shape = "pill",:fill = "#00c6ff",:fill2 = "#0072ff",:gradient = "horizontal",
 		:bordercolor = "",:shadow = 0.8])
 	txt(oTpl, nHead, 148, 10, 47, 14, "INVOICE", [:fontsize = 15,:bold = 1,:color = "#ffffff",:align = "center"])
-	txt(oTpl, nHead, 120, 30, 75, 6, "{@invoiceno}", [:fontsize = 11,:bold = 1,:color = "#ffffff",:align = "right"])
+	txt(oTpl, nHead, 120, 30, 75, 6.5, "{@invoiceno}", [:fontsize = 11,:bold = 1,:color = "#ffffff",:align = "right"])
 	# info cards
 	shp(oTpl, nHead, 15, 40, 86, 38, [:shape = "rounded",:radius = 3,:fill = "#ffffff",:bordercolor = "#e0e8ef",
 		:borderwidth = 0.3,:shadow = 1])
@@ -100,8 +100,8 @@ func makeInvoice
 	nDet = oTpl.addBand(C_BAND_DETAIL, 0, 11)
 	shp(oTpl, nDet, 15, 0, 180, 11, [:shape = "rect",:fill = "#f3f7fb",:bordercolor = "",:visible = "#row % 2 = 0"])
 	txt(oTpl, nDet, 19, 0, 12, 11, "{#row}", [:color = "#00a0e0",:bold = 1,:fontsize = 10])
-	txt(oTpl, nDet, 29, 1, 80, 5.5, "{product}", [:bold = 1,:fontsize = 10.5,:color = "#1d2b36"])
-	txt(oTpl, nDet, 29, 6, 80, 4, "{note}", [:fontsize = 8,:color = "#7b8da0"])
+	txt(oTpl, nDet, 29, 1, 80, 6, "{product}", [:bold = 1,:fontsize = 10.5,:color = "#1d2b36"])
+	txt(oTpl, nDet, 29, 6, 80, 5, "{note}", [:fontsize = 8,:color = "#7b8da0"])
 	txt(oTpl, nDet, 110, 0, 18, 11, "{qty}", [:align = "right",:fontsize = 10])
 	txt(oTpl, nDet, 130, 0, 26, 11, "{price}", [:align = "right",:format = "#,##0.00",:fontsize = 10])
 	txt(oTpl, nDet, 160, 0, 31, 11, "{qty * price}", [:align = "right",:format = "#,##0.00",:bold = 1,:fontsize = 10.5])
@@ -126,7 +126,7 @@ func makeInvoice
 	txt(oTpl, nFoot, 15, 12, 90, 22, 'Thank you for your business. Payment is due <b>within 30 days</b>. Bank transfer details are listed on the <i>back of this page</i>. Late payments may incur a <font color="#c62828"><b>1.5% monthly fee</b></font>.', [:fontsize = 9,:color = "#52606d",:valign = "top",:rich = 1])
 	oTpl.addElementTo(nFoot, C_EL_BARCODE, [:x = 15,:y = 36,:w = 28,:h = 28,:kind = "qr",:qrlevel = "M",:showtext = 0,
 		:data = "https://pay.example.com/invoice/{@invoiceno}",:color = "#1d2b36",:quiet = 1])
-	txt(oTpl, nFoot, 15, 64, 30, 4, "Scan to pay online", [:fontsize = 6.5,:color = "#7b8da0",:align = "center"])
+	txt(oTpl, nFoot, 15, 64, 30, 4.5, "Scan to pay online", [:fontsize = 6.5,:color = "#7b8da0",:align = "center"])
 	oTpl.addElementTo(nFoot, C_EL_BARCODE, [:x = 50,:y = 36,:w = 52,:h = 15,:data = "{@invoiceno}",:kind = "code128",
 		:showtext = 1,:fontsize = 7,:color = "#263238"])
 	# PAID stamp : text rotated by -12 degrees with a border
@@ -194,14 +194,14 @@ func makeCatalog
 		:bordercolor = "#e0e8ef",:borderwidth = 0.3,:shadow = 0.8])
 	img(oTpl, nDet, 18, 5, 24, 24, "{image}", [:fit = "cover",:clip = "rounded",:radius = 3,:border = "LTRB",
 		:bordercolor = "#ffffff",:borderwidth = 0.6])
-	txt(oTpl, nDet, 48, 5, 110, 7, "{name}", [:fontname = "Georgia",:bold = 1,:fontsize = 14,:color = "#1d2b36"])
+	txt(oTpl, nDet, 48, 5, 110, 7.5, "{name}", [:fontname = "Georgia",:bold = 1,:fontsize = 14,:color = "#1d2b36"])
 	txt(oTpl, nDet, 48, 12.5, 110, 12, "{description}", [:fontsize = 9,:color = "#52606d",:valign = "top"])
 	# stock bar
-	txt(oTpl, nDet, 165, 6, 40, 4.5, "STOCK  {stock}", [:fontsize = 7.5,:bold = 1,:color = "#7b8da0"])
+	txt(oTpl, nDet, 165, 6, 40, 5, "STOCK  {stock}", [:fontsize = 7.5,:bold = 1,:color = "#7b8da0"])
 	shp(oTpl, nDet, 165, 11, 45, 4, [:shape = "pill",:fill = "#38ef7d",:fill2 = "#11998e",:gradient = "horizontal",
 		:bordercolor = "",:percent = "iif(stock > 100, 100, stock)"])
 	# rating bar
-	txt(oTpl, nDet, 165, 17, 40, 4.5, "RATING  {rating}", [:fontsize = 7.5,:bold = 1,:color = "#7b8da0"])
+	txt(oTpl, nDet, 165, 17, 40, 5, "RATING  {rating}", [:fontsize = 7.5,:bold = 1,:color = "#7b8da0"])
 	shp(oTpl, nDet, 165, 22, 45, 4, [:shape = "pill",:fill = "#ffd200",:fill2 = "#f7971e",:gradient = "horizontal",
 		:bordercolor = "",:percent = "rating * 20"])
 	# price tag
@@ -253,10 +253,10 @@ func makeDirectory
 		:bordercolor = "#e6dff2",:borderwidth = 0.3,:shadow = 0.9])
 	img(oTpl, nDet, 19, 5, 23, 23, "{avatar}", [:fit = "cover",:clip = "ellipse",:border = "LTRB",
 		:bordercolor = "#ffffff",:borderwidth = 1.2])
-	txt(oTpl, nDet, 48, 5, 85, 7, "{name}", [:fontname = "Georgia",:bold = 1,:fontsize = 13,:color = "#2d2250"])
-	txt(oTpl, nDet, 48, 12, 85, 5, "{position}", [:fontsize = 9.5,:color = "#6d6485"])
-	txt(oTpl, nDet, 48, 18, 85, 5, "{email}", [:fontsize = 8.5,:color = "#516395"])
-	txt(oTpl, nDet, 48, 23, 85, 5, "{phone}", [:fontsize = 8.5,:color = "#8a8499"])
+	txt(oTpl, nDet, 48, 5, 85, 7.5, "{name}", [:fontname = "Georgia",:bold = 1,:fontsize = 13,:color = "#2d2250"])
+	txt(oTpl, nDet, 48, 12, 85, 5.5, "{position}", [:fontsize = 9.5,:color = "#6d6485"])
+	txt(oTpl, nDet, 48, 18, 85, 5.5, "{email}", [:fontsize = 8.5,:color = "#516395"])
+	txt(oTpl, nDet, 48, 23, 85, 5.5, "{phone}", [:fontsize = 8.5,:color = "#8a8499"])
 	# department badge : one colour per department
 	aDeps = [ [ "Sales", "#ff9a44", "#fc6076" ], [ "Support", "#43e97b", "#38f9d7" ],
 		  [ "Development", "#4facfe", "#00f2fe" ], [ "Finance", "#a18cd1", "#fbc2eb" ] ]
@@ -266,7 +266,7 @@ func makeDirectory
 			:bordercolor = "",:visible = cVis])
 		txt(oTpl, nDet, 140, 6, 50, 7, "{department}", [:bold = 1,:fontsize = 8.5,:color = "#ffffff",:align = "center",:visible = cVis])
 	}
-	txt(oTpl, nDet, 140, 15, 50, 4.5, "SALARY  {salary}", [:fontsize = 7.5,:bold = 1,:color = "#8a8499",:format = ""])
+	txt(oTpl, nDet, 140, 15, 50, 5, "SALARY  {salary}", [:fontsize = 7.5,:bold = 1,:color = "#8a8499",:format = ""])
 	shp(oTpl, nDet, 140, 20, 50, 4, [:shape = "pill",:fill = "#614385",:fill2 = "#516395",:gradient = "horizontal",
 		:trackcolor = "#ece7f5",:bordercolor = "",:percent = "salary / 90"])
 

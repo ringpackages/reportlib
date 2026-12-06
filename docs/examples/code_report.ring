@@ -35,7 +35,7 @@ aReport = [
 					:x = 6,
 					:y = 3,
 					:w = 88,
-					:h = 10,
+					:h = 10.5,
 					:text = "Product Stock",
 					:fontname = "Georgia",
 					:fontsize = 22,
@@ -82,7 +82,7 @@ aReport = [
 					:bold = 1,
 					:fill = "#283593",
 					:color = "#ffffff",
-					:padding = 2
+					:padding = 1
 				],
 				[
 					:type = "text",
@@ -130,7 +130,7 @@ aReport = [
 					:fill = "#283593",
 					:color = "#ffffff",
 					:align = "right",
-					:padding = 2
+					:padding = 1
 				]
 			]
 		],
@@ -146,7 +146,7 @@ aReport = [
 					:w = 60,
 					:h = 7,
 					:text = "{name}",
-					:padding = 2,
+					:padding = 1,
 					:bold = 1,
 					:color = "#283593",
 					:rules = [
@@ -216,7 +216,7 @@ aReport = [
 					:format = "#,##0",
 					:align = "right",
 					:bold = 1,
-					:padding = 2,
+					:padding = 1,
 					:rules = [
 						[
 							:when = "#row % 2 = 0",
