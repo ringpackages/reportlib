@@ -1,0 +1,236 @@
+# Ring Report Designer File
+aReport = [
+	:version = 1,
+	:title = "Product List",
+	:dataset = "products",
+	:filter = "",
+	:sort = "",
+	:sampledata = "products.json",
+	:page = [
+		:size = "A4",
+		:orientation = "portrait",
+		:width = 210,
+		:height = 297,
+		:ml = 15,
+		:mt = 15,
+		:mr = 15,
+		:mb = 15,
+		:startpage = 1,
+		:rtl = 0
+	],
+	:datasets = [
+		[
+			:name = "products",
+			:fields = [ "name", "category", "price", "qty" ]
+		]
+	],
+	:params = [],
+	:groups = [],
+	:bands = [
+		[
+			:type = "reportheader",
+			:level = 0,
+			:height = 18,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 1,
+					:type = "text",
+					:x = 0,
+					:y = 2,
+					:w = 180,
+					:h = 12,
+					:text = "Product List",
+					:fontsize = 20,
+					:bold = 1,
+					:align = "center",
+					:color = "#1a237e"
+				]
+			]
+		],
+		[
+			:type = "pageheader",
+			:level = 0,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = []
+		],
+		[
+			:type = "columnheader",
+			:level = 0,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 5,
+					:type = "text",
+					:x = 0,
+					:y = 0.50,
+					:w = 75,
+					:h = 7,
+					:text = "Product",
+					:name = "text1",
+					:bold = 1,
+					:fill = "#e3eaf2",
+					:border = "B"
+				],
+				[
+					:id = 6,
+					:type = "text",
+					:x = 77,
+					:y = 0.50,
+					:w = 45,
+					:h = 7,
+					:text = "Category",
+					:name = "text2",
+					:bold = 1,
+					:fill = "#e3eaf2",
+					:border = "B"
+				],
+				[
+					:id = 7,
+					:type = "text",
+					:x = 124,
+					:y = 0.50,
+					:w = 28,
+					:h = 7,
+					:text = "Price",
+					:name = "text3",
+					:bold = 1,
+					:fill = "#e3eaf2",
+					:border = "B",
+					:align = "right"
+				],
+				[
+					:id = 8,
+					:type = "text",
+					:x = 154,
+					:y = 0.50,
+					:w = 26,
+					:h = 7,
+					:text = "Qty",
+					:name = "text4",
+					:bold = 1,
+					:fill = "#e3eaf2",
+					:border = "B",
+					:align = "right"
+				]
+			]
+		],
+		[
+			:type = "detail",
+			:level = 0,
+			:height = 7,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 9,
+					:type = "text",
+					:x = 0,
+					:y = 0.50,
+					:w = 75,
+					:h = 6,
+					:text = "{name}",
+					:name = "text5"
+				],
+				[
+					:id = 10,
+					:type = "text",
+					:x = 77,
+					:y = 0.50,
+					:w = 45,
+					:h = 6,
+					:text = "{category}",
+					:name = "text6"
+				],
+				[
+					:id = 11,
+					:type = "text",
+					:x = 124,
+					:y = 0.50,
+					:w = 28,
+					:h = 6,
+					:text = "{price}",
+					:name = "text7",
+					:align = "right",
+					:format = "#,##0.00"
+				],
+				[
+					:id = 12,
+					:type = "text",
+					:x = 154,
+					:y = 0.50,
+					:w = 26,
+					:h = 6,
+					:text = "{qty}",
+					:name = "text8",
+					:align = "right"
+				]
+			]
+		],
+		[
+			:type = "pagefooter",
+			:level = 0,
+			:height = 10,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 2,
+					:type = "line",
+					:x = 0,
+					:y = 0,
+					:w = 180,
+					:h = 0
+				],
+				[
+					:id = 3,
+					:type = "text",
+					:x = 0,
+					:y = 2,
+					:w = 60,
+					:h = 6,
+					:text = "{#date}",
+					:fontsize = 8
+				],
+				[
+					:id = 4,
+					:type = "text",
+					:x = 120,
+					:y = 2,
+					:w = 60,
+					:h = 6,
+					:text = "Page {#page} of {#pages}",
+					:fontsize = 8,
+					:align = "right"
+				]
+			]
+		]
+	],
+	:nextid = 13
+]
+# End of Ring Report Designer File

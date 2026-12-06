@@ -1,0 +1,76 @@
+{
+ "products": [
+  {
+   "name": "Espresso Machine",
+   "category": "Kitchen",
+   "price": 249.0,
+   "qty": 12
+  },
+  {
+   "name": "Coffee Grinder",
+   "category": "Kitchen",
+   "price": 59.9,
+   "qty": 40
+  },
+  {
+   "name": "Electric Kettle",
+   "category": "Kitchen",
+   "price": 34.5,
+   "qty": 75
+  },
+  {
+   "name": "Desk Lamp",
+   "category": "Office",
+   "price": 27.0,
+   "qty": 58
+  },
+  {
+   "name": "Ergonomic Chair",
+   "category": "Office",
+   "price": 189.0,
+   "qty": 9
+  },
+  {
+   "name": "Standing Desk",
+   "category": "Office",
+   "price": 420.0,
+   "qty": 6
+  },
+  {
+   "name": "Wireless Mouse",
+   "category": "Computers",
+   "price": 19.99,
+   "qty": 130
+  },
+  {
+   "name": "Mechanical Keyboard",
+   "category": "Computers",
+   "price": 84.5,
+   "qty": 34
+  },
+  {
+   "name": "USB-C Hub",
+   "category": "Computers",
+   "price": 45.0,
+   "qty": 62
+  },
+  {
+   "name": "Noise Cancelling Headphones",
+   "category": "Audio",
+   "price": 199.0,
+   "qty": 21
+  },
+  {
+   "name": "Bluetooth Speaker",
+   "category": "Audio",
+   "price": 64.0,
+   "qty": 48
+  },
+  {
+   "name": "Webcam HD",
+   "category": "Computers",
+   "price": 52.25,
+   "qty": 27
+  }
+ ]
+}

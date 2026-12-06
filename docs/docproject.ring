@@ -25,6 +25,7 @@ aDocProject = [
 		["index","Overview","Start"],
 		["getting-started","Getting started","Start"],
 		["designer","The designer","Start"],
+		["designer-tutorial","Designer tutorial: a product list","Start"],
 		["tutorial","Your first report","Start"],
 		["data","Data","Guide"],
 		["elements","Elements","Guide"],

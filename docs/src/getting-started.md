@@ -48,7 +48,7 @@ A new report has a report header, a page header, a column header, a detail band 
 
 > [!TIP] **File > Load Sample Data** fills the designer with JSON data so that the preview shows real rows while you design.
 
-> [!TIP] New to the designer? [Your first report](tutorial.html) builds a grouped report step by step, in the designer and in code.
+> [!TIP] New to the designer? The [Designer tutorial](designer-tutorial.html) draws a product list step by step with pictures; [Your first report](tutorial.html) then builds a grouped report, in the designer and in code.
 
 ## Run a sample
 

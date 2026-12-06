@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designer tutorial · ReportLib</title>
+<meta name="description" content="Build a product list step by step with the mouse: a title, column captions and one line of fields for each product.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>ReportLib<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="designer.html">The designer</a>
+<a href="designer-tutorial.html" class="cur">Designer tutorial: a product list</a>
+<a href="tutorial.html">Your first report</a>
+<h4>Guide</h4>
+<a href="data.html">Data</a>
+<a href="elements.html">Elements</a>
+<a href="expressions.html">Expressions</a>
+<a href="layout.html">Bands, groups and pages</a>
+<a href="formatting.html">Conditional formatting, rich text, rotation</a>
+<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>
+<a href="export.html">Preview, print and export</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples</a>
+<a href="arabic.html">Arabic and right-to-left reports</a>
+<h4>Reference</h4>
+<a href="api.html">The Report class</a>
+<a href="template-format.html">The .rrpt file</a>
+<a href="testing.html">Tests and architecture</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+<main>
+<article>
+<h1>Designer tutorial</h1><p class="lead">Build a product list step by step with the mouse: a title, column captions and one line of fields for each product.</p>
+<p>In this tutorial you build a small report without writing code. When it is finished it looks like this in the preview window:</p>
+<figure class="shot"><img src="img/shots/dtut-11-preview.png" alt="The finished report in the preview window" loading="lazy"><figcaption>the report of this tutorial: docs/examples/product_list.rrpt</figcaption></figure>
+<p>The report has a <strong>title</strong>, a row of <strong>column captions</strong>, and a <strong>detail line</strong> that is printed once for each product, with the fields <code>name</code>, <code>category</code>, <code>price</code> and <code>qty</code>. The finished report and its sample data are in <code>docs/examples/product_list.rrpt</code> and <code>docs/examples/products.json</code>; open the report in the designer if you want to look at the result first.</p>
+<div class="callout tip"><span class="t">Tip</span><p>The bands of a report are the key idea: a band is a horizontal strip, and everything inside a band is printed with it. The <strong>Report Header</strong> is printed once at the start, the <strong>Column Header</strong> at the top of each page, the <strong>Detail</strong> band once for each row of data, and the <strong>Page Footer</strong> at the bottom of each page.</p></div>
+<h2 id="step-1-start-with-a-new-report">Step 1: start with a new report<a class="anchor" href="#step-1-start-with-a-new-report">#</a></h2>
+<p>Start the designer from the <code>tools/reportdesigner</code> folder:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>powershell</span><button class="copy" type="button">Copy</button></div><pre><code>ring reportdesigner.ring</code></pre></div>
+<p>A new report already has five bands: Report Header (with a title text), Page Header, Column Header, Detail and Page Footer (with the date and <code>Page {#page} of {#pages}</code>). The coloured labels on the left of the canvas name the bands. The Properties panel shows the properties of the report, because nothing is selected.</p>
+<figure class="shot"><img src="img/shots/dtut-1-new.png" alt="A new report" loading="lazy"><figcaption>A new report</figcaption></figure>
+<h2 id="step-2-tell-the-designer-about-your-data">Step 2: tell the designer about your data<a class="anchor" href="#step-2-tell-the-designer-about-your-data">#</a></h2>
+<p>The designer needs to know the names of the fields, so that it can show them in the <strong>Data</strong> panel and check your expressions. Choose <strong>Report &gt; Data Sets and Parameters...</strong>, press <strong>Add data set</strong> and fill in one row:</p>
+<ul><li><strong>Data set name</strong>: <code>products</code></li><li><strong>Fields</strong>: <code>name, category, price, qty</code></li></ul>
+<figure class="shot"><img src="img/shots/dtut-2-dataset-dialog.png" alt="The Data Sets and Parameters dialog" loading="lazy"><figcaption>The Data Sets and Parameters dialog</figcaption></figure>
+<p>Press <strong>OK</strong>. The Data panel on the left now lists the fields of the data set. Your program passes the real rows later, with <code>Report.setData()</code>; the field names here must match the names of the columns.</p>
+<figure class="shot"><img src="img/shots/dtut-3-dataset-added.png" alt="The Data panel shows the fields" loading="lazy"><figcaption>The Data panel shows the fields</figcaption></figure>
+<h2 id="step-3-choose-the-main-data-set">Step 3: choose the main data set<a class="anchor" href="#step-3-choose-the-main-data-set">#</a></h2>
+<p>Click an empty place outside the bands (or choose <strong>Report &gt; Report Properties</strong>) so that the Properties panel shows the report. Set <strong>Title</strong> to <code>Product List</code> and <strong>Main data set</strong> to <code>products</code>. The Detail band is repeated once for each row of the main data set. The Data panel marks it with <code>(main data set)</code>.</p>
+<figure class="shot"><img src="img/shots/dtut-4-main-dataset.png" alt="The main data set" loading="lazy"><figcaption>The main data set</figcaption></figure>
+<h2 id="step-4-change-the-title">Step 4: change the title<a class="anchor" href="#step-4-change-the-title">#</a></h2>
+<p>Click the text <code>Report Title</code> in the Report Header band. Handles appear around it, and the Properties panel shows the properties of this element. Change <strong>Text</strong> to <code>Product List</code> and <strong>Color</strong> to a dark blue (double click the color value to pick one). You can also double click the element on the canvas to edit its text.</p>
+<figure class="shot"><img src="img/shots/dtut-5-title.png" alt="The title" loading="lazy"><figcaption>The title</figcaption></figure>
+<h2 id="step-5-add-the-column-captions">Step 5: add the column captions<a class="anchor" href="#step-5-add-the-column-captions">#</a></h2>
+<p>Click the <strong>Column Header</strong> label so that this band becomes the active band. Then add a text element for each column: select the <strong>Text</strong> tool and drag a rectangle inside the band, or use <strong>Data panel &gt; double click a field</strong> and then change its text. For each caption set:</p>
+<div class="tablewrap"><table><thead><tr><th>Text</th><th>Left</th><th>Width</th><th>Align</th></tr></thead><tbody><tr><td><code>Product</code></td><td>0</td><td>75</td><td>left</td></tr><tr><td><code>Category</code></td><td>77</td><td>45</td><td>left</td></tr><tr><td><code>Price</code></td><td>124</td><td>28</td><td>right</td></tr><tr><td><code>Qty</code></td><td>154</td><td>the rest</td><td>right</td></tr></tbody></table></div>
+<p>Make the captions <strong>bold</strong>, give them a light <strong>Fill</strong> color such as <code>#e3eaf2</code>, and set <strong>Borders</strong> to <code>B</code> (a line under each caption).</p>
+<figure class="shot"><img src="img/shots/dtut-6-captions.png" alt="The column captions" loading="lazy"><figcaption>The column captions</figcaption></figure>
+<div class="callout tip"><span class="t">Tip</span><p>Select several elements with Shift+click and use the <strong>Arrange</strong> menu to align them, give them the same size or distribute them evenly. The arrow keys move the selection by one grid step; Shift + arrows by five.</p></div>
+<h2 id="step-6-add-the-fields-to-the-detail-band">Step 6: add the fields to the Detail band<a class="anchor" href="#step-6-add-the-fields-to-the-detail-band">#</a></h2>
+<p>Click the <strong>Detail</strong> label to make it the active band. An orange label shows the active band.</p>
+<figure class="shot"><img src="img/shots/dtut-7-detail-band.png" alt="The Detail band is active" loading="lazy"><figcaption>The Detail band is active</figcaption></figure>
+<p>In the <strong>Data</strong> panel, <strong>double click</strong> <code>name</code>, then <code>category</code>, <code>price</code> and <code>qty</code>. Each double click adds a text element with the expression of the field (<code>{name}</code>, <code>{category}</code>...) to the active band. Set the same <strong>Left</strong> and <strong>Width</strong> as the captions, so that each column lines up under its caption.</p>
+<figure class="shot"><img src="img/shots/dtut-8-fields.png" alt="The fields in the Detail band" loading="lazy"><figcaption>The fields in the Detail band</figcaption></figure>
+<p>An expression between braces is replaced by the value of the field for each row. Besides fields you can use parameters (<code>{@title}</code>), system variables (<code>{#page}</code>) and functions (<code>{sum(price)}</code>): see <a href="expressions.html">Expressions</a>.</p>
+<h2 id="step-7-align-and-format-the-numbers">Step 7: align and format the numbers<a class="anchor" href="#step-7-align-and-format-the-numbers">#</a></h2>
+<p>Select the <code>{price}</code> element and set <strong>Align</strong> to <code>right</code> and <strong>Format</strong> to <code>#,##0.00</code>, so that every price shows two decimals with a thousands separator. Select <code>{qty}</code> and set <strong>Align</strong> to <code>right</code>.</p>
+<figure class="shot"><img src="img/shots/dtut-9-format.png" alt="Align and format the price" loading="lazy"><figcaption>Align and format the price</figcaption></figure>
+<h2 id="step-8-see-the-real-result">Step 8: see the real result<a class="anchor" href="#step-8-see-the-real-result">#</a></h2>
+<p>Press <strong>F5</strong> (or the <strong>Preview</strong> button). The designer needs rows to show: <strong>File &gt; Load Sample Data</strong> loads a JSON file that has the data set name and its rows:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>JSON</span><button class="copy" type="button">Copy</button></div><pre><code>{ <span class="s">"products"</span>: [ { <span class="s">"name"</span>: <span class="s">"Espresso Machine"</span>, <span class="s">"category"</span>: <span class="s">"Kitchen"</span>, <span class="s">"price"</span>: 249.0, <span class="s">"qty"</span>: 12 } ] }</code></pre></div>
+<p>Without a file the designer generates rows from the field names. The report remembers the sample data file, so the next time you open it the preview has data. Save the report with <strong>File &gt; Save</strong> (<code>Ctrl+S</code>).</p>
+<figure class="shot"><img src="img/shots/dtut-10-saved.png" alt="The report is saved and the sample data is loaded" loading="lazy"><figcaption>The report is saved and the sample data is loaded</figcaption></figure>
+<p>The preview window shows the finished report:</p>
+<figure class="shot"><img src="img/shots/dtut-11-preview.png" alt="The preview" loading="lazy"><figcaption>The preview</figcaption></figure>
+<p>From the preview you can print, export a PDF, HTML, CSV or page images.</p>
+<h2 id="use-the-report-in-a-program">Use the report in a program<a class="anchor" href="#use-the-report-in-a-program">#</a></h2>
+<p>The <code>.rrpt</code> file that you saved is what your program loads. Pass the real rows with <code>setData</code>, then preview or export:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"guilib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
+
+<span class="k">new</span> <span class="t">qApp</span> {
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"product_list.rrpt"</span>)
+	oReport.<span class="f">setData</span>(<span class="s">"products"</span>, [
+		[ <span class="s">"Espresso Machine"</span>, <span class="s">"Kitchen"</span>, <span class="n">249.00</span>, <span class="n">12</span> ],
+		[ <span class="s">"Desk Lamp"</span>, <span class="s">"Office"</span>, <span class="n">27.00</span>, <span class="n">58</span> ]
+	], [ <span class="s">"name"</span>, <span class="s">"category"</span>, <span class="s">"price"</span>, <span class="s">"qty"</span> ])
+	oReport.<span class="f">exportPDF</span>(<span class="s">"product_list.pdf"</span>)
+	oReport.<span class="f">preview</span>()
+	exec()
+}</code></pre></div>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>To add</th><th>Read</th></tr></thead><tbody><tr><td>a group per category with a subtotal</td><td><a href="layout.html">Bands, groups and pages</a> and <a href="tutorial.html">Your first report</a></td></tr><tr><td>a chart, a QR code or an image</td><td><a href="elements.html">Elements</a></td></tr><tr><td>red text for low stock</td><td><a href="formatting.html">Conditional formatting</a></td></tr><tr><td>Arabic or right-to-left layout</td><td><a href="arabic.html">Arabic and right-to-left reports</a></td></tr></tbody></table></div>
+<div class="callout note"><span class="t">Note</span><p>The pictures of this chapter are made by <code>docs/tools/makedesignertut.ring</code>, which does the steps in the real designer and saves the window after each step.</p></div>
+<div class="pager"><a href="designer.html"><small>Previous</small>The designer</a><a class="next" href="tutorial.html"><small>Next</small>Your first report</a></div>
+<footer class="site">ReportLib - a report engine and a visual designer for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

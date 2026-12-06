@@ -58,7 +58,8 @@ Ring 1.29 or later with RingQt (`load "guilib.ring"`). Windows is the platform t
 | If you want to | Read |
 |---|---|
 | run the designer or a sample | [Getting started](getting-started.html) |
-| build a first report step by step | [Your first report](tutorial.html) |
+| draw a first report with the mouse, step by step | [Designer tutorial](designer-tutorial.html) |
+| build a grouped report in the designer and in code | [Your first report](tutorial.html) |
 | learn the window | [The designer](designer.html) |
 | feed a report from your program | [Data](data.html) and [The Report class](api.html) |
 | see finished reports | [Samples](samples.html) |
