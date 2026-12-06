@@ -148,8 +148,8 @@ func makeInvoice
 	txt(oTpl, nHead, 100, 50, 40, 7, "{arabicdigits(@date)}", [ :fontsize = 11,:bold = 1,:color = "#1d2b36" ])
 	txt(oTpl, nHead, 142, 44, 40, 5, "تاريخ الاستحقاق", [ :fontsize = 8,:bold = 1,:color = "#7b8da0" ])
 	txt(oTpl, nHead, 142, 50, 40, 7, "{arabicdigits(@due)}", [ :fontsize = 11,:bold = 1,:color = "#c0392b" ])
-	txt(oTpl, nHead, 100, 59, 40, 5, "عدد البنود", [ :fontsize = 8,:bold = 1,:color = "#7b8da0" ])
-	txt(oTpl, nHead, 100, 64, 40, 6.5, "{arabicdigits(#recordcount)}", [ :fontsize = 11,:bold = 1,:color = "#1d2b36" ])
+	txt(oTpl, nHead, 100, 60.5, 16, 5.5, "عدد البنود", [ :fontsize = 8,:bold = 1,:color = "#7b8da0" ])
+	txt(oTpl, nHead, 117, 59.5, 18, 6.5, "{arabicdigits(#recordcount)}", [ :fontsize = 11,:bold = 1,:color = "#1d2b36" ])
 	aCols = [ [ "م", 0, 10, "center" ], [ "الصنف", 10, 66, "left" ], [ "ملاحظات", 76, 38, "left" ], [ "الكمية", 114, 16, "right" ],
 		  [ "السعر", 130, 26, "right" ], [ "الإجمالي", 156, 30, "right" ] ]
 	for aCol in aCols {

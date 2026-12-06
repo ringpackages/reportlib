@@ -154,7 +154,18 @@ new qApp {
 		if cFile[2] = 0 and right(cFile[1], 4) = ".png" {
 			cPath = "html/img/shots/" + cFile[1]
 			oPix = new qPixmap(cPath)
-			oPix.save(cPath, "PNG", 0)
+			if not oPix.isNull() {
+				# save to a temporary file first : an empty result must never replace the picture
+				oPix.save(cPath + ".tmp", "PNG", 0)
+				if fexists(cPath + ".tmp") {
+					if len(read(cPath + ".tmp")) > 0 {
+						remove(cPath)
+						rename(cPath + ".tmp", cPath)
+					else
+						remove(cPath + ".tmp")
+					}
+				}
+			}
 		}
 	}
 }
