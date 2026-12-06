@@ -156,6 +156,15 @@ func rptDrawIcon oP, cName
 			rptIconFill(oP, C_ICON_DARK)
 			for aPos in [ [6,6], [22,6], [6,22] ] { oP.drawRect(aPos[1], aPos[2], 4, 4) }
 			for aPos in [ [16,16], [22,16], [16,22], [26,22], [22,26], [26,26] ] { oP.drawRect(aPos[1], aPos[2], 3, 3) }
+		case "crosstab"
+			rptIconPen(oP, C_ICON_DARK, 1)
+			rptIconFill(oP, C_ICON_BLUE)
+			oP.drawRect(4, 5, 24, 5)
+			rptIconFill(oP, "#ffffff")
+			oP.drawRect(4, 10, 8, 17)
+			oP.drawRect(12, 10, 8, 17)
+			oP.drawRect(20, 10, 8, 17)
+			oP.drawLine(4, 18, 28, 18)
 		case "chart"
 			rptIconPen(oP, C_ICON_DARK, 1)
 			rptIconFill(oP, C_ICON_BLUE)

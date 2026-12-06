@@ -56,6 +56,19 @@ func rptElementDefaults cType
 				[ :bordercolor, "#d9e0e7" ], [ :borderwidth, 0.2 ],
 				[ :titlecolor, "#1d2b36" ], [ :textcolor, "#52606d" ]
 			])
+		case C_EL_CROSSTAB
+			return rptMergeLists(aCommon, [
+				[ :source, "" ], [ :rows, "" ], [ :cols, "" ], [ :value, "" ], [ :aggregate, "sum" ],
+				[ :rowsort, "asc" ], [ :colsort, "asc" ], [ :toprows, 0 ],
+				[ :format, "" ], [ :empty, "" ], [ :rowtotals, 1 ], [ :coltotals, 1 ], [ :totallabel, "Total" ],
+				[ :cornertext, "" ], [ :rowh, 6 ], [ :labelw, 35 ], [ :grow, 1 ],
+				[ :fontname, C_RPT_DEFAULTFONT ], [ :fontsize, 8 ],
+				[ :headfill, "#37474f" ], [ :headcolor, "#ffffff" ],
+				[ :labelfill, "#eef2f5" ], [ :labelcolor, "#1d2b36" ], [ :textcolor, "#263238" ],
+				[ :totalfill, "#dfe6ec" ], [ :zebra, 1 ], [ :zebrafill, "#f7f9fb" ],
+				[ :heat, 0 ], [ :heatcolor, "#2e86de" ],
+				[ :gridcolor, "#d5dde4" ], [ :bordercolor, "#b0bec5" ], [ :borderwidth, 0.2 ]
+			])
 		case C_EL_BARCODE
 			return rptMergeLists(aCommon, [
 				[ :data, "123456789" ], [ :kind, "code39" ], [ :showtext, 1 ],

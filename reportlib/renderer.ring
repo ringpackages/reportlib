@@ -8,7 +8,7 @@
 **	that one painter unit = 1/10 mm.
 */
 
-class ReportRenderer from ReportChartPainter
+class ReportRenderer from ReportCrosstabPainter
 
 	oFonts     = NULL
 	aDefs      = []		# element definitions (from the generator)
@@ -112,6 +112,7 @@ class ReportRenderer from ReportChartPainter
 			case C_IT_IMAGE	drawImage(oPainter, aItem)
 			case C_IT_BARCODE	drawBarcode(oPainter, aItem)
 			case C_IT_CHART	drawChart(oPainter, aItem)
+			case C_IT_CROSSTAB	drawCrosstab(oPainter, aItem)
 		}
 
 	func setNoBrush oPainter

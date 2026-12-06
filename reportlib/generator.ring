@@ -18,6 +18,7 @@
 	C_IT_SHAPE   = 3
 	C_IT_IMAGE   = 4		# data = file name
 	C_IT_BARCODE = 5		# data = text to encode
+	C_IT_CROSSTAB = 7		# data = [ column labels, row labels, matrix, row totals, column totals, grand total ]
 	C_IT_CHART   = 6		# data = [ labels, series names, values (series x labels) ]
 
 # Display item fields
@@ -302,6 +303,8 @@ class ReportGenerator
 				aDef[:font] = oFonts.fontIndex(aDef[:fontname], rptFontPx(aDef[:fontsize]), 0, 0, 0)
 			case C_EL_CHART
 				compileChart(aDef, nScope, nLevel)
+			case C_EL_CROSSTAB
+				compileCrosstab(aDef, nScope, nLevel)
 			case C_EL_LINE
 				aDef[:lwu] = rptMax(1, rptU(aDef[:linewidth]))
 			case C_EL_SHAPE
@@ -344,6 +347,78 @@ class ReportGenerator
 		aColors = rptSplitTop(aDef[:colors], ",")
 		if len(aColors) = 0 { aColors = rptChartPalette() }
 		aDef[:colorlist] = aColors
+
+	func compileCrosstab aDef, nScope, nLevel
+		aDef[:font] = oFonts.fontIndex(aDef[:fontname], rptFontPx(aDef[:fontsize]), 0, 0, 0)
+		aDef[:fontb] = oFonts.fontIndex(aDef[:fontname], rptFontPx(aDef[:fontsize]), 1, 0, 0)
+		aDef[:rowhu] = rptMax(rptU(aDef[:rowh]), 10)
+		aDef[:labelwu] = rptU(aDef[:labelw])
+		aDef[:bwu] = rptMax(1, rptU(aDef[:borderwidth]))
+		aDef[:srcast] = []
+		if trim(aDef[:source]) != "" and not lDesignMode {
+			aDef[:srcast] = oParser.parse(aDef[:source], C_SCOPE_REPORT, 0)
+		}
+		aDef[:rowast] = []
+		if trim(aDef[:rows]) != "" { aDef[:rowast] = oParser.parse(aDef[:rows], C_SCOPE_REPORT, 0) }
+		aDef[:colast] = []
+		if trim(aDef[:cols]) != "" { aDef[:colast] = oParser.parse(aDef[:cols], C_SCOPE_REPORT, 0) }
+		aDef[:valast] = []
+		if trim(aDef[:value]) != "" { aDef[:valast] = oParser.parse(aDef[:value], C_SCOPE_REPORT, 0) }
+		for cKey in [ "rowtotals", "coltotals", "zebra", "heat", "grow" ] {
+			if aDef[cKey] { aDef[cKey] = 1 else aDef[cKey] = 0 }
+		}
+
+	func crosstabSampleData nEl
+		# Design mode : fake data so the table can be seen on the canvas
+		aDef = aElDefs[nEl]
+		aRowKeys = []
+		aColKeys = []
+		aValues = []
+		for r = 1 to 4 {
+			for c = 1 to 3 {
+				aRowKeys + ("Row " + r)
+				aColKeys + ("Col " + char(64 + c))
+				aValues + ( 20 + (r * 37 + c * 23) % 70 )
+			}
+		}
+		return rptCrosstab(aRowKeys, aColKeys, aValues, "sum", "none", "none", 0)
+
+	func crosstabData nEl
+		aDef = aElDefs[nEl]
+		aRowKeys = []
+		aColKeys = []
+		aValues = []
+		if len(aDef[:rowast]) = 0 or len(aDef[:colast]) = 0 {
+			return rptCrosstab(aRowKeys, aColKeys, aValues, "sum", "none", "none", 0)
+		}
+		cSource = trim(aDef[:source])
+		lTemp = false
+		nMainDS = findMainDataSet()
+		if cSource = "" { nDS = nMainDS else nDS = oCtx.dataSetIndex(cSource) }
+		if nDS = 0 and len(aDef[:srcast]) > 0 {
+			xList = rptEval(aDef[:srcast], oCtx)
+			if islist(xList) {
+				nDS = oCtx.addDataSet(rptMakeDataSet("", xList, []))
+				lTemp = true
+			}
+		}
+		if nDS = 0 { return rptCrosstab(aRowKeys, aColKeys, aValues, "sum", "none", "none", 0) }
+		aRows = []
+		if nDS = nMainDS and not lTemp {
+			aRows = aOrder
+		else
+			for r = 1 to len(oCtx.aDataSets[nDS][:rows]) { aRows + r }
+		}
+		oCtx.pushFrame(nDS, 0)
+		for r in aRows {
+			oCtx.setRow(r)
+			aRowKeys + rptStr(rptEval(aDef[:rowast], oCtx))
+			aColKeys + rptStr(rptEval(aDef[:colast], oCtx))
+			if len(aDef[:valast]) > 0 { aValues + rptNum(rptEval(aDef[:valast], oCtx)) else aValues + 1 }
+		}
+		oCtx.popFrame()
+		if lTemp { oCtx.removeLastDataSet() }
+		return rptCrosstab(aRowKeys, aColKeys, aValues, aDef[:aggregate], aDef[:rowsort], aDef[:colsort], aDef[:toprows])
 
 	func chartSampleData nEl
 		# Design mode : fake data so the chart can be seen on the canvas
@@ -879,7 +954,7 @@ class ReportGenerator
 			aItem = evalElement(nEl)
 			if len(aItem) = 0 { loop }
 			aItems + aItem
-			if aElDefs[nEl][:type] = C_EL_TEXT and aElDefs[nEl][:grow] {
+			if ( aElDefs[nEl][:type] = C_EL_TEXT or aElDefs[nEl][:type] = C_EL_CROSSTAB ) and aElDefs[nEl][:grow] {
 				if aItem[C_I_Y] + aItem[C_I_H] > nHeight { nHeight = aItem[C_I_Y] + aItem[C_I_H] }
 			}
 		}
@@ -961,6 +1036,14 @@ class ReportGenerator
 			case C_EL_CHART
 				if lDesignMode { aChart = chartSampleData(nEl) else aChart = chartData(nEl) }
 				return [ C_IT_CHART, nX, nYpos, nW, nH, nEl, aChart ]
+			case C_EL_CROSSTAB
+				if lDesignMode { aTable = crosstabSampleData(nEl) else aTable = crosstabData(nEl) }
+				# A growing table takes the height of its rows (the band grows with it)
+				if aElDefs[nEl][:grow] and not lDesignMode {
+					nNeed = aElDefs[nEl][:rowhu] * ( 1 + len(aTable[2]) + aElDefs[nEl][:coltotals] )
+					if nNeed > nH { nH = nNeed }
+				}
+				return [ C_IT_CROSSTAB, nX, nYpos, nW, nH, nEl, aTable ]
 			case C_EL_BARCODE
 				if lDesignMode { cData = aElDefs[nEl][:data] else cData = evalParts(aElDefs[nEl][:parts], "") }
 				return [ C_IT_BARCODE, nX, nYpos, nW, nH, nEl, cData ]

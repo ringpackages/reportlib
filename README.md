@@ -131,6 +131,25 @@ A **Chart** element draws `bar`, `hbar`, `line`, `area`, `pie` or `donut` charts
 
 Values are evaluated per row; do not use `sum()` inside them. See `samples/dashboard.rrpt`.
 
+## Cross-tab tables
+
+The **Cross-tab** tool (or element type `crosstab`) builds a pivot table from Ring lists : one row per distinct *row expression*, one column per distinct *column expression*, and the *value expression* aggregated in every cell.
+
+| Property | Meaning |
+|---|---|
+| `source` | data set or list expression (empty = the main data set, with the report filter) |
+| `rows`, `cols`, `value` | expressions evaluated for every record, for example `region`, `quarter`, `amount` |
+| `aggregate` | `sum` (default), `count`, `avg`, `min`, `max` (totals are computed from the records, not from the cells) |
+| `rowsort`, `colsort` | `asc`, `desc`, `totaldesc`, `totalasc`, `none` (first seen) |
+| `toprows` | keep only the first N rows after sorting (top customers by total) |
+| `rowtotals`, `coltotals`, `totallabel`, `cornertext` | the total column / row and the texts |
+| `format`, `empty` | number format, text for cells without records |
+| `heat`, `heatcolor` | colour the cells from light to strong by value |
+| `rowh`, `labelw`, `grow` | row height, label column width; `grow` makes the band as tall as the table |
+| colors | `headfill`, `headcolor`, `labelfill`, `labelcolor`, `textcolor`, `totalfill`, `zebra`, `zebrafill`, `gridcolor`, `bordercolor` |
+
+The table is one element : it is not split across pages, so place it in the report header/footer or in a band of its own (the band grows with `grow`), and the columns are shared equally inside the element width. The designer canvas shows sample data. Tests : `tests/test_crosstab.ring`.
+
 ## Barcodes
 
 Barcode `kind`: `code39`, `code128` (character set A, B or C chosen automatically; `code128a`, `code128b`, `code128c` force one), `ean13` (12 or 13 digits, check digit added) and `qr`. `data` can contain expressions. Code 128 uses the pure-Ring [ringbc](https://github.com/gaiamap/ringbc) library (MIT, unmodified, in `reportlib/thirdparty/ringbc`).

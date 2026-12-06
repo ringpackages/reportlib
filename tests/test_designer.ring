@@ -140,6 +140,11 @@ func runTests
 	check("commit rotate", d.oTpl.elementProp(nRotShape, "rotate") = 90)
 	d.refreshOverlay()
 
+	nXT = d.oTpl.addElementTo(nDet3, C_EL_CROSSTAB, [ [:x,0],[:y,30],[:w,120],[:h,30],[:rows,"city"],[:cols,"department"],[:value,"salary"] ])
+	d.redraw()
+	check("crosstab element in designer", d.oTpl.elementProp(nXT, "aggregate") = "sum" and d.elementTypeForTool("crosstab") = C_EL_CROSSTAB)
+	check("crosstab property rows", len(rptPropSchema(C_EL_CROSSTAB)) > 20)
+
 	oRep = d.buildReport()
 	check("build report", oRep.generate() >= 1)
 	oRep.exportPDF("tmp_designer.pdf")
