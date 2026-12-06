@@ -70,32 +70,168 @@
 aReport = [
 	:title = <span class="s">"Price list"</span>,
 	:dataset = <span class="s">"products"</span>,
-	:page = [ :size = <span class="s">"A4"</span>, :orientation = <span class="s">"portrait"</span>, :width = <span class="n">210</span>, :height = <span class="n">297</span>, :ml = <span class="n">15</span>, :mt = <span class="n">15</span>, :mr = <span class="n">15</span>, :mb = <span class="n">15</span> ],
-	:datasets = [ [ :name = <span class="s">"products"</span>, :fields = [ <span class="s">"name"</span>, <span class="s">"category"</span>, <span class="s">"price"</span> ] ] ],
-	:groups = [ [ :name = <span class="s">"category"</span>, :expr = <span class="s">"category"</span> ] ],
+	:page = [
+		:size = <span class="s">"A4"</span>,
+		:orientation = <span class="s">"portrait"</span>,
+		:width = <span class="n">210</span>,
+		:height = <span class="n">297</span>,
+		:ml = <span class="n">15</span>,
+		:mt = <span class="n">15</span>,
+		:mr = <span class="n">15</span>,
+		:mb = <span class="n">15</span>
+	],
+	:datasets = [
+		[
+			:name = <span class="s">"products"</span>,
+			:fields = [ <span class="s">"name"</span>, <span class="s">"category"</span>, <span class="s">"price"</span> ]
+		]
+	],
+	:groups = [
+		[
+			:name = <span class="s">"category"</span>,
+			:expr = <span class="s">"category"</span>
+		]
+	],
 	:bands = [
-		[ :type = <span class="s">"reportheader"</span>, :level = <span class="n">0</span>, :height = <span class="n">16</span>, :elements = [
-			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">2</span>, :w = <span class="n">180</span>, :h = <span class="n">10</span>, :text = <span class="s">"Price list - {#recordcount} products"</span>, :fontsize = <span class="n">18</span>, :bold = <span class="n">1</span> ]
-		] ],
-		[ :type = <span class="s">"columnheader"</span>, :level = <span class="n">0</span>, :height = <span class="n">7</span>, :elements = [
-			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">0</span>, :w = <span class="n">120</span>, :h = <span class="n">7</span>, :text = <span class="s">"Product"</span>, :bold = <span class="n">1</span>, :fill = <span class="s">"#37474f"</span>, :color = <span class="s">"#ffffff"</span> ],
-			[ :type = <span class="s">"text"</span>, :x = <span class="n">120</span>, :y = <span class="n">0</span>, :w = <span class="n">60</span>, :h = <span class="n">7</span>, :text = <span class="s">"Price"</span>, :bold = <span class="n">1</span>, :align = <span class="s">"right"</span>, :fill = <span class="s">"#37474f"</span>, :color = <span class="s">"#ffffff"</span> ]
-		] ],
-		[ :type = <span class="s">"groupheader"</span>, :level = <span class="n">1</span>, :height = <span class="n">7</span>, :elements = [
-			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">1</span>, :w = <span class="n">180</span>, :h = <span class="n">6</span>, :text = <span class="s">"{category}"</span>, :bold = <span class="n">1</span>, :fill = <span class="s">"#eceff1"</span> ]
-		] ],
-		[ :type = <span class="s">"detail"</span>, :level = <span class="n">0</span>, :height = <span class="n">6</span>, :elements = [
-			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">0</span>, :w = <span class="n">120</span>, :h = <span class="n">6</span>, :text = <span class="s">"{name}"</span> ],
-			[ :type = <span class="s">"text"</span>, :x = <span class="n">120</span>, :y = <span class="n">0</span>, :w = <span class="n">60</span>, :h = <span class="n">6</span>, :text = <span class="s">"{price}"</span>, :align = <span class="s">"right"</span>, :format = <span class="s">"#,##0.00"</span>,
-			  :rules = [ [ :when = <span class="s">"price &gt;= 100"</span>, :set = <span class="s">"color=#b71c1c; bold=1"</span> ] ] ]
-		] ],
-		[ :type = <span class="s">"groupfooter"</span>, :level = <span class="n">1</span>, :height = <span class="n">7</span>, :elements = [
-			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">1</span>, :w = <span class="n">120</span>, :h = <span class="n">6</span>, :text = <span class="s">"{count()} in {category}"</span>, :italic = <span class="n">1</span> ],
-			[ :type = <span class="s">"text"</span>, :x = <span class="n">120</span>, :y = <span class="n">1</span>, :w = <span class="n">60</span>, :h = <span class="n">6</span>, :text = <span class="s">"{sum(price)}"</span>, :align = <span class="s">"right"</span>, :bold = <span class="n">1</span>, :format = <span class="s">"#,##0.00"</span> ]
-		] ],
-		[ :type = <span class="s">"pagefooter"</span>, :level = <span class="n">0</span>, :height = <span class="n">8</span>, :elements = [
-			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">1</span>, :w = <span class="n">180</span>, :h = <span class="n">5</span>, :text = <span class="s">"Page {#page} of {#pages}"</span>, :align = <span class="s">"right"</span>, :fontsize = <span class="n">8</span> ]
-		] ]
+		[
+			:type = <span class="s">"reportheader"</span>,
+			:level = <span class="n">0</span>,
+			:height = <span class="n">16</span>,
+			:elements = [
+				[
+					:type = <span class="s">"text"</span>,
+					:x = <span class="n">0</span>,
+					:y = <span class="n">2</span>,
+					:w = <span class="n">180</span>,
+					:h = <span class="n">10</span>,
+					:text = <span class="s">"Price list - {#recordcount} products"</span>,
+					:fontsize = <span class="n">18</span>,
+					:bold = <span class="n">1</span>
+				]
+			]
+		],
+		[
+			:type = <span class="s">"columnheader"</span>,
+			:level = <span class="n">0</span>,
+			:height = <span class="n">7</span>,
+			:elements = [
+				[
+					:type = <span class="s">"text"</span>,
+					:x = <span class="n">0</span>,
+					:y = <span class="n">0</span>,
+					:w = <span class="n">120</span>,
+					:h = <span class="n">7</span>,
+					:text = <span class="s">"Product"</span>,
+					:bold = <span class="n">1</span>,
+					:fill = <span class="s">"#37474f"</span>,
+					:color = <span class="s">"#ffffff"</span>
+				],
+				[
+					:type = <span class="s">"text"</span>,
+					:x = <span class="n">120</span>,
+					:y = <span class="n">0</span>,
+					:w = <span class="n">60</span>,
+					:h = <span class="n">7</span>,
+					:text = <span class="s">"Price"</span>,
+					:bold = <span class="n">1</span>,
+					:align = <span class="s">"right"</span>,
+					:fill = <span class="s">"#37474f"</span>,
+					:color = <span class="s">"#ffffff"</span>
+				]
+			]
+		],
+		[
+			:type = <span class="s">"groupheader"</span>,
+			:level = <span class="n">1</span>,
+			:height = <span class="n">7</span>,
+			:elements = [
+				[
+					:type = <span class="s">"text"</span>,
+					:x = <span class="n">0</span>,
+					:y = <span class="n">1</span>,
+					:w = <span class="n">180</span>,
+					:h = <span class="n">6</span>,
+					:text = <span class="s">"{category}"</span>,
+					:bold = <span class="n">1</span>,
+					:fill = <span class="s">"#eceff1"</span>
+				]
+			]
+		],
+		[
+			:type = <span class="s">"detail"</span>,
+			:level = <span class="n">0</span>,
+			:height = <span class="n">6</span>,
+			:elements = [
+				[
+					:type = <span class="s">"text"</span>,
+					:x = <span class="n">0</span>,
+					:y = <span class="n">0</span>,
+					:w = <span class="n">120</span>,
+					:h = <span class="n">6</span>,
+					:text = <span class="s">"{name}"</span>
+				],
+				[
+					:type = <span class="s">"text"</span>,
+					:x = <span class="n">120</span>,
+					:y = <span class="n">0</span>,
+					:w = <span class="n">60</span>,
+					:h = <span class="n">6</span>,
+					:text = <span class="s">"{price}"</span>,
+					:align = <span class="s">"right"</span>,
+					:format = <span class="s">"#,##0.00"</span>,
+					:rules = [
+						[
+							:when = <span class="s">"price &gt;= 100"</span>,
+							:set = <span class="s">"color=#b71c1c; bold=1"</span>
+						]
+					]
+				]
+			]
+		],
+		[
+			:type = <span class="s">"groupfooter"</span>,
+			:level = <span class="n">1</span>,
+			:height = <span class="n">7</span>,
+			:elements = [
+				[
+					:type = <span class="s">"text"</span>,
+					:x = <span class="n">0</span>,
+					:y = <span class="n">1</span>,
+					:w = <span class="n">120</span>,
+					:h = <span class="n">6</span>,
+					:text = <span class="s">"{count()} in {category}"</span>,
+					:italic = <span class="n">1</span>
+				],
+				[
+					:type = <span class="s">"text"</span>,
+					:x = <span class="n">120</span>,
+					:y = <span class="n">1</span>,
+					:w = <span class="n">60</span>,
+					:h = <span class="n">6</span>,
+					:text = <span class="s">"{sum(price)}"</span>,
+					:align = <span class="s">"right"</span>,
+					:bold = <span class="n">1</span>,
+					:format = <span class="s">"#,##0.00"</span>
+				]
+			]
+		],
+		[
+			:type = <span class="s">"pagefooter"</span>,
+			:level = <span class="n">0</span>,
+			:height = <span class="n">8</span>,
+			:elements = [
+				[
+					:type = <span class="s">"text"</span>,
+					:x = <span class="n">0</span>,
+					:y = <span class="n">1</span>,
+					:w = <span class="n">180</span>,
+					:h = <span class="n">5</span>,
+					:text = <span class="s">"Page {#page} of {#pages}"</span>,
+					:align = <span class="s">"right"</span>,
+					:fontsize = <span class="n">8</span>
+				]
+			]
+		]
 	]
 ]
 
