@@ -58,12 +58,6 @@ The package is one zip file (`package/reportlib.zip`) that `setup.ring` extracts
 | `samples/UsingReportLib/` | the samples (run them from that folder) |
 | `tools/reportdesigner/` | the designer, its tests and the documentation (`tools/reportdesigner/docs/html/index.html` after the install, `docs/html/index.html` in the project) |
 
-```ring
-load "reportlib.ring"
-```
-
-The project folder has the same layout, so a copy of its folders into the Ring folder is an installation too. After a change in the project, rebuild the zip with `ring tools/makepackage.ring`.
-
 
 ## Use a report from a Ring app
 
@@ -85,10 +79,6 @@ new qApp {
     # oReport.exportImages("page", 100)
 }
 ```
-
-Other methods: `setRecord(name, hash)`, `loadFromString(text)`, `setTemplate(list)` (a report written as a Ring list in the program, no .rrpt file : `samples/UsingReportLib/inline_report.ring`), `setBaseDir(dir)`, `generate()` (returns page count), `pageCount()`, `drawPage(painter, n)`.
-
-Nested lists work as child data sets: a detail band with `source` set to the field holding the list (see `samples/UsingReportLib/orders.rrpt`).
 
 ## License
 
