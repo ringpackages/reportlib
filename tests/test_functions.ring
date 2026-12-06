@@ -20,6 +20,7 @@ check("reverse", ev('reverse("abc")'), "cba")
 check("pow", ev('pow(2, 10)'), 1024)
 check("diffdays", ev('diffdays("10/01/2024", "01/01/2024")'), 9)
 check("isnumber", ev('isnumber(5)'), 1)
+check("arabicdigits", ev('arabicdigits("1,234.5")'), char(217)+char(161)+char(217)+char(172)+char(217)+char(162)+char(217)+char(163)+char(217)+char(164)+char(217)+char(171)+char(217)+char(165))
 check("old name", left(ev('chr(65)'), 8), "#Error: ")
 check("old name2", left(ev('abs(1)'), 8), "#Error: ")
 

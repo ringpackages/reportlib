@@ -5,6 +5,7 @@
 load "guilib.ring"
 load "../reportlib/reportlib.ring"
 load "../samples/sampledata.ring"
+load "../samples/sampledata_ar.ring"
 
 cOut = currentdir() + "/html/img/shots/"
 if not direxists("html") { system("mkdir html") }
@@ -77,6 +78,39 @@ if fexists("html/img/shots/tmp_inline1.png") {
 }
 
 
+# The Arabic samples : arabic-<runner>.png
+aArabic = [
+	[ "ar_employees_report", "ar_employees", "employees", "arEmployees" ],
+	[ "ar_invoice_report", "ar_invoice", "items", "arInvoiceItems" ],
+	[ "ar_students_report", "ar_students", "grades", "arGrades" ],
+	[ "ar_inventory_report", "ar_inventory", "stock", "arStock" ],
+	[ "ar_sales_report", "ar_sales", "sales", "arSales" ],
+	[ "ar_certificate_report", "ar_certificate", "awards", "arAwards" ],
+	[ "ar_pricelist_report", "ar_pricelist", "products", "arProducts" ],
+	[ "ar_contacts_report", "ar_contacts", "contacts", "arContacts" ]
+]
+new qApp {
+	for aArItem in aArabic {
+		oArRep = new Report("../samples/" + aArItem[2] + ".rrpt")
+		eval("aArRows = " + aArItem[4] + "()")
+		oArRep.setData(aArItem[3], aArRows, [])
+		nArFiles = oArRep.exportImages("html/img/shots/tmp_" + aArItem[1], 90)
+		cArFinal = "html/img/shots/arabic-" + aArItem[1] + ".png"
+		if fexists(cArFinal) { remove(cArFinal) }
+		rename("html/img/shots/tmp_" + aArItem[1] + "1.png", cArFinal)
+		for nArPage = 2 to nArFiles { remove("html/img/shots/tmp_" + aArItem[1] + nArPage + ".png") }
+		see aArItem[1] + " : " + nArFiles + " pages" + nl
+	}
+}
+# the inline Arabic sample : a copy of the program that saves the page as a picture
+write("../samples/ar_inline_shot_tmp.ring", substr(read("../samples/ar_inline_report.ring"), 'oReport.exportPDF("ar_inline.pdf")', 'oReport.exportImages("../docs/html/img/shots/tmp_arinline", 90)'))
+system('cd ../samples  &&  "' + exefilename() + '" ar_inline_shot_tmp.ring --pdf')
+remove("../samples/ar_inline_shot_tmp.ring")
+if fexists("html/img/shots/tmp_arinline1.png") {
+	if fexists("html/img/shots/arabic-ar_inline_report.png") { remove("html/img/shots/arabic-ar_inline_report.png") }
+	rename("html/img/shots/tmp_arinline1.png", "html/img/shots/arabic-ar_inline_report.png")
+}
+
 # The report of examples/code_report.ring saved as a file, so that the designer can open it:
 # a copy of the program up to the data, followed by the lines that save the list
 cCode = read("examples/code_report.ring")
@@ -92,7 +126,8 @@ aWindows = [
 	[ "designer-invoice", "samples/invoice.rrpt" ],
 	[ "designer-gradebook", "samples/gradebook.rrpt" ],
 	[ "designer-dashboard", "samples/dashboard.rrpt" ],
-	[ "designer-code", "docs/examples/code_report.rrpt" ]
+	[ "designer-code", "docs/examples/code_report.rrpt" ],
+	[ "designer-arabic", "samples/ar_invoice.rrpt" ]
 ]
 for aWin in aWindows {
 	cShot = currentdir() + "/html/img/shots/" + aWin[1] + ".png"

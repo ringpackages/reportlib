@@ -75,6 +75,7 @@ class ReportGenerator
 	nBodyStart  = 0
 	nPageNo     = 0
 	nStartPage  = 1
+	lRtl        = false	# the report is right to left (Arabic, Hebrew ...)
 	nSection    = 1		# page numbering section (restarts at groups)
 	nSecFirst   = 1		# physical page where the section starts
 	lNewSection = false
@@ -175,6 +176,7 @@ class ReportGenerator
 		nContentW = nPageW - nMarginL - rptU(aPageInfo[:mr])
 		nContentH = nPageH - nMarginT - rptU(aPageInfo[:mb])
 		nStartPage = floor(rptNum(rptGet(aPageInfo, "startpage", 1)))
+		lRtl = ( rptNum(rptGet(aPageInfo, "rtl", 0)) != 0 )
 
 		aGroupAST = []
 		for aGroup in aTpl[:groups] {
@@ -353,6 +355,12 @@ class ReportGenerator
 				aDef[:padu] = rptU(aDef[:padding])
 				aDef[:bwu] = rptMax(1, rptU(aDef[:borderwidth]))
 				aDef[:border] = upper(aDef[:border])
+				# Text direction : the element's own setting, else the report's
+				switch lower(aDef[:rtl]) {
+					case "rtl"	aDef[:rtl] = true
+					case "ltr"	aDef[:rtl] = false
+					else		aDef[:rtl] = lRtl
+				}
 			case C_EL_IMAGE
 				aDef[:parts] = compileParts(aDef[:source], nScope, nLevel)
 				aDef[:ru] = rptU(aDef[:radius])
@@ -499,6 +507,7 @@ class ReportGenerator
 		aDef[:fontb] = oFonts.fontIndex(aDef[:fontname], rptFontPx(aDef[:fontsize]), 1, 0, 0)
 		aDef[:rowhu] = rptMax(rptU(aDef[:rowh]), 10)
 		aDef[:labelwu] = rptU(aDef[:labelw])
+		aDef[:rtl] = lRtl
 		aDef[:bwu] = rptMax(1, rptU(aDef[:borderwidth]))
 		aDef[:srcast] = []
 		if trim(aDef[:source]) != "" and not lDesignMode {
@@ -1177,6 +1186,7 @@ class ReportGenerator
 			case C_EL_TEXT
 				if lDesignMode {
 					cText = aElDefs[nEl][:text]
+					if aElDefs[nEl][:rtl] { cText = rptKeepExprLtr(cText) }
 				elseif aElDefs[nEl][:rich]
 					cText = evalRichParts(aElDefs[nEl][:parts], aElDefs[nEl][:format])
 				else

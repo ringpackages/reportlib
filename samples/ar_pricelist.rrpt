@@ -1,0 +1,363 @@
+# Ring Report Designer File
+aReport = [
+	:version = 1,
+	:title = "قائمة الأسعار",
+	:dataset = "products",
+	:filter = "",
+	:sort = "",
+	:sampledata = "",
+	:page = [
+		:size = "A4",
+		:orientation = "portrait",
+		:width = 210,
+		:height = 297,
+		:ml = 12,
+		:mt = 12,
+		:mr = 12,
+		:mb = 12,
+		:startpage = 1,
+		:rtl = 1
+	],
+	:datasets = [
+		[
+			:name = "products",
+			:fields = [ "code", "ar", "en", "unit", "price", "image" ]
+		]
+	],
+	:params = [],
+	:groups = [],
+	:bands = [
+		[
+			:type = "reportheader",
+			:level = 0,
+			:height = 30,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 1,
+					:type = "shape",
+					:x = 0,
+					:y = 0,
+					:w = 186,
+					:h = 26,
+					:shape = "rounded",
+					:radius = 3,
+					:fill = "#5d4037",
+					:fill2 = "#a1887f",
+					:gradient = "horizontal",
+					:bordercolor = ""
+				],
+				[
+					:id = 2,
+					:type = "text",
+					:x = 6,
+					:y = 3,
+					:w = 174,
+					:h = 12,
+					:text = "قائمة الأسعار  -  Price List",
+					:fontname = "Tahoma",
+					:fontsize = 22,
+					:bold = 1,
+					:color = "#ffffff",
+					:align = "right"
+				],
+				[
+					:id = 3,
+					:type = "text",
+					:x = 6,
+					:y = 15,
+					:w = 174,
+					:h = 7,
+					:text = "منتجات المطبخ العربي : أسماء عربية وإنجليزية في تقرير واحد",
+					:fontname = "Tahoma",
+					:fontsize = 10,
+					:color = "#efebe9",
+					:align = "right"
+				]
+			]
+		],
+		[
+			:type = "columnheader",
+			:level = 0,
+			:height = 9,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 4,
+					:type = "text",
+					:x = 170,
+					:y = 0,
+					:w = 16,
+					:h = 9,
+					:text = "الصورة",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "center",
+					:fill = "#4e342e",
+					:color = "#ffffff",
+					:fontsize = 10
+				],
+				[
+					:id = 5,
+					:type = "text",
+					:x = 150,
+					:y = 0,
+					:w = 20,
+					:h = 9,
+					:text = "الرمز",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "right",
+					:fill = "#4e342e",
+					:color = "#ffffff",
+					:fontsize = 10
+				],
+				[
+					:id = 6,
+					:type = "text",
+					:x = 94,
+					:y = 0,
+					:w = 56,
+					:h = 9,
+					:text = "الاسم",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "right",
+					:fill = "#4e342e",
+					:color = "#ffffff",
+					:fontsize = 10
+				],
+				[
+					:id = 7,
+					:type = "text",
+					:x = 38,
+					:y = 0,
+					:w = 56,
+					:h = 9,
+					:text = "Name",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#4e342e",
+					:color = "#ffffff",
+					:fontsize = 10
+				],
+				[
+					:id = 8,
+					:type = "text",
+					:x = 22,
+					:y = 0,
+					:w = 16,
+					:h = 9,
+					:text = "الوحدة",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "center",
+					:fill = "#4e342e",
+					:color = "#ffffff",
+					:fontsize = 10
+				],
+				[
+					:id = 9,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 22,
+					:h = 9,
+					:text = "السعر",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#4e342e",
+					:color = "#ffffff",
+					:fontsize = 10
+				]
+			]
+		],
+		[
+			:type = "detail",
+			:level = 0,
+			:height = 16,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 10,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 186,
+					:h = 16,
+					:text = "",
+					:fontname = "Tahoma",
+					:fill = "#ffffff",
+					:rules = [
+						[
+							:when = "#row % 2 = 0",
+							:set = "fill=#faf6f4"
+						]
+					],
+					:align = "right"
+				],
+				[
+					:id = 11,
+					:type = "image",
+					:x = 171.50,
+					:y = 1.50,
+					:w = 13,
+					:h = 13,
+					:source = "{image}",
+					:fit = "cover",
+					:clip = "rounded",
+					:radius = 2
+				],
+				[
+					:id = 12,
+					:type = "text",
+					:x = 150,
+					:y = 0,
+					:w = 20,
+					:h = 16,
+					:text = "{code}",
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:color = "#795548",
+					:rtl = "ltr",
+					:align = "right"
+				],
+				[
+					:id = 13,
+					:type = "text",
+					:x = 94,
+					:y = 0,
+					:w = 56,
+					:h = 16,
+					:text = "{ar}",
+					:fontname = "Tahoma",
+					:fontsize = 12,
+					:bold = 1,
+					:color = "#3e2723",
+					:align = "right"
+				],
+				[
+					:id = 14,
+					:type = "text",
+					:x = 38,
+					:y = 0,
+					:w = 56,
+					:h = 16,
+					:text = "{en}",
+					:fontname = "Tahoma",
+					:fontsize = 10,
+					:align = "left",
+					:rtl = "ltr",
+					:color = "#5d4037",
+					:fontname = "Georgia"
+				],
+				[
+					:id = 15,
+					:type = "text",
+					:x = 22,
+					:y = 0,
+					:w = 16,
+					:h = 16,
+					:text = "{unit}",
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:align = "center",
+					:color = "#795548"
+				],
+				[
+					:id = 16,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 22,
+					:h = 16,
+					:text = "{price}",
+					:fontname = "Tahoma",
+					:format = "#,##0.00",
+					:fontsize = 12,
+					:bold = 1,
+					:align = "left",
+					:color = "#bf360c"
+				],
+				[
+					:id = 17,
+					:type = "line",
+					:x = 0,
+					:y = 16,
+					:w = 186,
+					:h = 0,
+					:linecolor = "#d7ccc8",
+					:linewidth = 0.25
+				]
+			]
+		],
+		[
+			:type = "pagefooter",
+			:level = 0,
+			:height = 9,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 18,
+					:type = "line",
+					:x = 0,
+					:y = 0,
+					:w = 186,
+					:h = 0,
+					:linecolor = "#bcaaa4",
+					:linewidth = 0.30
+				],
+				[
+					:id = 19,
+					:type = "text",
+					:x = 106,
+					:y = 2.50,
+					:w = 80,
+					:h = 5,
+					:text = "{#date}",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:color = "#607d8b",
+					:align = "right"
+				],
+				[
+					:id = 20,
+					:type = "text",
+					:x = 0,
+					:y = 2.50,
+					:w = 80,
+					:h = 5,
+					:text = "صفحة {#page} من {#pages}",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:align = "left",
+					:color = "#607d8b"
+				]
+			]
+		]
+	],
+	:nextid = 21
+]
+# End of Ring Report Designer File

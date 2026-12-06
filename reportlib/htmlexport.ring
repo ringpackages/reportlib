@@ -192,7 +192,7 @@ class ReportHtmlExporter
 		cStyle = boxCss(x, y, w, h) + "overflow:hidden;display:flex;flex-direction:column;justify-content:" + cJustify + ";" +
 			 "padding:" + rptMM(aDef[:padu]) + ";text-align:" + cAlign + ";white-space:pre;" +
 			 "line-height:" + rptMM(oFonts.lineHeight(aDef[:font])) + ";" +
-			 fontCss(aDef) + fillCss(aDef) + bordersCss(aDef) + opacityCss(aDef) + rotateCss(aDef)
+			 fontCss(aDef) + fillCss(aDef) + bordersCss(aDef) + opacityCss(aDef) + rotateCss(aDef) + dirCss(aDef)
 		aLines = aItem[C_I_DATA]
 		cText = ""
 		if aDef[:rich] {
@@ -393,7 +393,7 @@ class ReportHtmlExporter
 		cFont = "font-family:'" + aDef[:fontname] + "',sans-serif;font-size:" + aDef[:fontsize] + "pt;"
 		cBorder = ""
 		if aDef[:bordercolor] != "" { cBorder = "border:" + rptMM(aDef[:bwu]) + " solid " + aDef[:bordercolor] + ";" }
-		emit('<table style="' + boxCss(aItem[C_I_X], aItem[C_I_Y], aItem[C_I_W], nRowH * nLines) + cFont + cBorder + "border-collapse:collapse;table-layout:fixed;" + rotateCss(aDef) + '">')
+		emit('<table style="' + boxCss(aItem[C_I_X], aItem[C_I_Y], aItem[C_I_W], nRowH * nLines) + cFont + cBorder + "border-collapse:collapse;table-layout:fixed;" + dirCss(aDef) + rotateCss(aDef) + '">')
 		emit("<colgroup><col style='width:" + rptMM(aDef[:labelwu]) + "'></colgroup>")
 		# header
 		cHead = "background:" + aDef[:headfill] + ";color:" + aDef[:headcolor] + ";font-weight:bold;"
@@ -430,6 +430,12 @@ class ReportHtmlExporter
 		}
 		emit("</table>")
 
+	func dirCss aDef
+		# Right to left text and tables
+		if rptGet(aDef, "rtl", false) { return "direction:rtl;" }
+		return ""
+
 	func crosstabCell cText, cStyle, aDef, cAlign
+		if aDef[:rtl] and cAlign = "left" { cAlign = "right" }
 		return "<td style='" + cStyle + "text-align:" + cAlign + ";padding:0 1.5mm;border:1px solid " + aDef[:gridcolor] +
 			";overflow:hidden;white-space:nowrap;text-overflow:ellipsis'>" + rptHtmlEscape(rptStr(cText)) + "</td>"

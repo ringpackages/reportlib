@@ -8,13 +8,23 @@
 
 class ReportCrosstabPainter from ReportChartPainter
 
+	lCtMirror = false	# right to left table
+	nCtX = 0
+	nCtW = 0
+
 	func crosstabHeight aDef, nRows
 		# Height of the whole table (header row + rows + total row)
 		return aDef[:rowhu] * ( 1 + nRows + aDef[:coltotals] )
 
 	func ctCell oPainter, x, y, w, h, cText, cAlign, nFont, cFill, cColor
+		if lCtMirror {
+			# right to left table : the cell goes to the opposite side of the table
+			x = nCtX + nCtW - (x - nCtX) - w
+			if cAlign = "left" { cAlign = "right" }
+		}
 		if cFill != "" { fillBox(oPainter, x, y, w, h, cFill) }
 		if cText = "" { return }
+		if lCtMirror { oPainter.setLayoutDirection(1) }
 		nPad = 15
 		cText = chartFit(nFont, cText, w - 2 * nPad)
 		nTextY = y + floor((h - oFonts.lineHeight(nFont)) / 2)
@@ -52,6 +62,9 @@ class ReportCrosstabPainter from ReportChartPainter
 		nDataCols = nCols + lRT
 		if nDataCols < 1 { nDataCols = 1 }
 		nCellW = floor((w - nLabelW) / nDataCols)
+		lCtMirror = aDef[:rtl]
+		nCtX = x
+		nCtW = w
 		oPainter.save()
 		oPainter.setClipRect(x, y, w, h, 1)
 		# Heat map range
@@ -110,16 +123,21 @@ class ReportCrosstabPainter from ReportChartPainter
 		# Grid
 		oPainter.setPen(pen(aDef[:gridcolor], 2, 1))
 		nBottom = y + nLines * nRowH
+		nTableW = nLabelW + nDataCols * nCellW
+		xT = x
+		if lCtMirror { xT = x + w - nTableW }
 		for r = 0 to nLines {
-			oPainter.drawLine(x, y + r * nRowH, x + nLabelW + nDataCols * nCellW, y + r * nRowH)
+			oPainter.drawLine(xT, y + r * nRowH, xT + nTableW, y + r * nRowH)
 		}
-		oPainter.drawLine(x, y, x, nBottom)
 		for c = 0 to nDataCols {
-			oPainter.drawLine(x + nLabelW + c * nCellW, y, x + nLabelW + c * nCellW, nBottom)
+			if lCtMirror { nLineX = xT + nTableW - nLabelW - c * nCellW else nLineX = x + nLabelW + c * nCellW }
+			oPainter.drawLine(nLineX, y, nLineX, nBottom)
 		}
+		if lCtMirror { oPainter.drawLine(xT + nTableW, y, xT + nTableW, nBottom) else oPainter.drawLine(x, y, x, nBottom) }
 		if aDef[:bordercolor] != "" {
 			oPainter.setPen(pen(aDef[:bordercolor], aDef[:bwu], 1))
 			setNoBrush(oPainter)
-			oPainter.drawRect(x, y, nLabelW + nDataCols * nCellW, nBottom - y)
+			oPainter.drawRect(xT, y, nTableW, nBottom - y)
 		}
 		oPainter.restore()
+		lCtMirror = false

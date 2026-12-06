@@ -1,0 +1,571 @@
+# Ring Report Designer File
+aReport = [
+	:version = 1,
+	:title = "كشف درجات الطلاب",
+	:dataset = "grades",
+	:filter = "",
+	:sort = "",
+	:sampledata = "",
+	:page = [
+		:size = "A4",
+		:orientation = "portrait",
+		:width = 210,
+		:height = 297,
+		:ml = 12,
+		:mt = 12,
+		:mr = 12,
+		:mb = 12,
+		:startpage = 1,
+		:rtl = 1
+	],
+	:datasets = [
+		[
+			:name = "grades",
+			:fields = [ "class", "student", "arabic", "math", "science", "english" ]
+		]
+	],
+	:params = [],
+	:groups = [
+		[
+			:name = "class",
+			:expr = "class",
+			:newpage = 0,
+			:restart = 1,
+			:keep = 1,
+			:minrows = 1,
+			:desc = 0,
+			:repeat = 1,
+			:summary = 0
+		]
+	],
+	:bands = [
+		[
+			:type = "reportheader",
+			:level = 0,
+			:height = 24,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 1,
+					:type = "shape",
+					:x = 0,
+					:y = 0,
+					:w = 186,
+					:h = 20,
+					:shape = "rounded",
+					:radius = 2,
+					:fill = "#4a148c",
+					:fill2 = "#8e24aa",
+					:gradient = "horizontal",
+					:bordercolor = ""
+				],
+				[
+					:id = 2,
+					:type = "text",
+					:x = 41,
+					:y = 2.50,
+					:w = 140,
+					:h = 9,
+					:text = "كشف درجات الطلاب",
+					:fontname = "Tahoma",
+					:fontsize = 18,
+					:bold = 1,
+					:color = "#ffffff",
+					:align = "right"
+				],
+				[
+					:id = 3,
+					:type = "text",
+					:x = 31,
+					:y = 12,
+					:w = 150,
+					:h = 6,
+					:text = 'الدرجات الأقل من <b>50</b> باللون <font color="#ffcdd2"><b>الأحمر</b></font>، وما فوق <b>90</b> باللون <font color="#c8e6c9"><b>الأخضر</b></font>',
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:color = "#e1bee7",
+					:rich = 1,
+					:align = "right"
+				],
+				[
+					:id = 4,
+					:type = "text",
+					:x = 6,
+					:y = 5,
+					:w = 40,
+					:h = 8,
+					:text = "{count()} طالباً",
+					:fontname = "Tahoma",
+					:align = "left",
+					:color = "#ffffff",
+					:bold = 1
+				]
+			]
+		],
+		[
+			:type = "columnheader",
+			:level = 0,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 5,
+					:type = "text",
+					:x = 136,
+					:y = 0,
+					:w = 50,
+					:h = 8,
+					:text = "الطالب",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "right",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 6,
+					:type = "text",
+					:x = 118,
+					:y = 0,
+					:w = 16,
+					:h = 8,
+					:text = "العربية",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 7,
+					:type = "text",
+					:x = 102,
+					:y = 0,
+					:w = 16,
+					:h = 8,
+					:text = "الرياضيات",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 8,
+					:type = "text",
+					:x = 86,
+					:y = 0,
+					:w = 16,
+					:h = 8,
+					:text = "العلوم",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 9,
+					:type = "text",
+					:x = 68,
+					:y = 0,
+					:w = 18,
+					:h = 8,
+					:text = "الإنجليزية",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 10,
+					:type = "text",
+					:x = 50,
+					:y = 0,
+					:w = 16,
+					:h = 8,
+					:text = "المعدل",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 11,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 48,
+					:h = 8,
+					:text = "مستوى التحصيل",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9,
+					:align = "center"
+				]
+			]
+		],
+		[
+			:type = "groupheader",
+			:level = 1,
+			:height = 10,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 12,
+					:type = "text",
+					:x = 0,
+					:y = 1,
+					:w = 186,
+					:h = 8,
+					:text = "{class}",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:fontsize = 12,
+					:fill = "#ede7f6",
+					:color = "#311b92",
+					:padding = 2,
+					:align = "right"
+				]
+			]
+		],
+		[
+			:type = "detail",
+			:level = 0,
+			:height = 6.50,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 16,
+					:type = "text",
+					:x = 136,
+					:y = 0,
+					:w = 50,
+					:h = 6.50,
+					:text = "{student}",
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#f6f3fa"
+						]
+					],
+					:align = "right"
+				],
+				[
+					:id = 17,
+					:type = "text",
+					:x = 118,
+					:y = 0,
+					:w = 16,
+					:h = 6.50,
+					:text = "{arabic}",
+					:fontname = "Tahoma",
+					:align = "left",
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "arabic < 50",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "arabic >= 90",
+							:set = "color=#1b5e20; bold=1; fill=#e8f5e9"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#f6f3fa"
+						]
+					]
+				],
+				[
+					:id = 18,
+					:type = "text",
+					:x = 102,
+					:y = 0,
+					:w = 16,
+					:h = 6.50,
+					:text = "{math}",
+					:fontname = "Tahoma",
+					:align = "left",
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "math < 50",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "math >= 90",
+							:set = "color=#1b5e20; bold=1; fill=#e8f5e9"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#f6f3fa"
+						]
+					]
+				],
+				[
+					:id = 19,
+					:type = "text",
+					:x = 86,
+					:y = 0,
+					:w = 16,
+					:h = 6.50,
+					:text = "{science}",
+					:fontname = "Tahoma",
+					:align = "left",
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "science < 50",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "science >= 90",
+							:set = "color=#1b5e20; bold=1; fill=#e8f5e9"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#f6f3fa"
+						]
+					]
+				],
+				[
+					:id = 20,
+					:type = "text",
+					:x = 68,
+					:y = 0,
+					:w = 18,
+					:h = 6.50,
+					:text = "{english}",
+					:fontname = "Tahoma",
+					:align = "left",
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "english < 50",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "english >= 90",
+							:set = "color=#1b5e20; bold=1; fill=#e8f5e9"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#f6f3fa"
+						]
+					]
+				],
+				[
+					:id = 21,
+					:type = "text",
+					:x = 50,
+					:y = 0,
+					:w = 16,
+					:h = 6.50,
+					:text = "{round((arabic + math + science + english) / 4, 1)}",
+					:fontname = "Tahoma",
+					:align = "left",
+					:bold = 1,
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "(arabic + math + science + english) / 4 < 50",
+							:set = "color=#b71c1c"
+						],
+						[
+							:when = "(arabic + math + science + english) / 4 >= 85",
+							:set = "color=#1b5e20"
+						]
+					]
+				],
+				[
+					:id = 22,
+					:type = "shape",
+					:x = 2,
+					:y = 1.60,
+					:w = 44,
+					:h = 3.40,
+					:shape = "pill",
+					:fill = "#8e24aa",
+					:fill2 = "#ce93d8",
+					:gradient = "horizontal",
+					:bordercolor = "",
+					:trackcolor = "#ede7f6",
+					:percent = "(arabic + math + science + english) / 4"
+				]
+			]
+		],
+		[
+			:type = "groupfooter",
+			:level = 1,
+			:height = 11,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 13,
+					:type = "text",
+					:x = 68,
+					:y = 2,
+					:w = 118,
+					:h = 7,
+					:text = "{class} : {count()} طالباً، معدل الصف {round(avg((arabic + math + science + english) / 4), 1)}",
+					:fontname = "Tahoma",
+					:italic = 1,
+					:fontsize = 9,
+					:align = "right"
+				],
+				[
+					:id = 14,
+					:type = "text",
+					:x = 50,
+					:y = 2,
+					:w = 16,
+					:h = 7,
+					:text = "{round(avg((arabic + math + science + english) / 4), 1)}",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#ede7f6"
+				],
+				[
+					:id = 15,
+					:type = "line",
+					:x = 0,
+					:y = 0.50,
+					:w = 186,
+					:h = 0,
+					:linecolor = "#b39ddb",
+					:linewidth = 0.30
+				]
+			]
+		],
+		[
+			:type = "reportfooter",
+			:level = 0,
+			:height = 14,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 26,
+					:type = "text",
+					:x = 68,
+					:y = 3,
+					:w = 118,
+					:h = 8,
+					:text = "جميع الصفوف : {count()} طالباً",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:fontsize = 10,
+					:align = "right"
+				],
+				[
+					:id = 27,
+					:type = "text",
+					:x = 50,
+					:y = 3,
+					:w = 16,
+					:h = 8,
+					:text = "{round(avg((arabic + math + science + english) / 4), 1)}",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#4a148c",
+					:color = "#ffffff"
+				]
+			]
+		],
+		[
+			:type = "pagefooter",
+			:level = 0,
+			:height = 9,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 23,
+					:type = "line",
+					:x = 0,
+					:y = 0,
+					:w = 186,
+					:h = 0,
+					:linecolor = "#b39ddb",
+					:linewidth = 0.30
+				],
+				[
+					:id = 24,
+					:type = "text",
+					:x = 86,
+					:y = 2,
+					:w = 100,
+					:h = 5,
+					:text = "{class}",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:color = "#607d8b",
+					:align = "right"
+				],
+				[
+					:id = 25,
+					:type = "text",
+					:x = 0,
+					:y = 2,
+					:w = 86,
+					:h = 5,
+					:text = "صفحة {#page} من {#pages}   (الورقة {#sheet} من {#sheets})",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:align = "left",
+					:color = "#607d8b"
+				]
+			]
+		]
+	],
+	:nextid = 28
+]
+# End of Ring Report Designer File

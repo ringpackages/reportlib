@@ -1,0 +1,703 @@
+# Ring Report Designer File
+aReport = [
+	:version = 1,
+	:title = "تقرير المخزون",
+	:dataset = "stock",
+	:filter = "",
+	:sort = "",
+	:sampledata = "",
+	:page = [
+		:size = "A4",
+		:orientation = "landscape",
+		:width = 297,
+		:height = 210,
+		:ml = 12,
+		:mt = 12,
+		:mr = 12,
+		:mb = 12,
+		:startpage = 1,
+		:rtl = 1
+	],
+	:datasets = [
+		[
+			:name = "stock",
+			:fields = [ "warehouse", "category", "item", "qty", "minqty", "price" ]
+		]
+	],
+	:params = [],
+	:groups = [
+		[
+			:name = "warehouse",
+			:expr = "warehouse",
+			:newpage = 0,
+			:restart = 0,
+			:keep = 1,
+			:minrows = 1,
+			:desc = 0,
+			:repeat = 1,
+			:summary = 0
+		]
+	],
+	:bands = [
+		[
+			:type = "reportheader",
+			:level = 0,
+			:height = 42,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 1,
+					:type = "shape",
+					:x = 0,
+					:y = 0,
+					:w = 273,
+					:h = 18,
+					:shape = "rounded",
+					:radius = 2,
+					:fill = "#e65100",
+					:fill2 = "#fb8c00",
+					:gradient = "horizontal",
+					:bordercolor = ""
+				],
+				[
+					:id = 2,
+					:type = "text",
+					:x = 107,
+					:y = 2,
+					:w = 160,
+					:h = 9,
+					:text = "تقرير المخزون",
+					:fontname = "Tahoma",
+					:fontsize = 19,
+					:bold = 1,
+					:color = "#ffffff",
+					:align = "right"
+				],
+				[
+					:id = 3,
+					:type = "text",
+					:x = 67,
+					:y = 11,
+					:w = 200,
+					:h = 5,
+					:text = "الكميات الحالية في المستودعات، والأصناف التي تحتاج إلى إعادة طلب",
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:color = "#ffe0b2",
+					:align = "right"
+				],
+				[
+					:id = 4,
+					:type = "shape",
+					:x = 207,
+					:y = 22,
+					:w = 66,
+					:h = 18,
+					:shape = "rounded",
+					:radius = 2,
+					:fill = "#ffffff",
+					:bordercolor = "#ffcc80",
+					:borderwidth = 0.30
+				],
+				[
+					:id = 5,
+					:type = "text",
+					:x = 210,
+					:y = 23.50,
+					:w = 60,
+					:h = 5,
+					:text = "عدد الأصناف",
+					:fontname = "Tahoma",
+					:fontsize = 8.50,
+					:color = "#8d6e63",
+					:align = "right"
+				],
+				[
+					:id = 6,
+					:type = "text",
+					:x = 210,
+					:y = 29,
+					:w = 60,
+					:h = 9,
+					:text = "{count()}",
+					:fontname = "Tahoma",
+					:fontsize = 16,
+					:bold = 1,
+					:color = "#bf360c",
+					:align = "right"
+				],
+				[
+					:id = 7,
+					:type = "shape",
+					:x = 138,
+					:y = 22,
+					:w = 66,
+					:h = 18,
+					:shape = "rounded",
+					:radius = 2,
+					:fill = "#ffffff",
+					:bordercolor = "#ffcc80",
+					:borderwidth = 0.30
+				],
+				[
+					:id = 8,
+					:type = "text",
+					:x = 141,
+					:y = 23.50,
+					:w = 60,
+					:h = 5,
+					:text = "قيمة المخزون",
+					:fontname = "Tahoma",
+					:fontsize = 8.50,
+					:color = "#8d6e63",
+					:align = "right"
+				],
+				[
+					:id = 9,
+					:type = "text",
+					:x = 141,
+					:y = 29,
+					:w = 60,
+					:h = 9,
+					:text = "{format(sum(qty * price), '$ #,##0')}",
+					:fontname = "Tahoma",
+					:fontsize = 16,
+					:bold = 1,
+					:color = "#bf360c",
+					:align = "right"
+				],
+				[
+					:id = 10,
+					:type = "shape",
+					:x = 69,
+					:y = 22,
+					:w = 66,
+					:h = 18,
+					:shape = "rounded",
+					:radius = 2,
+					:fill = "#fff3e0",
+					:bordercolor = "#ffcc80",
+					:borderwidth = 0.30
+				],
+				[
+					:id = 11,
+					:type = "text",
+					:x = 72,
+					:y = 23.50,
+					:w = 60,
+					:h = 5,
+					:text = "تحتاج إعادة طلب",
+					:fontname = "Tahoma",
+					:fontsize = 8.50,
+					:color = "#8d6e63",
+					:align = "right"
+				],
+				[
+					:id = 12,
+					:type = "text",
+					:x = 72,
+					:y = 29,
+					:w = 60,
+					:h = 9,
+					:text = "{sum(iif(qty < minqty and qty > 0, 1, 0))}",
+					:fontname = "Tahoma",
+					:fontsize = 16,
+					:bold = 1,
+					:color = "#bf360c",
+					:align = "right"
+				],
+				[
+					:id = 13,
+					:type = "shape",
+					:x = 0,
+					:y = 22,
+					:w = 66,
+					:h = 18,
+					:shape = "rounded",
+					:radius = 2,
+					:fill = "#ffebee",
+					:bordercolor = "#ffcc80",
+					:borderwidth = 0.30
+				],
+				[
+					:id = 14,
+					:type = "text",
+					:x = 3,
+					:y = 23.50,
+					:w = 60,
+					:h = 5,
+					:text = "نفد المخزون",
+					:fontname = "Tahoma",
+					:fontsize = 8.50,
+					:color = "#8d6e63",
+					:align = "right"
+				],
+				[
+					:id = 15,
+					:type = "text",
+					:x = 3,
+					:y = 29,
+					:w = 60,
+					:h = 9,
+					:text = "{sum(iif(qty = 0, 1, 0))}",
+					:fontname = "Tahoma",
+					:fontsize = 16,
+					:bold = 1,
+					:color = "#bf360c",
+					:align = "right"
+				]
+			]
+		],
+		[
+			:type = "columnheader",
+			:level = 0,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 16,
+					:type = "text",
+					:x = 213,
+					:y = 0,
+					:w = 60,
+					:h = 8,
+					:text = "الصنف",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "right",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 17,
+					:type = "text",
+					:x = 173,
+					:y = 0,
+					:w = 40,
+					:h = 8,
+					:text = "الفئة",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "right",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 18,
+					:type = "text",
+					:x = 151,
+					:y = 0,
+					:w = 22,
+					:h = 8,
+					:text = "الكمية",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 19,
+					:type = "text",
+					:x = 123,
+					:y = 0,
+					:w = 28,
+					:h = 8,
+					:text = "الحد الأدنى",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 20,
+					:type = "text",
+					:x = 93,
+					:y = 0,
+					:w = 30,
+					:h = 8,
+					:text = "السعر",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 21,
+					:type = "text",
+					:x = 57,
+					:y = 0,
+					:w = 36,
+					:h = 8,
+					:text = "القيمة",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 22,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 57,
+					:h = 8,
+					:text = "الحالة",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "center",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				]
+			]
+		],
+		[
+			:type = "groupheader",
+			:level = 1,
+			:height = 10,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 23,
+					:type = "text",
+					:x = 0,
+					:y = 1,
+					:w = 273,
+					:h = 8,
+					:text = "{warehouse}",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:fontsize = 12,
+					:fill = "#fff3e0",
+					:color = "#bf360c",
+					:padding = 2,
+					:align = "right"
+				]
+			]
+		],
+		[
+			:type = "detail",
+			:level = 0,
+			:height = 6.50,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 27,
+					:type = "text",
+					:x = 213,
+					:y = 0,
+					:w = 60,
+					:h = 6.50,
+					:text = "{item}",
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:bold = 1,
+					:rules = [
+						[
+							:when = "qty = 0",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "qty < minqty",
+							:set = "color=#e65100; bold=1; fill=#fff3e0"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#fafafa"
+						]
+					],
+					:align = "right"
+				],
+				[
+					:id = 28,
+					:type = "text",
+					:x = 173,
+					:y = 0,
+					:w = 40,
+					:h = 6.50,
+					:text = "{category}",
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "qty = 0",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "qty < minqty",
+							:set = "color=#e65100; bold=1; fill=#fff3e0"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#fafafa"
+						]
+					],
+					:align = "right"
+				],
+				[
+					:id = 29,
+					:type = "text",
+					:x = 151,
+					:y = 0,
+					:w = 22,
+					:h = 6.50,
+					:text = "{qty}",
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:align = "left",
+					:rules = [
+						[
+							:when = "qty = 0",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "qty < minqty",
+							:set = "color=#e65100; bold=1; fill=#fff3e0"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#fafafa"
+						]
+					]
+				],
+				[
+					:id = 30,
+					:type = "text",
+					:x = 123,
+					:y = 0,
+					:w = 28,
+					:h = 6.50,
+					:text = "{minqty}",
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:align = "left",
+					:rules = [
+						[
+							:when = "qty = 0",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "qty < minqty",
+							:set = "color=#e65100; bold=1; fill=#fff3e0"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#fafafa"
+						]
+					]
+				],
+				[
+					:id = 31,
+					:type = "text",
+					:x = 93,
+					:y = 0,
+					:w = 30,
+					:h = 6.50,
+					:text = "{price}",
+					:fontname = "Tahoma",
+					:format = "#,##0.00",
+					:fontsize = 9,
+					:align = "left",
+					:rules = [
+						[
+							:when = "qty = 0",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "qty < minqty",
+							:set = "color=#e65100; bold=1; fill=#fff3e0"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#fafafa"
+						]
+					]
+				],
+				[
+					:id = 32,
+					:type = "text",
+					:x = 57,
+					:y = 0,
+					:w = 36,
+					:h = 6.50,
+					:text = "{qty * price}",
+					:fontname = "Tahoma",
+					:format = "#,##0.00",
+					:fontsize = 9,
+					:align = "left",
+					:rules = [
+						[
+							:when = "qty = 0",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "qty < minqty",
+							:set = "color=#e65100; bold=1; fill=#fff3e0"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#fafafa"
+						]
+					]
+				],
+				[
+					:id = 33,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 57,
+					:h = 6.50,
+					:text = "{iif(qty = 0, 'نفد المخزون', iif(qty < minqty, 'يحتاج إعادة طلب', 'متوفر'))}",
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:align = "center",
+					:rules = [
+						[
+							:when = "qty = 0",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "qty < minqty",
+							:set = "color=#e65100; bold=1; fill=#fff3e0"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#fafafa"
+						]
+					]
+				]
+			]
+		],
+		[
+			:type = "groupfooter",
+			:level = 1,
+			:height = 10,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 24,
+					:type = "text",
+					:x = 93,
+					:y = 1.50,
+					:w = 180,
+					:h = 7,
+					:text = "{warehouse} : {count()} صنفاً",
+					:fontname = "Tahoma",
+					:italic = 1,
+					:fontsize = 9,
+					:align = "right"
+				],
+				[
+					:id = 25,
+					:type = "text",
+					:x = 57,
+					:y = 1.50,
+					:w = 36,
+					:h = 7,
+					:text = "{sum(qty * price)}",
+					:fontname = "Tahoma",
+					:format = "#,##0",
+					:bold = 1,
+					:align = "left",
+					:fill = "#fff3e0"
+				],
+				[
+					:id = 26,
+					:type = "line",
+					:x = 0,
+					:y = 0.50,
+					:w = 273,
+					:h = 0,
+					:linecolor = "#ffcc80",
+					:linewidth = 0.30
+				]
+			]
+		],
+		[
+			:type = "pagefooter",
+			:level = 0,
+			:height = 9,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 34,
+					:type = "line",
+					:x = 0,
+					:y = 0,
+					:w = 273,
+					:h = 0,
+					:linecolor = "#ffcc80",
+					:linewidth = 0.30
+				],
+				[
+					:id = 35,
+					:type = "text",
+					:x = 193,
+					:y = 2.50,
+					:w = 80,
+					:h = 5,
+					:text = "{#date}",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:color = "#607d8b",
+					:align = "right"
+				],
+				[
+					:id = 36,
+					:type = "text",
+					:x = 0,
+					:y = 2.50,
+					:w = 80,
+					:h = 5,
+					:text = "صفحة {#page} من {#pages}",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:align = "left",
+					:color = "#607d8b"
+				]
+			]
+		]
+	],
+	:nextid = 37
+]
+# End of Ring Report Designer File

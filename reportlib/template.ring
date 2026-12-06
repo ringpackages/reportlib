@@ -24,7 +24,7 @@ func rptElementDefaults cType
 				:bold = 0, :italic = 0, :underline = 0,
 				:color = "#000000", :fill = "", :fill2 = "", :gradient = "vertical",
 				:align = "left", :valign = "middle", :rotate = 0, :opacity = 100,
-				:wrap = 1, :grow = 0, :format = "", :rich = 0,
+				:wrap = 1, :grow = 0, :format = "", :rich = 0, :rtl = "",
 				:border = "", :bordercolor = "#000000", :borderwidth = 0.2,
 				:padding = 0.8, :hidedup = 0
 			])
@@ -153,7 +153,7 @@ class ReportTemplate
 		return [
 			:size = "A4", :orientation = "portrait",
 			:width = 210, :height = 297,
-			:ml = 15, :mt = 15, :mr = 15, :mb = 15, :startpage = 1
+			:ml = 15, :mt = 15, :mr = 15, :mb = 15, :startpage = 1, :rtl = 0
 		]
 
 	func newDefaultReport
@@ -305,6 +305,43 @@ class ReportTemplate
 
 	func contentHeight
 		return aData[:page][:height] - aData[:page][:mt] - aData[:page][:mb]
+
+	func mirrorLayout
+		# Right to left : every element goes to the opposite side of the page (the first
+		# column of a table goes to the right) ; text alignments, borders and margins are
+		# swapped too, and the report is marked right to left. Calling it twice restores the layout.
+		nW = contentWidth()
+		for b = 1 to len(aData[:bands]) {
+			for e = 1 to len(aData[:bands][b][:elements]) {
+				aEl = aData[:bands][b][:elements][e]
+				nElW = rptNum(rptGet(aEl, "w", 30))
+				aData[:bands][b][:elements][e][:x] = nW - rptNum(rptGet(aEl, "x", 0)) - nElW
+				if aEl[:type] != C_EL_TEXT and aEl[:type] != C_EL_IMAGE { loop }
+				if aEl[:type] = C_EL_TEXT {
+					cAlign = rptGet(aEl, "align", "left")
+					if cAlign = "left" {
+						aData[:bands][b][:elements][e][:align] = "right"
+					elseif cAlign = "right"
+						aData[:bands][b][:elements][e][:align] = "left"
+					}
+				}
+				cBorder = upper(rptGet(aEl, "border", ""))
+				if cBorder != "" {
+					cNew = ""
+					for i = 1 to len(cBorder) {
+						c = cBorder[i]
+						if c = "L" { c = "R" elseif c = "R" c = "L" }
+						cNew += c
+					}
+					aData[:bands][b][:elements][e][:border] = cNew
+				}
+			}
+		}
+		nLeft = aData[:page][:ml]
+		aData[:page][:ml] = aData[:page][:mr]
+		aData[:page][:mr] = nLeft
+		if rptNum(rptGet(aData[:page], "rtl", 0)) != 0 { aData[:page][:rtl] = 0 else aData[:page][:rtl] = 1 }
+		lModified = true
 
 	# Data sets (schema used by the designer - field names only)
 	#--------------------------------------------------------------------------

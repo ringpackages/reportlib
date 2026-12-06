@@ -23,3 +23,5 @@ Each program is in `samples/`. Run it from that folder: `ring invoice_report.rin
 | `certificate_report.ring` | one landscape page for each record, rich text, a rotated seal, a QR code |
 | `subreport_report.ring` | a sub-report for the items of each order |
 | `inline_report.ring` | a report written as a Ring list inside the program: no `.rrpt` file, `setTemplate` |
+
+The Arabic (right-to-left) samples are on their own page: [Arabic and right-to-left reports](arabic.html).

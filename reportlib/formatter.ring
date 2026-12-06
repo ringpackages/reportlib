@@ -12,6 +12,11 @@ $aRptMonthNames = [ "January","February","March","April","May","June","July",
 		    "August","September","October","November","December" ]
 $aRptDayNames   = [ "Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday" ]
 
+# Arabic names (monthname(n,"ar") and dayname(d,"ar"))
+$aRptMonthNamesAr = [ "يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو",
+		      "أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر" ]
+$aRptDayNamesAr   = [ "الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت" ]
+
 func rptFormat value, cFormat
 	# Main entry : format a value using a format string
 	if cFormat = "" { return rptStr(value) }

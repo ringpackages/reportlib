@@ -89,4 +89,5 @@ Ring 1.29 or later with RingQt (`load "guilib.ring"`). Windows is the platform t
 | learn the window | [The designer](designer.html) |
 | feed a report from your program | [Data](data.html) and [The Report class](api.html) |
 | see finished reports | [Samples](samples.html) |
+| make a report in Arabic or another right-to-left language | [Arabic and right-to-left reports](arabic.html) |
 | fix a problem | [Troubleshooting](troubleshooting.html) |

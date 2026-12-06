@@ -32,6 +32,7 @@ func rptPropSchema cType
 			aRows + [ "", "Layout", "sec", "" ]
 			aRows + [ "align", "Horizontal align", "combo", [ "left", "center", "right" ] ]
 			aRows + [ "valign", "Vertical align", "combo", [ "top", "middle", "bottom" ] ]
+			aRows + [ "rtl", "Text direction (empty = as the report)", "combo", [ "", "rtl", "ltr" ] ]
 			aRows + [ "rotate", "Rotation (degrees)", "num", "" ]
 			aRows + [ "opacity", "Opacity (0-100)", "num", "" ]
 			aRows + [ "wrap", "Word wrap", "bool", "" ]
@@ -204,6 +205,7 @@ func rptReportSchema
 	aRows + [ "p.mr", "Right margin (mm)", "num", "" ]
 	aRows + [ "p.mb", "Bottom margin (mm)", "num", "" ]
 	aRows + [ "p.startpage", "First page number", "num", "" ]
+	aRows + [ "p.rtl", "Right to left report (Arabic, Hebrew)", "bool", "" ]
 	return aRows
 
 func rptPaperNames

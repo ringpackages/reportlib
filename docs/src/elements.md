@@ -14,7 +14,7 @@ Every element sits in a band and has a position `x`, `y` and size `w`, `h` in mi
 
 ## Text
 
-The text may contain `{expressions}`. Properties: `text`, `fontname`, `fontsize`, `bold`, `italic`, `underline`, `color`, `align` (left, center, right), `valign` (top, middle, bottom), `fill`, `fill2` + `gradient`, `bordercolor`, `borderwidth`, `padding`, `wrap`, `hidedup` (print a value only when it differs from the row above), `grow` (the element and the band grow with the text), `format` (a number or date pattern) and `rich` (the text is a small HTML subset).
+The text may contain `{expressions}`. Properties: `text`, `fontname`, `fontsize`, `bold`, `italic`, `underline`, `color`, `align` (left, center, right), `valign` (top, middle, bottom), `rtl` (`rtl` or `ltr`, empty follows the report; see [Arabic and right-to-left reports](arabic.html)), `fill`, `fill2` + `gradient`, `bordercolor`, `borderwidth`, `padding`, `wrap`, `hidedup` (print a value only when it differs from the row above), `grow` (the element and the band grow with the text), `format` (a number or date pattern) and `rich` (the text is a small HTML subset).
 
 ## Line and shape
 

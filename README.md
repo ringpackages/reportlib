@@ -14,7 +14,10 @@ The full documentation is in `docs/` (made with ringdoc). Open `docs/html/index.
 ```
 cd docs
 ring tools/makeshots.ring                       # the pictures
-ring ......ing	oolsingdocingdoc.ring build --refresh
+ring ......
+ing	ools
+ingdoc
+ingdoc.ring build --refresh
 ```
 
 ## Run the designer
@@ -69,9 +72,20 @@ ring stock_report.ring            # cover page, low-stock rules, showdetail para
 ring certificate_report.ring      # one landscape page per record, rich text, rotated seal, QR code
 ring inline_report.ring           # a report defined as a Ring list in the program (no .rrpt file)
 ring invoice_report.ring --pdf    # any of them: export to PDF instead of opening the preview
+
+# Arabic (right to left) reports : ar_employees, ar_invoice, ar_students, ar_inventory, ar_sales,
+# ar_certificate, ar_pricelist, ar_contacts, ar_inline
+ring ar_employees_report.ring     # groups, zebra rows, totals, conditional colors
+ring ar_invoice_report.ring       # Arabic-Indic digits, QR code, rich text
+ring ar_sales_report.ring         # mirrored heat-map cross-tabs and a chart
+ring ar_inline_report.ring        # an Arabic report written as a Ring list in the program
 ```
 
-`make_assets.ring` draws the sample images (`images/`); `make_templates.ring` and `make_advanced.ring` rebuild the `.rrpt` files.
+`make_assets.ring` draws the sample images (`images/`); `make_templates.ring` and `make_advanced.ring` rebuild the `.rrpt` files, and `make_arabic.ring` the Arabic ones.
+
+## Arabic and right-to-left reports
+
+The text is shaped and ordered by Qt, so Arabic, Hebrew or Persian reports need only a font with the letters, the page setting **Right to left report** (`page.rtl`) and a mirrored layout: **Report > Mirror Layout** in the designer (or `oTpl.mirrorLayout()`) moves the first column to the right. A text element can set its own direction (`rtl` = `"rtl"` or `"ltr"`, for e-mails and phone numbers), `arabicdigits(v)` writes Arabic-Indic digits and `monthname(n,"ar")` / `dayname(d,"ar")` give the Arabic names. See the *Arabic and right-to-left reports* page of the documentation.
 
 ## Visual features
 

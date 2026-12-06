@@ -187,6 +187,13 @@ class DesignerActions from DesignerProperties
 	# Files
 	#--------------------------------------------------------------------------
 
+	func mirrorAction
+		# Right to left : the first column goes to the right (calling it again restores the layout)
+		pushUndo()
+		oTpl.mirrorLayout()
+		clearSelection()
+		refreshAll()
+
 	func confirmDiscard
 		# Returns true if it is OK to discard the current report
 		if not oTpl.lModified { return true }

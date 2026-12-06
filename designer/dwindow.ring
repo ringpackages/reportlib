@@ -171,6 +171,7 @@ class ReportDesignerController from DesignerDialogs
 		addMenuAction(oRep, "Groups...", "groups", "", this.Method(:groupsDialog))
 		addMenuAction(oRep, "Conditional Formatting...", "", "", this.Method(:rulesDialog))
 		addMenuAction(oRep, "Quick Report...", "bands", "", this.Method(:quickReportDialog))
+		addMenuAction(oRep, "Mirror Layout (right to left)", "", "", this.Method(:mirrorAction))
 		oRep.addSeparator()
 		oAdd = oRep.addMenu("Add Band")
 		addMenuAction(oAdd, "Report Header", "", "", this.Method(:addBandOfType + "('reportheader')"))

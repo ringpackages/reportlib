@@ -57,10 +57,12 @@ Right click an element for Edit content, Conditional formatting, Cut, Copy, Past
 | **File** | New, Open, Save, Save As, Preview, PDF, HTML and CSV export, Load Sample Data, Exit |
 | **Edit** | Undo, Redo, Cut, Copy, Paste, Duplicate, Select All |
 | **Arrange** | Bring to Front, Send to Back, the Align entries, Same Width/Height, Distribute |
-| **Report** | Report Properties, Data Sets and Parameters, Groups, Conditional Formatting, Quick Report, Add Band, Delete Selected Band |
+| **Report** | Report Properties, Data Sets and Parameters, Groups, Conditional Formatting, Quick Report, Mirror Layout, Add Band, Delete Selected Band |
 | **View** | zoom, Fit Width, Show Grid, Snap to Grid, Grid Size |
 
 **Quick Report** asks for a data set and builds a tabular layout from its fields: a column header and a detail row.
+
+**Mirror Layout (right to left)** moves every element to the opposite side of the page, exchanges the left and right alignments, borders and margins, and marks the report as right to left; a second use restores the layout. It is for Arabic and Hebrew reports: see [Arabic and right-to-left reports](arabic.html).
 
 ## Screenshot of a report
 

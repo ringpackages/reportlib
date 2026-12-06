@@ -274,6 +274,7 @@ class ReportRenderer from ReportCrosstabPainter
 			oPainter.setClipRect(x, y, w, h, 1)
 			oPainter.setFont(oFonts.qfont(nFont))
 			oPainter.setPen(pen(aDefs[nEl][:color], 1, 1))
+			if aDefs[nEl][:rtl] { oPainter.setLayoutDirection(1) }
 			nAscent = oFonts.ascent(nFont)
 			cAlign = aDefs[nEl][:align]
 			for i = 1 to len(aLines) {
@@ -320,6 +321,7 @@ class ReportRenderer from ReportCrosstabPainter
 		}
 		oPainter.save()
 		oPainter.setClipRect(x, y, w, h, 1)
+		if aDef[:rtl] { oPainter.setLayoutDirection(1) }
 		for aLine in aLines {
 			switch aDef[:align] {
 				case "center"	nTextX = nLeft + floor( (nRight - nLeft - aLine[2]) / 2 )
@@ -327,11 +329,22 @@ class ReportRenderer from ReportCrosstabPainter
 				else		nTextX = nLeft
 			}
 			nBase = nTextY + aLine[4]
-			for aSeg in aLine[1] {
-				oPainter.setFont(oFonts.qfont(aSeg[2]))
-				oPainter.setPen(pen(aSeg[3], 1, 1))
-				oPainter.drawText(nTextX, nBase, aSeg[1])
-				nTextX += oFonts.textWidth(aSeg[2], aSeg[1])
+			if aDef[:rtl] {
+				# right to left : the segments follow each other from the right end of the line
+				nTextX += aLine[2]
+				for aSeg in aLine[1] {
+					nTextX -= oFonts.textWidth(aSeg[2], aSeg[1])
+					oPainter.setFont(oFonts.qfont(aSeg[2]))
+					oPainter.setPen(pen(aSeg[3], 1, 1))
+					oPainter.drawText(nTextX, nBase, aSeg[1])
+				}
+			else
+				for aSeg in aLine[1] {
+					oPainter.setFont(oFonts.qfont(aSeg[2]))
+					oPainter.setPen(pen(aSeg[3], 1, 1))
+					oPainter.drawText(nTextX, nBase, aSeg[1])
+					nTextX += oFonts.textWidth(aSeg[2], aSeg[1])
+				}
 			}
 			nTextY += aLine[3]
 		}

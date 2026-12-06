@@ -1,0 +1,818 @@
+# Ring Report Designer File
+aReport = [
+	:version = 1,
+	:title = "فاتورة مبيعات",
+	:dataset = "items",
+	:filter = "",
+	:sort = "",
+	:sampledata = "",
+	:page = [
+		:size = "A4",
+		:orientation = "portrait",
+		:width = 210,
+		:height = 297,
+		:ml = 12,
+		:mt = 12,
+		:mr = 12,
+		:mb = 12,
+		:startpage = 1,
+		:rtl = 1
+	],
+	:datasets = [
+		[
+			:name = "items",
+			:fields = [ "product", "note", "qty", "price" ]
+		]
+	],
+	:params = [
+		[
+			:name = "company",
+			:default = "شركة النيل للحلول التقنية",
+			:description = ""
+		],
+		[
+			:name = "invoiceno",
+			:default = "INV-2026-0142",
+			:description = ""
+		],
+		[
+			:name = "date",
+			:default = "12/03/2026",
+			:description = ""
+		],
+		[
+			:name = "due",
+			:default = "11/04/2026",
+			:description = ""
+		],
+		[
+			:name = "customer",
+			:default = "مؤسسة الأفق للتجارة",
+			:description = ""
+		],
+		[
+			:name = "address",
+			:default = "شارع التحرير، وسط البلد، القاهرة",
+			:description = ""
+		],
+		[
+			:name = "tax",
+			:default = "14",
+			:description = ""
+		]
+	],
+	:groups = [],
+	:bands = [
+		[
+			:type = "reportheader",
+			:level = 0,
+			:height = 72,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 1,
+					:type = "shape",
+					:x = 0,
+					:y = 0,
+					:w = 186,
+					:h = 36,
+					:shape = "rounded",
+					:radius = 3,
+					:fill = "#1a237e",
+					:fill2 = "#3949ab",
+					:gradient = "horizontal",
+					:bordercolor = ""
+				],
+				[
+					:id = 2,
+					:type = "image",
+					:x = 156,
+					:y = 6,
+					:w = 24,
+					:h = 24,
+					:source = "images/logo.png",
+					:fit = "keep"
+				],
+				[
+					:id = 3,
+					:type = "text",
+					:x = 50,
+					:y = 7,
+					:w = 100,
+					:h = 9,
+					:text = "{@company}",
+					:fontname = "Tahoma",
+					:fontsize = 16,
+					:bold = 1,
+					:color = "#ffffff",
+					:align = "right"
+				],
+				[
+					:id = 4,
+					:type = "text",
+					:x = 50,
+					:y = 17,
+					:w = 100,
+					:h = 6,
+					:text = "برمجيات  -  استشارات  -  دعم فني",
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:color = "#c5cae9",
+					:align = "right"
+				],
+				[
+					:id = 5,
+					:type = "shape",
+					:x = 6,
+					:y = 6,
+					:w = 46,
+					:h = 12,
+					:shape = "pill",
+					:fill = "#00c6ff",
+					:fill2 = "#0072ff",
+					:gradient = "horizontal",
+					:bordercolor = "",
+					:shadow = 0.60
+				],
+				[
+					:id = 6,
+					:type = "text",
+					:x = 6,
+					:y = 6,
+					:w = 46,
+					:h = 12,
+					:text = "فاتورة ضريبية",
+					:fontname = "Tahoma",
+					:fontsize = 13,
+					:bold = 1,
+					:color = "#ffffff",
+					:align = "center"
+				],
+				[
+					:id = 7,
+					:type = "text",
+					:x = 6,
+					:y = 24,
+					:w = 70,
+					:h = 6,
+					:text = "رقم الفاتورة : {@invoiceno}",
+					:fontname = "Tahoma",
+					:fontsize = 10,
+					:bold = 1,
+					:color = "#ffffff",
+					:align = "left"
+				],
+				[
+					:id = 8,
+					:type = "shape",
+					:x = 96,
+					:y = 42,
+					:w = 90,
+					:h = 28,
+					:shape = "rounded",
+					:radius = 3,
+					:fill = "#ffffff",
+					:bordercolor = "#d6dbe8",
+					:borderwidth = 0.30,
+					:shadow = 1
+				],
+				[
+					:id = 9,
+					:type = "shape",
+					:x = 183,
+					:y = 42,
+					:w = 3,
+					:h = 28,
+					:fill = "#3949ab",
+					:bordercolor = ""
+				],
+				[
+					:id = 10,
+					:type = "text",
+					:x = 99,
+					:y = 44,
+					:w = 80,
+					:h = 5,
+					:text = "فاتورة إلى",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:bold = 1,
+					:color = "#7b8da0",
+					:align = "right"
+				],
+				[
+					:id = 11,
+					:type = "text",
+					:x = 99,
+					:y = 50,
+					:w = 80,
+					:h = 8,
+					:text = "{@customer}",
+					:fontname = "Tahoma",
+					:fontsize = 13,
+					:bold = 1,
+					:color = "#1d2b36",
+					:align = "right"
+				],
+				[
+					:id = 12,
+					:type = "text",
+					:x = 99,
+					:y = 59,
+					:w = 80,
+					:h = 6,
+					:text = "{@address}",
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:color = "#52606d",
+					:align = "right"
+				],
+				[
+					:id = 13,
+					:type = "shape",
+					:x = 0,
+					:y = 42,
+					:w = 90,
+					:h = 28,
+					:shape = "rounded",
+					:radius = 3,
+					:fill = "#ffffff",
+					:bordercolor = "#d6dbe8",
+					:borderwidth = 0.30,
+					:shadow = 1
+				],
+				[
+					:id = 14,
+					:type = "text",
+					:x = 46,
+					:y = 44,
+					:w = 40,
+					:h = 5,
+					:text = "تاريخ الإصدار",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:bold = 1,
+					:color = "#7b8da0",
+					:align = "right"
+				],
+				[
+					:id = 15,
+					:type = "text",
+					:x = 46,
+					:y = 50,
+					:w = 40,
+					:h = 7,
+					:text = "{arabicdigits(@date)}",
+					:fontname = "Tahoma",
+					:fontsize = 11,
+					:bold = 1,
+					:color = "#1d2b36",
+					:align = "right"
+				],
+				[
+					:id = 16,
+					:type = "text",
+					:x = 4,
+					:y = 44,
+					:w = 40,
+					:h = 5,
+					:text = "تاريخ الاستحقاق",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:bold = 1,
+					:color = "#7b8da0",
+					:align = "right"
+				],
+				[
+					:id = 17,
+					:type = "text",
+					:x = 4,
+					:y = 50,
+					:w = 40,
+					:h = 7,
+					:text = "{arabicdigits(@due)}",
+					:fontname = "Tahoma",
+					:fontsize = 11,
+					:bold = 1,
+					:color = "#c0392b",
+					:align = "right"
+				],
+				[
+					:id = 18,
+					:type = "text",
+					:x = 46,
+					:y = 59,
+					:w = 40,
+					:h = 5,
+					:text = "عدد البنود",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:bold = 1,
+					:color = "#7b8da0",
+					:align = "right"
+				],
+				[
+					:id = 19,
+					:type = "text",
+					:x = 46,
+					:y = 64,
+					:w = 40,
+					:h = 6,
+					:text = "{arabicdigits(#recordcount)}",
+					:fontname = "Tahoma",
+					:fontsize = 11,
+					:bold = 1,
+					:color = "#1d2b36",
+					:align = "right"
+				]
+			]
+		],
+		[
+			:type = "columnheader",
+			:level = 0,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 20,
+					:type = "text",
+					:x = 176,
+					:y = 0,
+					:w = 10,
+					:h = 8,
+					:text = "م",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "center",
+					:fill = "#3949ab",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 21,
+					:type = "text",
+					:x = 110,
+					:y = 0,
+					:w = 66,
+					:h = 8,
+					:text = "الصنف",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "right",
+					:fill = "#3949ab",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 22,
+					:type = "text",
+					:x = 72,
+					:y = 0,
+					:w = 38,
+					:h = 8,
+					:text = "ملاحظات",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "right",
+					:fill = "#3949ab",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 23,
+					:type = "text",
+					:x = 56,
+					:y = 0,
+					:w = 16,
+					:h = 8,
+					:text = "الكمية",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#3949ab",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 24,
+					:type = "text",
+					:x = 30,
+					:y = 0,
+					:w = 26,
+					:h = 8,
+					:text = "السعر",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#3949ab",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 25,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 30,
+					:h = 8,
+					:text = "الإجمالي",
+					:fontname = "Tahoma",
+					:bold = 1,
+					:align = "left",
+					:fill = "#3949ab",
+					:color = "#ffffff",
+					:fontsize = 9
+				]
+			]
+		],
+		[
+			:type = "detail",
+			:level = 0,
+			:height = 7,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 26,
+					:type = "text",
+					:x = 176,
+					:y = 0,
+					:w = 10,
+					:h = 7,
+					:text = "{arabicdigits(#row)}",
+					:fontname = "Tahoma",
+					:align = "center",
+					:fontsize = 9,
+					:color = "#7b8da0",
+					:rules = [
+						[
+							:when = "#row % 2 = 0",
+							:set = "fill=#f3f4fb"
+						]
+					]
+				],
+				[
+					:id = 27,
+					:type = "text",
+					:x = 110,
+					:y = 0,
+					:w = 66,
+					:h = 7,
+					:text = "{product}",
+					:fontname = "Tahoma",
+					:fontsize = 9.50,
+					:bold = 1,
+					:rules = [
+						[
+							:when = "#row % 2 = 0",
+							:set = "fill=#f3f4fb"
+						]
+					],
+					:align = "right"
+				],
+				[
+					:id = 28,
+					:type = "text",
+					:x = 72,
+					:y = 0,
+					:w = 38,
+					:h = 7,
+					:text = "{note}",
+					:fontname = "Tahoma",
+					:fontsize = 8.50,
+					:color = "#607d8b",
+					:rules = [
+						[
+							:when = "#row % 2 = 0",
+							:set = "fill=#f3f4fb"
+						]
+					],
+					:align = "right"
+				],
+				[
+					:id = 29,
+					:type = "text",
+					:x = 56,
+					:y = 0,
+					:w = 16,
+					:h = 7,
+					:text = "{arabicdigits(qty)}",
+					:fontname = "Tahoma",
+					:align = "left",
+					:fontsize = 9.50,
+					:rules = [
+						[
+							:when = "#row % 2 = 0",
+							:set = "fill=#f3f4fb"
+						]
+					]
+				],
+				[
+					:id = 30,
+					:type = "text",
+					:x = 30,
+					:y = 0,
+					:w = 26,
+					:h = 7,
+					:text = "{arabicdigits(format(price, '#,##0.00'))}",
+					:fontname = "Tahoma",
+					:align = "left",
+					:fontsize = 9.50,
+					:rules = [
+						[
+							:when = "#row % 2 = 0",
+							:set = "fill=#f3f4fb"
+						]
+					]
+				],
+				[
+					:id = 31,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 30,
+					:h = 7,
+					:text = "{arabicdigits(format(qty * price, '#,##0.00'))}",
+					:fontname = "Tahoma",
+					:align = "left",
+					:fontsize = 9.50,
+					:bold = 1,
+					:rules = [
+						[
+							:when = "#row % 2 = 0",
+							:set = "fill=#f3f4fb"
+						]
+					]
+				]
+			]
+		],
+		[
+			:type = "reportfooter",
+			:level = 0,
+			:height = 64,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 32,
+					:type = "line",
+					:x = 0,
+					:y = 0.50,
+					:w = 186,
+					:h = 0,
+					:linecolor = "#3949ab",
+					:linewidth = 0.50
+				],
+				[
+					:id = 33,
+					:type = "text",
+					:x = 36,
+					:y = 3,
+					:w = 50,
+					:h = 7,
+					:text = "المجموع الفرعي",
+					:fontname = "Tahoma",
+					:fontsize = 10,
+					:color = "#52606d",
+					:align = "right"
+				],
+				[
+					:id = 34,
+					:type = "text",
+					:x = 0,
+					:y = 3,
+					:w = 36,
+					:h = 7,
+					:text = "{arabicdigits(format(sum(qty * price), '#,##0.00'))}",
+					:fontname = "Tahoma",
+					:fontsize = 10,
+					:align = "left"
+				],
+				[
+					:id = 35,
+					:type = "text",
+					:x = 36,
+					:y = 11,
+					:w = 50,
+					:h = 7,
+					:text = "ضريبة القيمة المضافة ({arabicdigits(@tax)}٪)",
+					:fontname = "Tahoma",
+					:fontsize = 10,
+					:color = "#52606d",
+					:align = "right"
+				],
+				[
+					:id = 36,
+					:type = "text",
+					:x = 0,
+					:y = 11,
+					:w = 36,
+					:h = 7,
+					:text = "{arabicdigits(format(sum(qty * price) * number(@tax) / 100, '#,##0.00'))}",
+					:fontname = "Tahoma",
+					:fontsize = 10,
+					:align = "left"
+				],
+				[
+					:id = 37,
+					:type = "shape",
+					:x = 0,
+					:y = 21,
+					:w = 86,
+					:h = 13,
+					:shape = "rounded",
+					:radius = 2,
+					:fill = "#1a237e",
+					:fill2 = "#3949ab",
+					:gradient = "horizontal",
+					:bordercolor = ""
+				],
+				[
+					:id = 38,
+					:type = "text",
+					:x = 42,
+					:y = 21,
+					:w = 40,
+					:h = 13,
+					:text = "الإجمالي المستحق",
+					:fontname = "Tahoma",
+					:fontsize = 11,
+					:bold = 1,
+					:color = "#ffffff",
+					:align = "right"
+				],
+				[
+					:id = 39,
+					:type = "text",
+					:x = 4,
+					:y = 21,
+					:w = 42,
+					:h = 13,
+					:text = "{arabicdigits(format(sum(qty * price) + sum(qty * price) * number(@tax) / 100, '#,##0.00'))}",
+					:fontname = "Tahoma",
+					:fontsize = 13,
+					:bold = 1,
+					:color = "#ffffff",
+					:align = "left"
+				],
+				[
+					:id = 40,
+					:type = "barcode",
+					:x = 158,
+					:y = 4,
+					:w = 28,
+					:h = 28,
+					:kind = "qr",
+					:qrlevel = "M",
+					:showtext = 0,
+					:data = "https://pay.example.com/invoice/{@invoiceno}",
+					:color = "#1d2b36",
+					:quiet = 1
+				],
+				[
+					:id = 41,
+					:type = "text",
+					:x = 158,
+					:y = 33,
+					:w = 28,
+					:h = 4,
+					:text = "امسح للدفع الإلكتروني",
+					:fontname = "Tahoma",
+					:fontsize = 6.50,
+					:color = "#7b8da0",
+					:align = "center"
+				],
+				[
+					:id = 42,
+					:type = "text",
+					:x = 92,
+					:y = 4,
+					:w = 60,
+					:h = 24,
+					:text = 'شكراً لتعاملكم معنا. الدفع خلال <b>30 يوماً</b> من تاريخ الفاتورة، وأي تأخير قد يترتب عليه <font color="#c62828"><b>غرامة شهرية 1.5٪</b></font>.',
+					:fontname = "Tahoma",
+					:fontsize = 9,
+					:color = "#52606d",
+					:valign = "top",
+					:rich = 1,
+					:align = "right"
+				],
+				[
+					:id = 43,
+					:type = "line",
+					:x = 126,
+					:y = 54,
+					:w = 60,
+					:h = 0,
+					:linecolor = "#90a4ae",
+					:linewidth = 0.30
+				],
+				[
+					:id = 44,
+					:type = "text",
+					:x = 126,
+					:y = 55,
+					:w = 60,
+					:h = 5,
+					:text = "توقيع المحاسب",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:color = "#607d8b",
+					:align = "center"
+				],
+				[
+					:id = 45,
+					:type = "line",
+					:x = 0,
+					:y = 54,
+					:w = 60,
+					:h = 0,
+					:linecolor = "#90a4ae",
+					:linewidth = 0.30
+				],
+				[
+					:id = 46,
+					:type = "text",
+					:x = 0,
+					:y = 55,
+					:w = 60,
+					:h = 5,
+					:text = "توقيع المستلم",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:color = "#607d8b",
+					:align = "center"
+				]
+			]
+		],
+		[
+			:type = "pagefooter",
+			:level = 0,
+			:height = 9,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 47,
+					:type = "line",
+					:x = 0,
+					:y = 0,
+					:w = 186,
+					:h = 0,
+					:linecolor = "#9fa8da",
+					:linewidth = 0.30
+				],
+				[
+					:id = 48,
+					:type = "text",
+					:x = 106,
+					:y = 2.50,
+					:w = 80,
+					:h = 5,
+					:text = "{#date}",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:color = "#607d8b",
+					:align = "right"
+				],
+				[
+					:id = 49,
+					:type = "text",
+					:x = 0,
+					:y = 2.50,
+					:w = 80,
+					:h = 5,
+					:text = "صفحة {#page} من {#pages}",
+					:fontname = "Tahoma",
+					:fontsize = 8,
+					:align = "left",
+					:color = "#607d8b"
+				]
+			]
+		]
+	],
+	:nextid = 50
+]
+# End of Ring Report Designer File

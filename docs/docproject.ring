@@ -17,7 +17,9 @@ aDocProject = [
 	:root = "..",
 	:galleries = [
 		[ :name = "samples", :folder = "samples", :prefix = "sample-", :run = "cd samples  then  ring {file}",
-		  :skip = [ "sampledata.ring", "make_advanced.ring", "make_assets.ring", "make_more.ring", "make_subreport.ring", "make_templates.ring", "convert_rrpt.ring" ] ]
+		  :skip = [ "sampledata.ring", "make_advanced.ring", "make_assets.ring", "make_more.ring", "make_subreport.ring", "make_templates.ring", "convert_rrpt.ring", "ar_employees_report.ring", "ar_invoice_report.ring", "ar_students_report.ring", "ar_inventory_report.ring", "ar_sales_report.ring", "ar_certificate_report.ring", "ar_pricelist_report.ring", "ar_contacts_report.ring", "ar_inline_report.ring", "sampledata_ar.ring", "make_arabic.ring" ] ],
+		[ :name = "arabic", :folder = "samples", :prefix = "arabic-", :run = "cd samples  then  ring {file}",
+		  :skip = [ "sampledata.ring", "make_advanced.ring", "make_assets.ring", "make_more.ring", "make_subreport.ring", "make_templates.ring", "convert_rrpt.ring", "employees_report.ring", "orders_report.ring", "invoice_report.ring", "catalog_report.ring", "directory_report.ring", "dashboard_report.ring", "salesmatrix_report.ring", "gradebook_report.ring", "stock_report.ring", "certificate_report.ring", "subreport_report.ring", "inline_report.ring", "sampledata_ar.ring", "make_arabic.ring" ] ]
 	],
 	:pages = [
 		["index","Overview","Start"],
@@ -31,6 +33,7 @@ aDocProject = [
 		["formatting","Conditional formatting, rich text, rotation","Guide"],
 		["crosstabs-subreports","Cross-tabs and sub-reports","Guide"],
 		["export","Preview, print and export","Guide"],
+		["arabic","Arabic and right-to-left reports","Guide"],
 		["samples","Samples","Samples"],
 		["api","The Report class","Reference"],
 		["template-format","The .rrpt file","Reference"],

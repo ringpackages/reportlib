@@ -54,7 +54,8 @@ Ring has no equivalent for these, they exist for reports:
 | Numbers | `round(x[,decimals])` |
 | Text | `padleft(s,n[,pad])` `padright(s,n[,pad])` |
 | Formats | `format(v,pattern)` |
-| Dates | `now()` `year(d)` `month(d)` `day(d)` `dayname(d)` `monthname(n)` |
+| Dates | `now()` `year(d)` `month(d)` `day(d)` `dayname(d[,"ar"])` `monthname(n[,"ar"])` |
+| Arabic | `arabicdigits(v)` (the digits and the separators of a number or a date in Arabic-Indic form) |
 | Page numbers | `roman(n)` `romanlower(n)` `alpha(n)` |
 | Aggregates | `sum(x)` `count()` `avg(x)` `min(x)` `max(x)` `first(x)` `last(x)`, with an optional scope as the last argument |
 

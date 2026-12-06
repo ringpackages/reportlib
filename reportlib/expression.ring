@@ -212,6 +212,7 @@ func rptEvalCall cName, aArgs, oCtx
 	v = rptEvalArgs(aArgs, oCtx)
 	if nArgs = 0 { v = [""] }
 	switch cName {
+		case "arabicdigits"	return rptArabicDigits(rptStr(v[1]))
 		case "roman"	return rptRoman(rptNum(v[1]), false)
 		case "romanlower"	return rptRoman(rptNum(v[1]), true)
 		case "alpha"	return rptAlpha(rptNum(v[1]))
@@ -313,9 +314,11 @@ func rptEvalCall cName, aArgs, oCtx
 		case "dayname"
 			aDate = rptParseDate(v[1])
 			if len(aDate) = 0 { return "" }
+			if nArgs >= 2 and lower(rptStr(v[2])) = "ar" { return $aRptDayNamesAr[rptDayOfWeek(aDate[1],aDate[2],aDate[3])] }
 			return $aRptDayNames[rptDayOfWeek(aDate[1],aDate[2],aDate[3])]
 		case "monthname"
 			if rptNum(v[1]) < 1 or rptNum(v[1]) > 12 { return "" }
+			if nArgs >= 2 and lower(rptStr(v[2])) = "ar" { return $aRptMonthNamesAr[rptNum(v[1])] }
 			return $aRptMonthNames[rptNum(v[1])]
 		case "space"	return rptRepeat(" ", rptNum(v[1]))
 	}

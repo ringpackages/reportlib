@@ -79,6 +79,43 @@ func rptNumberToStr nValue
 	if nValue = floor(nValue) and fabs(nValue) < 1000000000000000 { return "" + floor(nValue) }
 	return rptFormatNumber(nValue, "0.########")
 
+func rptKeepExprLtr cText
+	# Design mode of a right to left text : every {expression} is a left to right piece, so that
+	# {@company} is not shown as {company@} (LRE ... PDF are the Unicode embedding marks)
+	if substr(cText, "{") = 0 { return cText }
+	cOut = ""
+	nDepth = 0
+	for i = 1 to len(cText) {
+		c = cText[i]
+		if c = "{" {
+			if nDepth = 0 { cOut += char(226) + char(128) + char(170) }
+			nDepth++
+		}
+		cOut += c
+		if c = "}" and nDepth > 0 {
+			nDepth--
+			if nDepth = 0 { cOut += char(226) + char(128) + char(172) }
+		}
+	}
+	return cOut
+
+func rptArabicDigits cText
+	# 0-9 -> Arabic-Indic digits (U+0660..), "," -> U+066C, "." -> U+066B (UTF-8 strings)
+	cOut = ""
+	for i = 1 to len(cText) {
+		c = cText[i]
+		if isdigit(c) {
+			cOut += char(217) + char(160 + ascii(c) - 48)
+		elseif c = ","
+			cOut += char(217) + char(172)
+		elseif c = "."
+			cOut += char(217) + char(171)
+		else
+			cOut += c
+		}
+	}
+	return cOut
+
 func rptRepeat cStr, nCount
 	cOut = ""
 	for i = 1 to nCount { cOut += cStr }
