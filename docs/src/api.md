@@ -29,6 +29,24 @@ new qApp {
 | `title()` | the title of the template |
 | `lastError()` | the text of the last error (a template that did not load) |
 
+## A template without a file
+
+A template is a Ring list, so a program can define the report itself and give it to `setTemplate`: no `.rrpt` file is read or written. The list has the structure of the [.rrpt file](template-format.html) (`:page`, `:datasets`, `:groups`, `:bands` with their `:elements`), and what you leave out takes its default: element ids, the page margins you do not set and so on.
+
+{{file:samples/inline_report.ring}}
+
+![The report of inline_report.ring](img/shots/sample-inline_report.png "samples/inline_report.ring")
+
+Three ways to get a template without a file:
+
+| Way | Use it when |
+|---|---|
+| a list literal, as above | the report is small and belongs to the program |
+| `ReportTemplate` calls (`addBand`, `addElementTo`), then `setTemplate(oTpl.aData)` | the report is built by a loop or from data ([Your first report](tutorial.html#in-code)) |
+| `loadFromString(cText)` | the text of a report file comes from somewhere else (a database, a web request). It is checked like a file ([The .rrpt file](template-format.html#reading-is-checked)) |
+
+> [!NOTE] `setTemplate` takes the list as it is and does not run the security check, because a list in your program is not a file. Text that comes from outside goes through `loadFromString`.
+
 ## Data
 
 | Method | Does |

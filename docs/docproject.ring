@@ -17,7 +17,7 @@ aDocProject = [
 	:root = "..",
 	:galleries = [
 		[ :name = "samples", :folder = "samples", :prefix = "sample-", :run = "cd samples  then  ring {file}",
-		  :skip = [ "sampledata.ring", "make_advanced.ring", "make_assets.ring", "make_more.ring", "make_subreport.ring", "make_templates.ring" ] ]
+		  :skip = [ "sampledata.ring", "make_advanced.ring", "make_assets.ring", "make_more.ring", "make_subreport.ring", "make_templates.ring", "convert_rrpt.ring" ] ]
 	],
 	:pages = [
 		["index","Overview","Start"],

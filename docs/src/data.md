@@ -48,7 +48,7 @@ Inside the detail band the inner fields are used directly (`{product}`); the out
 | `setRecord(name, hash)` | one record, for example the header of an invoice |
 | `setParam(name, value)` | a parameter, read in the report as `{@name}` |
 | `loadFromString(text)` | the template from the text of a report file instead of a file |
-| `setTemplate(list)` | the template from a Ring list |
+| `setTemplate(list)` | the template from a Ring list, no file needed ([A template without a file](api.html#a-template-without-a-file)) |
 | `setBaseDir(dir)` | the folder that relative image and sub-report paths are resolved from |
 
 ## Data sets and parameters in the designer

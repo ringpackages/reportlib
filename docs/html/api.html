@@ -60,6 +60,67 @@
 <p><code>new Report("")</code> needs its parameter even when you load the template later.</p>
 <h2 id="template">Template<a class="anchor" href="#template">#</a></h2>
 <div class="tablewrap"><table><thead><tr><th>Method</th><th>Does</th></tr></thead><tbody><tr><td><code>loadFile(cFile)</code></td><td>loads a <code>.rrpt</code> file; relative image and sub-report paths use its folder</td></tr><tr><td><code>loadFromString(cText)</code></td><td>loads the template from the text of a report file (a Ring list, or JSON of older versions)</td></tr><tr><td><code>setTemplate(aList)</code></td><td>loads the template from a Ring list (the structure of the <a href="template-format.html">.rrpt file</a>)</td></tr><tr><td><code>setBaseDir(cDir)</code></td><td>the folder for relative paths</td></tr><tr><td><code>title()</code></td><td>the title of the template</td></tr><tr><td><code>lastError()</code></td><td>the text of the last error (a template that did not load)</td></tr></tbody></table></div>
+<h2 id="a-template-without-a-file">A template without a file<a class="anchor" href="#a-template-without-a-file">#</a></h2>
+<p>A template is a Ring list, so a program can define the report itself and give it to <code>setTemplate</code>: no <code>.rrpt</code> file is read or written. The list has the structure of the <a href="template-format.html">.rrpt file</a> (<code>:page</code>, <code>:datasets</code>, <code>:groups</code>, <code>:bands</code> with their <code>:elements</code>), and what you leave out takes its default: element ids, the page margins you do not set and so on.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/inline_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : a report written as a Ring list inside the program, no .rrpt file (Report.setTemplate)</span>
+<span class="c"># Run from this folder :  ring inline_report.ring [--pdf]</span>
+<span class="k">load</span> <span class="s">"guilib.ring"</span>
+<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+
+aReport = [
+	:title = <span class="s">"Price list"</span>,
+	:dataset = <span class="s">"products"</span>,
+	:page = [ :size = <span class="s">"A4"</span>, :orientation = <span class="s">"portrait"</span>, :width = <span class="n">210</span>, :height = <span class="n">297</span>, :ml = <span class="n">15</span>, :mt = <span class="n">15</span>, :mr = <span class="n">15</span>, :mb = <span class="n">15</span> ],
+	:datasets = [ [ :name = <span class="s">"products"</span>, :fields = [ <span class="s">"name"</span>, <span class="s">"category"</span>, <span class="s">"price"</span> ] ] ],
+	:groups = [ [ :name = <span class="s">"category"</span>, :expr = <span class="s">"category"</span> ] ],
+	:bands = [
+		[ :type = <span class="s">"reportheader"</span>, :level = <span class="n">0</span>, :height = <span class="n">16</span>, :elements = [
+			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">2</span>, :w = <span class="n">180</span>, :h = <span class="n">10</span>, :text = <span class="s">"Price list - {#recordcount} products"</span>, :fontsize = <span class="n">18</span>, :bold = <span class="n">1</span> ]
+		] ],
+		[ :type = <span class="s">"columnheader"</span>, :level = <span class="n">0</span>, :height = <span class="n">7</span>, :elements = [
+			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">0</span>, :w = <span class="n">120</span>, :h = <span class="n">7</span>, :text = <span class="s">"Product"</span>, :bold = <span class="n">1</span>, :fill = <span class="s">"#37474f"</span>, :color = <span class="s">"#ffffff"</span> ],
+			[ :type = <span class="s">"text"</span>, :x = <span class="n">120</span>, :y = <span class="n">0</span>, :w = <span class="n">60</span>, :h = <span class="n">7</span>, :text = <span class="s">"Price"</span>, :bold = <span class="n">1</span>, :align = <span class="s">"right"</span>, :fill = <span class="s">"#37474f"</span>, :color = <span class="s">"#ffffff"</span> ]
+		] ],
+		[ :type = <span class="s">"groupheader"</span>, :level = <span class="n">1</span>, :height = <span class="n">7</span>, :elements = [
+			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">1</span>, :w = <span class="n">180</span>, :h = <span class="n">6</span>, :text = <span class="s">"{category}"</span>, :bold = <span class="n">1</span>, :fill = <span class="s">"#eceff1"</span> ]
+		] ],
+		[ :type = <span class="s">"detail"</span>, :level = <span class="n">0</span>, :height = <span class="n">6</span>, :elements = [
+			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">0</span>, :w = <span class="n">120</span>, :h = <span class="n">6</span>, :text = <span class="s">"{name}"</span> ],
+			[ :type = <span class="s">"text"</span>, :x = <span class="n">120</span>, :y = <span class="n">0</span>, :w = <span class="n">60</span>, :h = <span class="n">6</span>, :text = <span class="s">"{price}"</span>, :align = <span class="s">"right"</span>, :format = <span class="s">"#,##0.00"</span>,
+			  :rules = [ [ :when = <span class="s">"price &gt;= 100"</span>, :set = <span class="s">"color=#b71c1c; bold=1"</span> ] ] ]
+		] ],
+		[ :type = <span class="s">"groupfooter"</span>, :level = <span class="n">1</span>, :height = <span class="n">7</span>, :elements = [
+			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">1</span>, :w = <span class="n">120</span>, :h = <span class="n">6</span>, :text = <span class="s">"{count()} in {category}"</span>, :italic = <span class="n">1</span> ],
+			[ :type = <span class="s">"text"</span>, :x = <span class="n">120</span>, :y = <span class="n">1</span>, :w = <span class="n">60</span>, :h = <span class="n">6</span>, :text = <span class="s">"{sum(price)}"</span>, :align = <span class="s">"right"</span>, :bold = <span class="n">1</span>, :format = <span class="s">"#,##0.00"</span> ]
+		] ],
+		[ :type = <span class="s">"pagefooter"</span>, :level = <span class="n">0</span>, :height = <span class="n">8</span>, :elements = [
+			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">1</span>, :w = <span class="n">180</span>, :h = <span class="n">5</span>, :text = <span class="s">"Page {#page} of {#pages}"</span>, :align = <span class="s">"right"</span>, :fontsize = <span class="n">8</span> ]
+		] ]
+	]
+]
+
+aProducts = [
+	[ <span class="s">"Keyboard"</span>, <span class="s">"Accessories"</span>, <span class="n">25</span> ], [ <span class="s">"Mouse"</span>, <span class="s">"Accessories"</span>, <span class="n">14</span> ], [ <span class="s">"USB-C Dock"</span>, <span class="s">"Accessories"</span>, <span class="n">95</span> ],
+	[ <span class="s">"Monitor 24"</span>, <span class="s">"Displays"</span>, <span class="n">190</span> ], [ <span class="s">"Monitor 32"</span>, <span class="s">"Displays"</span>, <span class="n">340</span> ],
+	[ <span class="s">"Laptop 14"</span>, <span class="s">"Computers"</span>, <span class="n">1150</span> ], [ <span class="s">"Desktop Tower"</span>, <span class="s">"Computers"</span>, <span class="n">720</span> ]
+]
+
+<span class="k">new</span> <span class="t">qApp</span> {
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">""</span>)
+	oReport.<span class="f">setTemplate</span>(aReport)
+	oReport.<span class="f">setData</span>(<span class="s">"products"</span>, aProducts, [ <span class="s">"name"</span>, <span class="s">"category"</span>, <span class="s">"price"</span> ])
+	<span class="k">if</span> len(sysargv) &gt;= <span class="n">3</span> <span class="k">and</span> sysargv[<span class="n">3</span>] = <span class="s">"--pdf"</span> {
+		oReport.<span class="f">exportPDF</span>(<span class="s">"inline.pdf"</span>)
+		<span class="k">see</span> <span class="s">"inline.pdf created"</span> + nl
+	<span class="k">else</span>
+		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
+		exec()
+	}
+}</code></pre></div>
+<figure class="shot"><img src="img/shots/sample-inline_report.png" alt="The report of inline_report.ring" loading="lazy"><figcaption>samples/inline_report.ring</figcaption></figure>
+<p>Three ways to get a template without a file:</p>
+<div class="tablewrap"><table><thead><tr><th>Way</th><th>Use it when</th></tr></thead><tbody><tr><td>a list literal, as above</td><td>the report is small and belongs to the program</td></tr><tr><td><code>ReportTemplate</code> calls (<code>addBand</code>, <code>addElementTo</code>), then <code>setTemplate(oTpl.aData)</code></td><td>the report is built by a loop or from data (<a href="tutorial.html#in-code">Your first report</a>)</td></tr><tr><td><code>loadFromString(cText)</code></td><td>the text of a report file comes from somewhere else (a database, a web request). It is checked like a file (<a href="template-format.html#reading-is-checked">The .rrpt file</a>)</td></tr></tbody></table></div>
+<div class="callout note"><span class="t">Note</span><p><code>setTemplate</code> takes the list as it is and does not run the security check, because a list in your program is not a file. Text that comes from outside goes through <code>loadFromString</code>.</p></div>
 <h2 id="data">Data<a class="anchor" href="#data">#</a></h2>
 <div class="tablewrap"><table><thead><tr><th>Method</th><th>Does</th></tr></thead><tbody><tr><td><code>setData(cName, aRows, aColumns)</code></td><td>a data set from a 2D list or a list of hash tables (<a href="data.html">Data</a>)</td></tr><tr><td><code>setRecord(cName, aHash)</code></td><td>a data set of one record</td></tr><tr><td><code>setParam(cName, value)</code></td><td>a parameter, <code>{@name}</code> in the report</td></tr><tr><td><code>clearData()</code></td><td>removes all the data sets</td></tr><tr><td><code>findDataSet(cName)</code></td><td>the position of a data set, or 0</td></tr></tbody></table></div>
 <h2 id="pages">Pages<a class="anchor" href="#pages">#</a></h2>

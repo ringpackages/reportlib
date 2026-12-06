@@ -67,6 +67,15 @@ if fexists("html/img/shots/tmp_build1.png") {
 	rename("html/img/shots/tmp_build1.png", "html/img/shots/tutorial-build.png")
 }
 
+# The inline sample : a copy of the program that saves the page as a picture
+write("../samples/inline_shot_tmp.ring", substr(read("../samples/inline_report.ring"), 'oReport.exportPDF("inline.pdf")', 'oReport.exportImages("../docs/html/img/shots/tmp_inline", 90)'))
+system('cd ../samples  &&  "' + exefilename() + '" inline_shot_tmp.ring --pdf')
+remove("../samples/inline_shot_tmp.ring")
+if fexists("html/img/shots/tmp_inline1.png") {
+	if fexists("html/img/shots/sample-inline_report.png") { remove("html/img/shots/sample-inline_report.png") }
+	rename("html/img/shots/tmp_inline1.png", "html/img/shots/sample-inline_report.png")
+}
+
 # The designer window : each run opens the window, grabs it and closes it
 cDesigner = currentdir() + "/../reportdesigner.ring"
 aWindows = [

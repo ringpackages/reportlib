@@ -46,7 +46,7 @@ new qApp {
 }
 ```
 
-Other methods: `setRecord(name, hash)`, `loadFromString(text)`, `setTemplate(list)`, `setBaseDir(dir)`, `generate()` (returns page count), `pageCount()`, `drawPage(painter, n)`.
+Other methods: `setRecord(name, hash)`, `loadFromString(text)`, `setTemplate(list)` (a report written as a Ring list in the program, no .rrpt file : `samples/inline_report.ring`), `setBaseDir(dir)`, `generate()` (returns page count), `pageCount()`, `drawPage(painter, n)`.
 
 Nested lists work as child data sets: a detail band with `source` set to the field holding the list (see `samples/orders.rrpt`).
 
@@ -66,6 +66,7 @@ ring salesmatrix_report.ring      # two heat-map cross-tabs + donut chart
 ring gradebook_report.ring        # groups with own page numbers, conditional colors, progress bars
 ring stock_report.ring            # cover page, low-stock rules, showdetail parameter, closing cross-tab
 ring certificate_report.ring      # one landscape page per record, rich text, rotated seal, QR code
+ring inline_report.ring           # a report defined as a Ring list in the program (no .rrpt file)
 ring invoice_report.ring --pdf    # any of them: export to PDF instead of opening the preview
 ```
 
