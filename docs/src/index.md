@@ -16,24 +16,11 @@ A report is a Ring list: its page, data sets, groups, bands and the elements in 
 
 ### A report in the code, without the designer
 
-```ring
-aReport = [
-	:title = "Price list",
-	:dataset = "products",
-	:datasets = [ [ :name = "products", :fields = [ "name", "price" ] ] ],
-	:bands = [
-		[ :type = "detail", :level = 0, :height = 6, :elements = [
-			[ :type = "text", :x = 0, :y = 0, :w = 120, :h = 6, :text = "{name}" ],
-			[ :type = "text", :x = 120, :y = 0, :w = 60, :h = 6, :text = "{price}", :align = "right" ]
-		] ]
-	]
-]
+{{file:docs/examples/code_report.ring}}
 
-oReport = new Report
-oReport.setTemplate(aReport)                       # no .rrpt file, no designer
-oReport.setData("products", [ [ "Mouse", 14 ], [ "Keyboard", 25 ] ], [ "name", "price" ])
-oReport.preview()
-```
+The program opens the preview window:
+
+![The preview window of the report that is defined in the code](img/shots/code-preview.png "docs/examples/code_report.ring")
 
 The complete example, with groups, totals and page numbers, is `samples/inline_report.ring` ([A template without a file](api.html#a-template-without-a-file)).
 
