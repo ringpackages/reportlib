@@ -209,6 +209,118 @@ class DesignerDialogs from DesignerActions
 		nBand = 0
 		fillGroupsList()
 
+	# Conditional formatting : rules of the selected element
+	#--------------------------------------------------------------------------
+
+	func rulesDialog
+		if len(aSel) != 1 {
+			MsgInfo(C_APP_NAME, "Select one element first")
+			return
+		}
+		nRuleEl = aSel[1]
+		newDialog("Conditional Formatting", 560, 340)
+		oDlgList = new qListWidget(NULL)
+		fillRulesList()
+		oAdd = new qPushButton(NULL) {
+			setText("Add...")
+			setClickEvent(this.Method(:ruleAdd))
+		}
+		oEditBtn = new qPushButton(NULL) {
+			setText("Edit...")
+			setClickEvent(this.Method(:ruleEdit))
+		}
+		oRemove = new qPushButton(NULL) {
+			setText("Remove")
+			setClickEvent(this.Method(:ruleRemove))
+		}
+		oUp = new qPushButton(NULL) {
+			setText("Move up")
+			setClickEvent(this.Method(:ruleUp))
+		}
+		oClose = new qPushButton(NULL) {
+			setText("Close")
+			setClickEvent(this.Method(:dialogOK))
+		}
+		oSide = new qVBoxLayout() {
+			addWidget(oAdd)
+			addWidget(oEditBtn)
+			addWidget(oRemove)
+			addWidget(oUp)
+			addStretch(1)
+			addWidget(oClose)
+		}
+		oHelp = new qLabel(NULL) {
+			setText("Rules are tested in order, the first true condition formats the element. " +
+				"Condition : an expression such as  balance < 0  or  status = 'Late'. " +
+				"Style : property=value pairs separated by ;  for example  color=#c62828; bold=1; fill=#ffebee")
+			setWordWrap(true)
+			setStyleSheet("color: #607d8b;")
+		}
+		oMain = new qHBoxLayout() {
+			addWidget(this.oDlgList)
+			addLayout(oSide)
+		}
+		oLayout = new qVBoxLayout() {
+			addLayout(oMain)
+			addWidget(oHelp)
+		}
+		oDlg.setLayout(oLayout)
+		oDlg.exec()
+		refreshAll()
+
+	func elementRules
+		aRules = oTpl.elementProp(nRuleEl, "rules")
+		if not islist(aRules) { return [] }
+		return aRules
+
+	func fillRulesList
+		oDlgList.clear()
+		for aRule in elementRules() {
+			oDlgList.addItem("if  " + rptGet(aRule, "when", "") + "   ->   " + rptGet(aRule, "set", ""))
+		}
+
+	func storeRules aRules
+		pushUndo()
+		oTpl.setElementProp(nRuleEl, "rules", aRules)
+		fillRulesList()
+
+	func ruleAdd
+		cWhen = InputBox("New rule", "Condition (expression, e.g. balance < 0):")
+		if isnull(cWhen) or trim(cWhen) = "" { return }
+		cSet = InputBox("New rule", "Style (property=value; ...) e.g. color=#c62828; bold=1; fill=#ffebee")
+		if isnull(cSet) or trim(cSet) = "" { return }
+		aRules = elementRules()
+		aRules + [ [ "when", trim(cWhen) ], [ "set", trim(cSet) ] ]
+		storeRules(aRules)
+
+	func ruleEdit
+		nRow = oDlgList.currentRow() + 1
+		if nRow < 1 { return }
+		aRules = elementRules()
+		cWhen = InputBox("Edit rule", "Condition (current : " + rptGet(aRules[nRow], "when", "") + "):")
+		if isnull(cWhen) or trim(cWhen) = "" { return }
+		cSet = InputBox("Edit rule", "Style (current : " + rptGet(aRules[nRow], "set", "") + "):")
+		if isnull(cSet) or trim(cSet) = "" { return }
+		aRules[nRow] = [ [ "when", trim(cWhen) ], [ "set", trim(cSet) ] ]
+		storeRules(aRules)
+
+	func ruleRemove
+		nRow = oDlgList.currentRow() + 1
+		if nRow < 1 { return }
+		aRules = elementRules()
+		del(aRules, nRow)
+		storeRules(aRules)
+
+	func ruleUp
+		nRow = oDlgList.currentRow() + 1
+		if nRow < 2 { return }
+		aRules = elementRules()
+		aTemp = aRules[nRow]
+		aRules[nRow] = aRules[nRow - 1]
+		aRules[nRow - 1] = aTemp
+		storeRules(aRules)
+		oDlgList.setCurrentRow(nRow - 2)
+
 	# Data sets and parameters
 	#--------------------------------------------------------------------------
 
@@ -344,6 +456,7 @@ class DesignerDialogs from DesignerActions
 		if aHit[1] = 2 {
 			if not isSelected(aHit[2]) { selectOnly(aHit[2]) refreshProperties() refreshOverlay() }
 			oMenu.addAction(contextAction("Edit content...", this.Method(:editElementContent)))
+			oMenu.addAction(contextAction("Conditional formatting...", this.Method(:rulesDialog)))
 			oMenu.addSeparator()
 			oMenu.addAction(contextAction("Cut", this.Method(:cutAction)))
 			oMenu.addAction(contextAction("Copy", this.Method(:copyAction)))

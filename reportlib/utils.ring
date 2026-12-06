@@ -306,3 +306,23 @@ func rptAlpha nValue
 		nValue = floor((nValue - 1) / 26)
 	}
 	return cOut
+
+func rptParseStyle cSet
+	# "color=#c62828; bold=1; fill=#ffebee" -> [ [ "color", "#c62828" ], [ "bold", 1 ], ... ]
+	aOut = []
+	for cPart in rptSplit(cSet, ";") {
+		nEq = substr(cPart, "=")
+		if nEq < 2 { loop }
+		cKey = lower(trim(left(cPart, nEq - 1)))
+		cVal = trim(substr(cPart, nEq + 1))
+		if cKey = "" { loop }
+		lNum = ( cVal != "" and cVal != "-" and cVal != "." )
+		for i = 1 to len(cVal) {
+			if not find([ "0","1","2","3","4","5","6","7","8","9","." ], substr(cVal, i, 1)) and not ( i = 1 and substr(cVal, 1, 1) = "-" ) {
+				lNum = false
+				exit
+			}
+		}
+		if lNum { aOut + [ cKey, 0 + cVal ] else aOut + [ cKey, cVal ] }
+	}
+	return aOut

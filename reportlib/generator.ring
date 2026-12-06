@@ -263,6 +263,20 @@ class ReportGenerator
 		if trim(aDef[:visible]) != "" and not lDesignMode {
 			aDef[:vis] = oParser.parse(aDef[:visible], nScope, nLevel)
 		}
+		# Conditional formatting : every rule is compiled as a variant of the element
+		aDef[:rulesel] = []
+		aRules = rptGet(aEl, "rules", [])
+		if islist(aRules) and not lDesignMode {
+			for aRule in aRules {
+				cWhen = trim(rptGet(aRule, "when", ""))
+				cSet = rptGet(aRule, "set", "")
+				if cWhen = "" or cSet = "" { loop }
+				aOver = rptParseStyle(cSet)
+				aOver + [ "rules", [] ]
+				nVariant = compileElement(rptMergeLists(aEl, aOver), nScope, nLevel)
+				aDef[:rulesel] + [ oParser.parse(cWhen, nScope, nLevel), nVariant ]
+			}
+		}
 		switch cType {
 			case C_EL_TEXT
 				aDef[:parts] = compileParts(aDef[:text], nScope, nLevel)
@@ -808,6 +822,14 @@ class ReportGenerator
 		if len(aElDefs[nEl][:vis]) > 0 {
 			if not rptBool(rptEval(aElDefs[nEl][:vis], oCtx)) { return [] }
 		}
+		# The first matching formatting rule replaces the element by its variant
+		for aRuleSel in aElDefs[nEl][:rulesel] {
+			if rptBool(rptEval(aRuleSel[1], oCtx)) {
+				nEl = aRuleSel[2]
+				exit
+			}
+		}
+		cType = aElDefs[nEl][:type]
 		nX = aElDefs[nEl][:ux]
 		nYpos = aElDefs[nEl][:uy]
 		nW = aElDefs[nEl][:uw]

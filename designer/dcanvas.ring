@@ -37,6 +37,7 @@ class DesignerCanvas from DesignerState
 	nHandle      = 0
 	nRotAngle    = 0
 	nDragBand    = 0
+	nRuleEl      = 0
 	lDragMoved   = false
 	nOrigHeight  = 0
 	cStatusText  = ""

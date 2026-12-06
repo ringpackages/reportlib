@@ -77,6 +77,15 @@ Select one element: a round **rotate handle** with a stem appears above it (it f
 * a rotated element shows a grey outline of its turned box next to the normal selection box
 * you can also type the angle in the `rotate` property
 
+### Conditional formatting
+
+Each element can have `rules`: the first rule whose condition is true formats the element. In the designer select an element and use **Report > Conditional Formatting...** (or right click > Conditional formatting...).
+
+* condition : any expression, for example `salary >= 5000`, `status = 'Late'`, `#row % 2 = 0` (zebra rows)
+* style : `property=value` pairs separated by `;`, any element property works, for example `color=#c62828; bold=1; fill=#ffebee; text=LATE {name}`
+* file format : `"rules": [ { "when": "salary < 3000", "set": "color=#b71c1c; fill=#ffebee" } ]`
+* the employees sample highlights high and low salaries; tests : `tests/test_rules.ring`
+
 ## Charts
 
 A **Chart** element draws `bar`, `hbar`, `line`, `area`, `pie` or `donut` charts from any data set (or a nested list):

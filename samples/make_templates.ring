@@ -34,7 +34,11 @@ func makeSales
 	oTpl.addElementTo(nDetail, C_EL_TEXT, [[:x,0],[:y,0],[:w,60],[:h,6],[:text,"{name}"]])
 	oTpl.addElementTo(nDetail, C_EL_TEXT, [[:x,60],[:y,0],[:w,45],[:h,6],[:text,"{department}"]])
 	oTpl.addElementTo(nDetail, C_EL_TEXT, [[:x,105],[:y,0],[:w,20],[:h,6],[:text,"{age}"],[:align,"right"]])
-	oTpl.addElementTo(nDetail, C_EL_TEXT, [[:x,125],[:y,0],[:w,45],[:h,6],[:text,"{salary}"],[:format,"#,##0.00"],[:align,"right"]])
+	oTpl.addElementTo(nDetail, C_EL_TEXT, [[:x,125],[:y,0],[:w,45],[:h,6],[:text,"{salary}"],[:format,"#,##0.00"],[:align,"right"],
+		[:rules, [
+			[ [ "when", "salary >= 5000" ], [ "set", "color=#1b5e20; bold=1; fill=#e8f5e9" ] ],
+			[ [ "when", "salary < 3000" ], [ "set", "color=#b71c1c; fill=#ffebee" ] ]
+		] ] ])
 	nGF = oTpl.findBand(C_BAND_GROUPFOOTER, 1)
 	oTpl.addElementTo(nGF, C_EL_LINE, [[:x,60],[:y,0],[:w,110],[:h,0]])
 	oTpl.addElementTo(nGF, C_EL_TEXT, [[:x,0],[:y,1],[:w,125],[:h,6],[:text,"{city} : {count()} employees, average age {round(avg(age),1)}"],[:italic,1]])

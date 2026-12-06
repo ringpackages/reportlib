@@ -13,7 +13,8 @@
 		"ml": 15,
 		"mt": 15,
 		"mr": 15,
-		"mb": 15
+		"mb": 15,
+		"startpage": 1
 	},
 	"datasets": [
 		{
@@ -32,7 +33,8 @@
 		{
 			"name": "city",
 			"expr": "city",
-			"newpage": 0
+			"newpage": 0,
+			"restart": 0
 		}
 	],
 	"bands": [
@@ -211,7 +213,17 @@
 					"h": 6,
 					"text": "{salary}",
 					"format": "#,##0.00",
-					"align": "right"
+					"align": "right",
+					"rules": [
+						{
+							"when": "salary >= 5000",
+							"set": "color=#1b5e20; bold=1; fill=#e8f5e9"
+						},
+						{
+							"when": "salary < 3000",
+							"set": "color=#b71c1c; fill=#ffebee"
+						}
+					]
 				}
 			]
 		},

@@ -167,6 +167,7 @@ class ReportDesignerController from DesignerDialogs
 		addMenuAction(oRep, "Report Properties", "settings", "", this.Method(:reportProperties))
 		addMenuAction(oRep, "Data Sets and Parameters...", "data", "", this.Method(:dataDialog))
 		addMenuAction(oRep, "Groups...", "groups", "", this.Method(:groupsDialog))
+		addMenuAction(oRep, "Conditional Formatting...", "", "", this.Method(:rulesDialog))
 		addMenuAction(oRep, "Quick Report...", "bands", "", this.Method(:quickReportDialog))
 		oRep.addSeparator()
 		oAdd = oRep.addMenu("Add Band")

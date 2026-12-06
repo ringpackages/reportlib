@@ -14,7 +14,7 @@
 func rptElementDefaults cType
 	aCommon = [
 		[ :x, 0 ], [ :y, 0 ], [ :w, 30 ], [ :h, 6 ],
-		[ :name, "" ], [ :visible, "" ], [ :stretch, 0 ], [ :rotate, 0 ]
+		[ :name, "" ], [ :visible, "" ], [ :stretch, 0 ], [ :rotate, 0 ], [ :rules, [] ]
 	]
 	switch cType {
 		case C_EL_TEXT
