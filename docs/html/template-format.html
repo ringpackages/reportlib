@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The .rrpt file · Report Designer</title>
+<title>The .rrpt file · ReportLib</title>
 <meta name="description" content="A report template is a Ring list in a text file, like the forms of the Ring Form Designer; sizes are in millimeters.">
 <link rel="stylesheet" href="assets/style.css">
 <script>window.SITE_ROOT="";</script>
@@ -13,7 +13,7 @@
 <body>
 <header class="topbar">
 	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
-	<a class="brand" href="index.html"><span class="logo">R</span>Report Designer<small>for Ring</small></a>
+	<a class="brand" href="index.html"><span class="logo">R</span>ReportLib<small>for Ring</small></a>
 	<span class="spacer"></span>
 	<div class="search">
 		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
@@ -452,7 +452,7 @@ aReport = [
 <h2 id="building-a-template-in-code">Building a template in code<a class="anchor" href="#building-a-template-in-code">#</a></h2>
 <p><code>ReportTemplate</code> is the class that the designer edits. A template that needs a lot of similar elements is easier to write as a program: the sample generators use <code>addBand</code>, <code>addElementTo</code>, <code>addGroup</code> and <code>saveFile</code>. Bands are kept sorted, so a band index can change when another band is added: look the band up again with <code>findBand(type, level)</code> after the bands are added.</p>
 <div class="pager"><a href="api.html"><small>Previous</small>The Report class</a><a class="next" href="testing.html"><small>Next</small>Tests and architecture</a></div>
-<footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+<footer class="site">ReportLib - a report engine and a visual designer for Ring. Outputs and pictures on these pages come from the real programs.</footer>
 </article>
 <aside class="toc" id="toc"></aside>
 </main>

@@ -7,11 +7,11 @@
 #     ringdoc pdf
 
 aDocProject = [
-	:name = "Report Designer",
+	:name = "ReportLib",
 	:tagline = "for Ring",
 	:logo = "R",
 	:description = "A visual report designer and a report engine for Ring, built with RingQt",
-	:footer = "Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.",
+	:footer = "ReportLib - a report engine and a visual designer for Ring. Outputs and pictures on these pages come from the real programs.",
 	:source = "src",
 	:output = "html",
 	:root = "..",

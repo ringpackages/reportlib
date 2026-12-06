@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Expressions · Report Designer</title>
+<title>Expressions · ReportLib</title>
 <meta name="description" content="What goes between braces in a text element, in a filter, in a rule or in a property.">
 <link rel="stylesheet" href="assets/style.css">
 <script>window.SITE_ROOT="";</script>
@@ -13,7 +13,7 @@
 <body>
 <header class="topbar">
 	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
-	<a class="brand" href="index.html"><span class="logo">R</span>Report Designer<small>for Ring</small></a>
+	<a class="brand" href="index.html"><span class="logo">R</span>ReportLib<small>for Ring</small></a>
 	<span class="spacer"></span>
 	<div class="search">
 		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
@@ -83,7 +83,7 @@
 <ul><li><code>{#page}</code> and <code>{#pages}</code>: the displayed number and the total. <strong>Report Properties &gt; First page number</strong> sets where numbering starts (default 1); the total follows it (a start of 5 with 3 pages shows 5..7).</li><li><strong>Restart page numbers</strong> (the group dialog): every group starts on a new page and numbers from the start again, so <code>Page {#page} of {#pages}</code> counts inside the group.</li><li><code>{#sheet}</code> and <code>{#sheets}</code> count the physical pages and never restart.</li><li>Number styles: <code>{roman(#page)}</code> (IV), <code>{romanlower(#page)}</code> (iv), <code>{alpha(#page)}</code> (D). Example: <code>Page {#page} of {#pages}  -  {roman(#sheet)}</code>.</li><li>To hide a page header on the first page, give the band or the element the <code>visible</code> expression <code>#page &gt; 1</code>.</li></ul>
 <div class="callout tip"><span class="t">Tip</span><p>A cover page that should not be counted: put it in a report header with <strong>Page break after</strong>, and set <strong>First page number</strong> to 0.</p></div>
 <div class="pager"><a href="elements.html"><small>Previous</small>Elements</a><a class="next" href="layout.html"><small>Next</small>Bands, groups and pages</a></div>
-<footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+<footer class="site">ReportLib - a report engine and a visual designer for Ring. Outputs and pictures on these pages come from the real programs.</footer>
 </article>
 <aside class="toc" id="toc"></aside>
 </main>
