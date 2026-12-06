@@ -2,9 +2,10 @@
 
 A visual report designer and report engine for the [Ring](https://ring-lang.github.io) language, built with RingQt.
 
-* **Designer** - band based visual editor (`reportdesigner.ring`)
+* **Designer** - band based visual editor (`reportdesigner.ring`), optional: it draws the report and saves it as a `.rrpt` file
 * **Engine** - `reportlib/`, a library any Ring app can use to preview, print or export reports
 * **Data** - plain Ring lists: 2D lists, lists of hash tables (lists of `[key,value]` pairs), nested lists for master/detail
+* **Report** - a Ring list (page, data sets, groups, bands, elements). It can be written inline in your code and given to `Report.setTemplate()`, or kept in a `.rrpt` file (the same list as text), so the visual designer and the report files are optional (`samples/inline_report.ring`)
 
 ## Documentation
 

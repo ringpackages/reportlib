@@ -1,18 +1,53 @@
 ---
 title: Overview
-lead: A band based report designer and a report engine for Ring. Design visually, then preview, print or export from any Ring app.
+lead: A report engine for Ring, with an optional visual designer. A report is a Ring list: write it in your code or draw it, then preview, print or export it.
 ---
 
 ## Introduction
 
-Ring Report Designer has two parts that share one file format (`.rrpt`, a Ring list):
+A report is a Ring list: its page, data sets, groups, bands and the elements in the bands. The list can be written **inside your Ring code**, or kept in a report file (`.rrpt`, the same list in a text file), or drawn in the visual designer, which saves that file. The three are the same thing, so **the visual designer and the report files are optional**: a program can define its reports in code and use only the engine.
 
 | Part | What it is |
 |---|---|
-| **The designer** | `reportdesigner.ring`, a RingQt window with bands, a canvas, a property grid, a data tree and undo/redo |
-| **The engine** | `reportlib/`, a library: your app loads a template, gives it Ring lists, and previews, prints or exports the result |
+| **The engine** | `reportlib/`, a library: your app gives it a report (a list in the code, or a file) and Ring lists as data, and it previews, prints or exports the result. This is all that a program needs |
+| **The designer** | `reportdesigner.ring`, a RingQt window with bands, a canvas, a property grid, a data tree and undo/redo. Use it when you prefer to draw the report; it writes the `.rrpt` file |
 
 ![The designer with the gradebook sample](img/shots/designer-gradebook.png "reportdesigner.ring samples/gradebook.rrpt")
+
+### A report in the code, without the designer
+
+```ring
+aReport = [
+	:title = "Price list",
+	:dataset = "products",
+	:datasets = [ [ :name = "products", :fields = [ "name", "price" ] ] ],
+	:bands = [
+		[ :type = "detail", :level = 0, :height = 6, :elements = [
+			[ :type = "text", :x = 0, :y = 0, :w = 120, :h = 6, :text = "{name}" ],
+			[ :type = "text", :x = 120, :y = 0, :w = 60, :h = 6, :text = "{price}", :align = "right" ]
+		] ]
+	]
+]
+
+oReport = new Report("")
+oReport.setTemplate(aReport)                       # no .rrpt file, no designer
+oReport.setData("products", [ [ "Mouse", 14 ], [ "Keyboard", 25 ] ], [ "name", "price" ])
+oReport.preview()
+```
+
+The complete example, with groups, totals and page numbers, is `samples/inline_report.ring` ([A template without a file](api.html#a-template-without-a-file)).
+
+The list is the same one that the designer saves, so the two ways mix. To keep a report that you wrote in code as a file that the designer can open:
+
+```ring
+oTpl = new ReportTemplate()
+oTpl.aData = aReport
+oTpl.normalize()                 # fills in what the list leaves out
+oTpl.saveFile("pricelist.rrpt")
+```
+
+And a report that you drew in the designer can be loaded with `new Report("pricelist.rrpt")`, or the text of the file can be pasted into your program: it is already `aReport = [ ... ]`.
+
 
 ## What a report can do
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Overview · Report Designer</title>
-<meta name="description" content="A band based report designer and a report engine for Ring. Design visually, then preview, print or export from any Ring app.">
+<meta name="description" content="A report engine for Ring, with an optional visual designer. A report is a Ring list: write it in your code or draw it, then preview, print or export it.">
 <link rel="stylesheet" href="assets/style.css">
 <script>window.SITE_ROOT="";</script>
 <script src="assets/search-index.js"></script>
@@ -48,9 +48,33 @@
 <article>
 
 <h2 id="introduction">Introduction<a class="anchor" href="#introduction">#</a></h2>
-<p>Ring Report Designer has two parts that share one file format (<code>.rrpt</code>, a Ring list):</p>
-<div class="tablewrap"><table><thead><tr><th>Part</th><th>What it is</th></tr></thead><tbody><tr><td><strong>The designer</strong></td><td><code>reportdesigner.ring</code>, a RingQt window with bands, a canvas, a property grid, a data tree and undo/redo</td></tr><tr><td><strong>The engine</strong></td><td><code>reportlib/</code>, a library: your app loads a template, gives it Ring lists, and previews, prints or exports the result</td></tr></tbody></table></div>
+<p>A report is a Ring list: its page, data sets, groups, bands and the elements in the bands. The list can be written <strong>inside your Ring code</strong>, or kept in a report file (<code>.rrpt</code>, the same list in a text file), or drawn in the visual designer, which saves that file. The three are the same thing, so <strong>the visual designer and the report files are optional</strong>: a program can define its reports in code and use only the engine.</p>
+<div class="tablewrap"><table><thead><tr><th>Part</th><th>What it is</th></tr></thead><tbody><tr><td><strong>The engine</strong></td><td><code>reportlib/</code>, a library: your app gives it a report (a list in the code, or a file) and Ring lists as data, and it previews, prints or exports the result. This is all that a program needs</td></tr><tr><td><strong>The designer</strong></td><td><code>reportdesigner.ring</code>, a RingQt window with bands, a canvas, a property grid, a data tree and undo/redo. Use it when you prefer to draw the report; it writes the <code>.rrpt</code> file</td></tr></tbody></table></div>
 <figure class="shot"><img src="img/shots/designer-gradebook.png" alt="The designer with the gradebook sample" loading="lazy"><figcaption>reportdesigner.ring samples/gradebook.rrpt</figcaption></figure>
+<h3 id="a-report-in-the-code-without-the-designer">A report in the code, without the designer<a class="anchor" href="#a-report-in-the-code-without-the-designer">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>aReport = [
+	:title = <span class="s">"Price list"</span>,
+	:dataset = <span class="s">"products"</span>,
+	:datasets = [ [ :name = <span class="s">"products"</span>, :fields = [ <span class="s">"name"</span>, <span class="s">"price"</span> ] ] ],
+	:bands = [
+		[ :type = <span class="s">"detail"</span>, :level = <span class="n">0</span>, :height = <span class="n">6</span>, :elements = [
+			[ :type = <span class="s">"text"</span>, :x = <span class="n">0</span>, :y = <span class="n">0</span>, :w = <span class="n">120</span>, :h = <span class="n">6</span>, :text = <span class="s">"{name}"</span> ],
+			[ :type = <span class="s">"text"</span>, :x = <span class="n">120</span>, :y = <span class="n">0</span>, :w = <span class="n">60</span>, :h = <span class="n">6</span>, :text = <span class="s">"{price}"</span>, :align = <span class="s">"right"</span> ]
+		] ]
+	]
+]
+
+oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">""</span>)
+oReport.<span class="f">setTemplate</span>(aReport)                       <span class="c"># no .rrpt file, no designer</span>
+oReport.<span class="f">setData</span>(<span class="s">"products"</span>, [ [ <span class="s">"Mouse"</span>, <span class="n">14</span> ], [ <span class="s">"Keyboard"</span>, <span class="n">25</span> ] ], [ <span class="s">"name"</span>, <span class="s">"price"</span> ])
+oReport.<span class="f">preview</span>()</code></pre></div>
+<p>The complete example, with groups, totals and page numbers, is <code>samples/inline_report.ring</code> (<a href="api.html#a-template-without-a-file">A template without a file</a>).</p>
+<p>The list is the same one that the designer saves, so the two ways mix. To keep a report that you wrote in code as a file that the designer can open:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oTpl = <span class="k">new</span> <span class="t">ReportTemplate</span>()
+oTpl.aData = aReport
+oTpl.<span class="f">normalize</span>()                 <span class="c"># fills in what the list leaves out</span>
+oTpl.<span class="f">saveFile</span>(<span class="s">"pricelist.rrpt"</span>)</code></pre></div>
+<p>And a report that you drew in the designer can be loaded with <code>new Report("pricelist.rrpt")</code>, or the text of the file can be pasted into your program: it is already <code>aReport = [ ... ]</code>.</p>
 <h2 id="what-a-report-can-do">What a report can do<a class="anchor" href="#what-a-report-can-do">#</a></h2>
 <ul><li><strong>Data from plain Ring lists</strong>: 2D lists, lists of hash tables, nested lists for master/detail (<a href="data.html">Data</a>).</li><li><strong>Eight element types</strong>: text, line, shape, image, barcode and QR code, chart, cross-tab, sub-report (<a href="elements.html">Elements</a>).</li><li><strong>Expressions</strong> in <code>{braces}</code> with fields, parameters, system variables, aggregates and functions (<a href="expressions.html">Expressions</a>).</li><li><strong>Bands and groups</strong> with page numbering, page-break controls, repeated headers and keep-together (<a href="layout.html">Bands, groups and pages</a>).</li><li><strong>Conditional formatting</strong>, rich text and rotation of every element (<a href="formatting.html">Formatting</a>).</li><li><strong>Pivot tables and sub-reports</strong> (<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>).</li><li><strong>Output</strong>: preview window, printer, PDF, PNG pages, HTML and CSV (<a href="export.html">Export</a>).</li></ul>
 <h2 id="a-report-from-a-ring-app">A report from a Ring app<a class="anchor" href="#a-report-from-a-ring-app">#</a></h2>
