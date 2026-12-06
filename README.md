@@ -52,6 +52,10 @@ ring showcase.ring invoice          # branded invoice: banner, logo, cards, barc
 ring showcase.ring catalog          # landscape catalog: KPI tiles, product images, data bars, groups
 ring showcase.ring directory        # staff cards: circular avatars, department badges, salary bars
 ring showcase.ring dashboard        # KPI tiles + bar, stacked bar, area, donut, pie and hbar charts
+ring showcase.ring salesmatrix     # two heat-map cross-tabs + donut chart
+ring showcase.ring gradebook       # groups with own page numbers, conditional colors, progress bars
+ring showcase.ring stock           # cover page, low-stock rules, showdetail parameter, closing cross-tab
+ring showcase.ring certificate     # one landscape page per record, rich text, rotated seal, QR code
 ring showcase.ring invoice --pdf    # export to PDF instead of opening the preview
 ```
 

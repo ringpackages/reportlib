@@ -71,3 +71,47 @@ func sampleSales
 		}
 	}
 	return aRows
+
+func sampleGrades
+	# 3 classes x 34 students : class, student, math, science, english, history
+	aFirst = [ "Adam", "Bella", "Carlos", "Dina", "Emil", "Farah", "Gabriel", "Hana", "Ibrahim", "Jasmin", "Karim", "Laila",
+		   "Mazen", "Nour", "Omar", "Perla", "Qais", "Rana", "Sami", "Tala", "Usama", "Vera", "Wael", "Xena", "Yara", "Ziad" ]
+	aLast = [ "Haddad", "Mansour", "Saleh", "Nasser", "Farouk", "Khoury", "Barakat", "Aziz", "Darwish", "Hakim", "Issa", "Jaber" ]
+	aRows = []
+	for c = 1 to 3 {
+		for s = 1 to 34 {
+			nSeed = c * 131 + s * 17
+			aRows + [ [:class, "Class " + char(64 + c) + (c + 6)],
+				  [:student, aFirst[(s * 3 + c) % len(aFirst) + 1] + " " + aLast[(s * 5 + c * 2) % len(aLast) + 1]],
+				  [:math, 35 + (nSeed * 7) % 66], [:science, 40 + (nSeed * 11) % 61],
+				  [:english, 38 + (nSeed * 13) % 63], [:history, 42 + (nSeed * 5) % 59] ]
+		}
+	}
+	return aRows
+
+func sampleStock
+	# warehouse, category, item, qty, minqty, price
+	aWare = [ "Cairo Central", "Alexandria Port", "Aswan South" ]
+	aItems = [ [ "Laptop 14", "Computers", 1150 ], [ "Desktop Tower", "Computers", 720 ], [ "Monitor 24", "Displays", 190 ],
+		   [ "Monitor 32", "Displays", 340 ], [ "Keyboard", "Accessories", 25 ], [ "Mouse", "Accessories", 14 ],
+		   [ "USB-C Dock", "Accessories", 95 ], [ "Router", "Network", 70 ], [ "Switch 24p", "Network", 210 ],
+		   [ "Label Printer", "Printers", 260 ], [ "Laser Printer", "Printers", 330 ], [ "Webcam", "Accessories", 45 ] ]
+	aRows = []
+	for w = 1 to len(aWare) {
+		for i = 1 to len(aItems) {
+			nSeed = w * 53 + i * 29
+			nMin = 8 + (nSeed % 12)
+			nQty = (nSeed * 7) % 60
+			if (nSeed % 11) = 0 { nQty = 0 }
+			aRows + [ [:warehouse, aWare[w]], [:category, aItems[i][2]], [:item, aItems[i][1]],
+				  [:qty, nQty], [:minqty, nMin], [:price, aItems[i][3]] ]
+		}
+	}
+	return aRows
+
+func sampleAwards
+	return [
+		[ [:name, "Layla Mahmoud"], [:course, "Advanced Ring Programming"], [:grade, "A+"], [:date, "12 March 2026"], [:id, "CERT-2026-0001"] ],
+		[ [:name, "Youssef Farouk"], [:course, "RingQt Desktop Applications"], [:grade, "A"], [:date, "12 March 2026"], [:id, "CERT-2026-0002"] ],
+		[ [:name, "Salma Nabil"], [:course, "Report Design Masterclass"], [:grade, "A-"], [:date, "14 March 2026"], [:id, "CERT-2026-0003"] ]
+	]

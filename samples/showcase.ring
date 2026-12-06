@@ -1,6 +1,6 @@
 # Advanced showcase : invoice, product catalog and staff directory
 # Run from this folder :
-#	ring showcase.ring [invoice | catalog | directory | dashboard] [--pdf]
+#	ring showcase.ring [invoice | catalog | directory | dashboard | salesmatrix | gradebook | stock | certificate] [--pdf]
 load "guilib.ring"
 load "../reportlib/reportlib.ring"
 load "sampledata.ring"
@@ -11,8 +11,8 @@ for i = 3 to len(sysargv) {
 	if sysargv[i] = "--pdf" { lPDF = true else cWhich = sysargv[i] }
 }
 
-if not find([ "invoice", "catalog", "directory", "dashboard" ], cWhich) {
-	see "Unknown report : " + cWhich + nl + "Use : ring showcase.ring [invoice | catalog | directory | dashboard] [--pdf]" + nl
+if not find([ "invoice", "catalog", "directory", "dashboard", "salesmatrix", "gradebook", "stock", "certificate" ], cWhich) {
+	see "Unknown report : " + cWhich + nl + "Use : ring showcase.ring [invoice | catalog | directory | dashboard | salesmatrix | gradebook | stock | certificate] [--pdf]" + nl
 	bye
 }
 
@@ -27,6 +27,14 @@ new qApp {
 			oReport.setData("staff", sampleStaff(), [])
 		case "dashboard"
 			oReport.setData("sales", sampleSales(), [])
+		case "salesmatrix"
+			oReport.setData("sales", sampleSales(), [])
+		case "gradebook"
+			oReport.setData("grades", sampleGrades(), [])
+		case "stock"
+			oReport.setData("stock", sampleStock(), [])
+		case "certificate"
+			oReport.setData("awards", sampleAwards(), [])
 		else
 			see "Unknown report : " + cWhich + nl
 			return

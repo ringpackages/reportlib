@@ -1,0 +1,643 @@
+{
+	"version": 1,
+	"title": "Inventory Report",
+	"dataset": "stock",
+	"filter": "",
+	"sort": "",
+	"sampledata": "",
+	"page": {
+		"size": "A4",
+		"orientation": "portrait",
+		"width": 210,
+		"height": 297,
+		"ml": 12,
+		"mt": 12,
+		"mr": 12,
+		"mb": 12,
+		"startpage": 0
+	},
+	"datasets": [
+		{
+			"name": "stock",
+			"fields": [
+				"warehouse",
+				"category",
+				"item",
+				"qty",
+				"minqty",
+				"price"
+			]
+		}
+	],
+	"params": [
+		{
+			"name": "showdetail",
+			"default": "1",
+			"description": ""
+		},
+		{
+			"name": "company",
+			"default": "Ring Systems Ltd",
+			"description": ""
+		}
+	],
+	"groups": [
+		{
+			"name": "warehouse",
+			"expr": "warehouse",
+			"newpage": 0,
+			"restart": 0,
+			"keep": 1,
+			"minrows": 1,
+			"desc": 0,
+			"repeat": 1,
+			"summary": 0
+		}
+	],
+	"bands": [
+		{
+			"type": "reportheader",
+			"level": 0,
+			"height": 255,
+			"visible": "",
+			"newpage": 0,
+			"breakafter": 1,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 1,
+					"type": "image",
+					"x": 0,
+					"y": 0,
+					"w": 186,
+					"h": 90,
+					"source": "images/banner.png",
+					"fit": "cover",
+					"radius": 3,
+					"clip": "rounded"
+				},
+				{
+					"id": 2,
+					"type": "shape",
+					"x": 0,
+					"y": 60,
+					"w": 186,
+					"h": 30,
+					"fill": "#000000",
+					"fill2": "#102a43",
+					"gradient": "vertical",
+					"opacity": 70,
+					"bordercolor": ""
+				},
+				{
+					"id": 3,
+					"type": "text",
+					"x": 8,
+					"y": 66,
+					"w": 170,
+					"h": 16,
+					"text": "Inventory Report",
+					"fontsize": 34,
+					"bold": 1,
+					"color": "#ffffff",
+					"fontname": "Georgia"
+				},
+				{
+					"id": 4,
+					"type": "text",
+					"x": 0,
+					"y": 100,
+					"w": 186,
+					"h": 40,
+					"text": "Stock position of <b>{#recordcount}</b> items in three warehouses, prepared for <font color=\"#0d47a1\"><b>{@company}</b></font>.<br><br>Items under their <font color=\"#b71c1c\"><b>minimum quantity</b></font> are highlighted, <font color=\"#b71c1c\"><b>out of stock</b></font> items are shown on a red background. Print the report with <i>showdetail = 0</i> to get the warehouse totals only.",
+					"fontsize": 12,
+					"rich": 1,
+					"color": "#334e68",
+					"valign": "top"
+				},
+				{
+					"id": 5,
+					"type": "text",
+					"x": 0,
+					"y": 150,
+					"w": 90,
+					"h": 22,
+					"text": "{sum(qty * price)}",
+					"fontsize": 28,
+					"bold": 1,
+					"color": "#0d47a1",
+					"format": "$ #,##0"
+				},
+				{
+					"id": 6,
+					"type": "text",
+					"x": 0,
+					"y": 166,
+					"w": 90,
+					"h": 6,
+					"text": "total stock value",
+					"fontsize": 10,
+					"color": "#607d8b"
+				},
+				{
+					"id": 7,
+					"type": "text",
+					"x": 95,
+					"y": 150,
+					"w": 90,
+					"h": 22,
+					"text": "{sum(iif(qty < minqty, 1, 0))}",
+					"fontsize": 28,
+					"bold": 1,
+					"color": "#c62828",
+					"align": "right"
+				},
+				{
+					"id": 8,
+					"type": "text",
+					"x": 95,
+					"y": 166,
+					"w": 91,
+					"h": 6,
+					"text": "items below their minimum",
+					"fontsize": 10,
+					"color": "#607d8b",
+					"align": "right"
+				}
+			]
+		},
+		{
+			"type": "pageheader",
+			"level": 0,
+			"height": 8,
+			"visible": "",
+			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 9,
+					"type": "text",
+					"x": 0,
+					"y": 1,
+					"w": 120,
+					"h": 6,
+					"text": "{@company} - Inventory",
+					"fontsize": 8,
+					"color": "#607d8b"
+				},
+				{
+					"id": 10,
+					"type": "text",
+					"x": 120,
+					"y": 1,
+					"w": 66,
+					"h": 6,
+					"text": "{#date}",
+					"fontsize": 8,
+					"color": "#607d8b",
+					"align": "right"
+				}
+			]
+		},
+		{
+			"type": "columnheader",
+			"level": 0,
+			"height": 8,
+			"visible": "",
+			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 11,
+					"type": "text",
+					"x": 0,
+					"y": 0,
+					"w": 56,
+					"h": 8,
+					"text": "Item",
+					"bold": 1,
+					"align": "left",
+					"fill": "#243b53",
+					"color": "#ffffff",
+					"fontsize": 9,
+					"padding": 1.50
+				},
+				{
+					"id": 12,
+					"type": "text",
+					"x": 56,
+					"y": 0,
+					"w": 40,
+					"h": 8,
+					"text": "Category",
+					"bold": 1,
+					"align": "left",
+					"fill": "#243b53",
+					"color": "#ffffff",
+					"fontsize": 9,
+					"padding": 1.50
+				},
+				{
+					"id": 13,
+					"type": "text",
+					"x": 96,
+					"y": 0,
+					"w": 18,
+					"h": 8,
+					"text": "Qty",
+					"bold": 1,
+					"align": "right",
+					"fill": "#243b53",
+					"color": "#ffffff",
+					"fontsize": 9,
+					"padding": 1.50
+				},
+				{
+					"id": 14,
+					"type": "text",
+					"x": 114,
+					"y": 0,
+					"w": 18,
+					"h": 8,
+					"text": "Min",
+					"bold": 1,
+					"align": "right",
+					"fill": "#243b53",
+					"color": "#ffffff",
+					"fontsize": 9,
+					"padding": 1.50
+				},
+				{
+					"id": 15,
+					"type": "text",
+					"x": 132,
+					"y": 0,
+					"w": 24,
+					"h": 8,
+					"text": "Price",
+					"bold": 1,
+					"align": "right",
+					"fill": "#243b53",
+					"color": "#ffffff",
+					"fontsize": 9,
+					"padding": 1.50
+				},
+				{
+					"id": 16,
+					"type": "text",
+					"x": 156,
+					"y": 0,
+					"w": 30,
+					"h": 8,
+					"text": "Value",
+					"bold": 1,
+					"align": "right",
+					"fill": "#243b53",
+					"color": "#ffffff",
+					"fontsize": 9,
+					"padding": 1.50
+				}
+			]
+		},
+		{
+			"type": "groupheader",
+			"level": 1,
+			"height": 10,
+			"visible": "",
+			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 17,
+					"type": "text",
+					"x": 0,
+					"y": 1,
+					"w": 186,
+					"h": 8,
+					"text": "{warehouse}",
+					"bold": 1,
+					"fontsize": 12,
+					"fill": "#d9e2ec",
+					"color": "#102a43",
+					"padding": 2
+				}
+			]
+		},
+		{
+			"type": "detail",
+			"level": 0,
+			"height": 6,
+			"visible": "@showdetail = 1",
+			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 21,
+					"type": "text",
+					"x": 0,
+					"y": 0,
+					"w": 56,
+					"h": 6,
+					"text": "{item}",
+					"fontsize": 9,
+					"padding": 1.50,
+					"rules": [
+						{
+							"when": "qty = 0",
+							"set": "color=#ffffff; fill=#c62828; bold=1"
+						},
+						{
+							"when": "qty < minqty",
+							"set": "color=#b71c1c; fill=#ffebee; bold=1"
+						},
+						{
+							"when": "#grouprow % 2 = 0",
+							"set": "fill=#f0f4f8"
+						}
+					]
+				},
+				{
+					"id": 22,
+					"type": "text",
+					"x": 56,
+					"y": 0,
+					"w": 40,
+					"h": 6,
+					"text": "{category}",
+					"fontsize": 9,
+					"color": "#52606d",
+					"rules": [
+						{
+							"when": "qty = 0",
+							"set": "color=#ffffff; fill=#c62828; bold=1"
+						},
+						{
+							"when": "qty < minqty",
+							"set": "color=#b71c1c; fill=#ffebee; bold=1"
+						},
+						{
+							"when": "#grouprow % 2 = 0",
+							"set": "fill=#f0f4f8"
+						}
+					]
+				},
+				{
+					"id": 23,
+					"type": "text",
+					"x": 96,
+					"y": 0,
+					"w": 18,
+					"h": 6,
+					"text": "{qty}",
+					"fontsize": 9,
+					"align": "right",
+					"rules": [
+						{
+							"when": "qty = 0",
+							"set": "color=#ffffff; fill=#c62828; bold=1"
+						},
+						{
+							"when": "qty < minqty",
+							"set": "color=#b71c1c; fill=#ffebee; bold=1"
+						},
+						{
+							"when": "#grouprow % 2 = 0",
+							"set": "fill=#f0f4f8"
+						}
+					]
+				},
+				{
+					"id": 24,
+					"type": "text",
+					"x": 114,
+					"y": 0,
+					"w": 18,
+					"h": 6,
+					"text": "{minqty}",
+					"fontsize": 9,
+					"align": "right",
+					"color": "#7b8794",
+					"rules": [
+						{
+							"when": "qty = 0",
+							"set": "color=#ffffff; fill=#c62828; bold=1"
+						},
+						{
+							"when": "qty < minqty",
+							"set": "color=#b71c1c; fill=#ffebee; bold=1"
+						},
+						{
+							"when": "#grouprow % 2 = 0",
+							"set": "fill=#f0f4f8"
+						}
+					]
+				},
+				{
+					"id": 25,
+					"type": "text",
+					"x": 132,
+					"y": 0,
+					"w": 24,
+					"h": 6,
+					"text": "{price}",
+					"fontsize": 9,
+					"align": "right",
+					"format": "#,##0.00",
+					"rules": [
+						{
+							"when": "qty = 0",
+							"set": "color=#ffffff; fill=#c62828; bold=1"
+						},
+						{
+							"when": "qty < minqty",
+							"set": "color=#b71c1c; fill=#ffebee; bold=1"
+						},
+						{
+							"when": "#grouprow % 2 = 0",
+							"set": "fill=#f0f4f8"
+						}
+					]
+				},
+				{
+					"id": 26,
+					"type": "text",
+					"x": 156,
+					"y": 0,
+					"w": 30,
+					"h": 6,
+					"text": "{qty * price}",
+					"fontsize": 9,
+					"align": "right",
+					"format": "#,##0",
+					"bold": 1,
+					"rules": [
+						{
+							"when": "qty = 0",
+							"set": "color=#ffffff; fill=#c62828; bold=1"
+						},
+						{
+							"when": "qty < minqty",
+							"set": "color=#b71c1c; fill=#ffebee; bold=1"
+						},
+						{
+							"when": "#grouprow % 2 = 0",
+							"set": "fill=#f0f4f8"
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "groupfooter",
+			"level": 1,
+			"height": 11,
+			"visible": "",
+			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 18,
+					"type": "text",
+					"x": 0,
+					"y": 2,
+					"w": 114,
+					"h": 7,
+					"text": "{warehouse} : {count()} items, {sum(iif(qty < minqty, 1, 0))} below minimum",
+					"italic": 1,
+					"fontsize": 9
+				},
+				{
+					"id": 19,
+					"type": "text",
+					"x": 114,
+					"y": 2,
+					"w": 72,
+					"h": 7,
+					"text": "{sum(qty * price)}",
+					"bold": 1,
+					"align": "right",
+					"format": "$ #,##0",
+					"fill": "#d9e2ec"
+				},
+				{
+					"id": 20,
+					"type": "line",
+					"x": 0,
+					"y": 0.50,
+					"w": 186,
+					"h": 0,
+					"linecolor": "#9fb3c8",
+					"linewidth": 0.30
+				}
+			]
+		},
+		{
+			"type": "reportfooter",
+			"level": 0,
+			"height": 60,
+			"visible": "",
+			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 30,
+					"type": "text",
+					"x": 0,
+					"y": 2,
+					"w": 186,
+					"h": 6,
+					"text": "Quantity per warehouse and category",
+					"bold": 1,
+					"fontsize": 10,
+					"color": "#102a43"
+				},
+				{
+					"id": 31,
+					"type": "crosstab",
+					"x": 0,
+					"y": 10,
+					"w": 186,
+					"h": 40,
+					"rows": "warehouse",
+					"cols": "category",
+					"value": "qty",
+					"cornertext": "Warehouse",
+					"format": "#,##0",
+					"heat": 1,
+					"heatcolor": "#d84315",
+					"labelw": 40,
+					"rowh": 7,
+					"headfill": "#243b53"
+				}
+			]
+		},
+		{
+			"type": "pagefooter",
+			"level": 0,
+			"height": 9,
+			"visible": "",
+			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 27,
+					"type": "line",
+					"x": 0,
+					"y": 0,
+					"w": 186,
+					"h": 0,
+					"linecolor": "#9fb3c8",
+					"linewidth": 0.30
+				},
+				{
+					"id": 28,
+					"type": "text",
+					"x": 0,
+					"y": 2,
+					"w": 100,
+					"h": 5,
+					"text": "{@company}",
+					"fontsize": 8,
+					"color": "#607d8b"
+				},
+				{
+					"id": 29,
+					"type": "text",
+					"x": 100,
+					"y": 2,
+					"w": 86,
+					"h": 5,
+					"text": "Page {#page} of {#pages}",
+					"fontsize": 8,
+					"align": "right",
+					"color": "#607d8b",
+					"visible": "#page > 0"
+				}
+			]
+		}
+	],
+	"nextid": 32
+}

@@ -1,0 +1,299 @@
+{
+	"version": 1,
+	"title": "Certificate",
+	"dataset": "awards",
+	"filter": "",
+	"sort": "",
+	"sampledata": "",
+	"page": {
+		"size": "A4",
+		"orientation": "landscape",
+		"width": 297,
+		"height": 210,
+		"ml": 0,
+		"mt": 0,
+		"mr": 0,
+		"mb": 0,
+		"startpage": 1
+	},
+	"datasets": [
+		{
+			"name": "awards",
+			"fields": [
+				"name",
+				"course",
+				"grade",
+				"date",
+				"id"
+			]
+		}
+	],
+	"params": [
+		{
+			"name": "issuer",
+			"default": "Ring Academy",
+			"description": ""
+		}
+	],
+	"groups": [],
+	"bands": [
+		{
+			"type": "detail",
+			"level": 0,
+			"height": 210,
+			"visible": "",
+			"newpage": 1,
+			"breakafter": 0,
+			"breakwhen": "",
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 1,
+					"type": "shape",
+					"x": 0,
+					"y": 0,
+					"w": 297,
+					"h": 210,
+					"fill": "#fffdf5",
+					"fill2": "#f7efd6",
+					"gradient": "vertical",
+					"bordercolor": ""
+				},
+				{
+					"id": 2,
+					"type": "shape",
+					"x": 8,
+					"y": 8,
+					"w": 281,
+					"h": 194,
+					"fill": "",
+					"bordercolor": "#b8860b",
+					"borderwidth": 1.40
+				},
+				{
+					"id": 3,
+					"type": "shape",
+					"x": 12,
+					"y": 12,
+					"w": 273,
+					"h": 186,
+					"fill": "",
+					"bordercolor": "#d4af37",
+					"borderwidth": 0.40
+				},
+				{
+					"id": 4,
+					"type": "shape",
+					"x": 4,
+					"y": 4,
+					"w": 26,
+					"h": 26,
+					"shape": "ellipse",
+					"fill": "#d4af37",
+					"fill2": "#8a6d1d",
+					"gradient": "vertical",
+					"bordercolor": "#8a6d1d",
+					"borderwidth": 0.50,
+					"opacity": 85
+				},
+				{
+					"id": 5,
+					"type": "shape",
+					"x": 267,
+					"y": 4,
+					"w": 26,
+					"h": 26,
+					"shape": "ellipse",
+					"fill": "#d4af37",
+					"fill2": "#8a6d1d",
+					"gradient": "vertical",
+					"bordercolor": "#8a6d1d",
+					"borderwidth": 0.50,
+					"opacity": 85
+				},
+				{
+					"id": 6,
+					"type": "shape",
+					"x": 4,
+					"y": 180,
+					"w": 26,
+					"h": 26,
+					"shape": "ellipse",
+					"fill": "#d4af37",
+					"fill2": "#8a6d1d",
+					"gradient": "vertical",
+					"bordercolor": "#8a6d1d",
+					"borderwidth": 0.50,
+					"opacity": 85
+				},
+				{
+					"id": 7,
+					"type": "shape",
+					"x": 267,
+					"y": 180,
+					"w": 26,
+					"h": 26,
+					"shape": "ellipse",
+					"fill": "#d4af37",
+					"fill2": "#8a6d1d",
+					"gradient": "vertical",
+					"bordercolor": "#8a6d1d",
+					"borderwidth": 0.50,
+					"opacity": 85
+				},
+				{
+					"id": 8,
+					"type": "text",
+					"x": 0,
+					"y": 24,
+					"w": 297,
+					"h": 22,
+					"text": "CERTIFICATE",
+					"fontsize": 48,
+					"bold": 1,
+					"align": "center",
+					"color": "#8a6d1d",
+					"fontname": "Georgia"
+				},
+				{
+					"id": 9,
+					"type": "text",
+					"x": 0,
+					"y": 46,
+					"w": 297,
+					"h": 8,
+					"text": "OF ACHIEVEMENT",
+					"fontsize": 14,
+					"align": "center",
+					"color": "#a0813a",
+					"fontname": "Georgia"
+				},
+				{
+					"id": 10,
+					"type": "line",
+					"x": 98,
+					"y": 58,
+					"w": 100,
+					"h": 0,
+					"linecolor": "#d4af37",
+					"linewidth": 0.60
+				},
+				{
+					"id": 11,
+					"type": "text",
+					"x": 30,
+					"y": 66,
+					"w": 237,
+					"h": 72,
+					"text": "This is to certify that<br><font size=\"34\" face=\"Georgia\" color=\"#1a237e\"><b><i>{name}</i></b></font><br>has successfully completed the course<br><font size=\"20\" face=\"Georgia\"><b>{course}</b></font><br>with the grade <font size=\"20\" color=\"#2e7d32\"><b>{grade}</b></font>",
+					"fontsize": 14,
+					"align": "center",
+					"valign": "middle",
+					"rich": 1,
+					"color": "#4a4a4a",
+					"fontname": "Georgia"
+				},
+				{
+					"id": 12,
+					"type": "shape",
+					"x": 124,
+					"y": 146,
+					"w": 50,
+					"h": 50,
+					"shape": "ellipse",
+					"fill": "#e6c35c",
+					"fill2": "#9c7a1c",
+					"gradient": "vertical",
+					"bordercolor": "#7a5c10",
+					"borderwidth": 0.80,
+					"shadow": 1.20
+				},
+				{
+					"id": 13,
+					"type": "shape",
+					"x": 129,
+					"y": 151,
+					"w": 40,
+					"h": 40,
+					"shape": "ellipse",
+					"fill": "",
+					"bordercolor": "#fff3c4",
+					"borderwidth": 0.50
+				},
+				{
+					"id": 14,
+					"type": "text",
+					"x": 124,
+					"y": 163,
+					"w": 50,
+					"h": 12,
+					"text": "OFFICIAL SEAL",
+					"fontsize": 9,
+					"bold": 1,
+					"align": "center",
+					"color": "#5c4408",
+					"rotate": -14
+				},
+				{
+					"id": 15,
+					"type": "barcode",
+					"x": 26,
+					"y": 150,
+					"w": 32,
+					"h": 32,
+					"kind": "qr",
+					"showtext": 0,
+					"data": "https://ring-lang.github.io/verify/{id}"
+				},
+				{
+					"id": 16,
+					"type": "text",
+					"x": 20,
+					"y": 183,
+					"w": 44,
+					"h": 5,
+					"text": "{id}",
+					"fontsize": 8,
+					"align": "center",
+					"color": "#7a6a3a"
+				},
+				{
+					"id": 17,
+					"type": "line",
+					"x": 200,
+					"y": 178,
+					"w": 70,
+					"h": 0,
+					"linecolor": "#4a4a4a",
+					"linewidth": 0.30
+				},
+				{
+					"id": 18,
+					"type": "text",
+					"x": 200,
+					"y": 180,
+					"w": 70,
+					"h": 6,
+					"text": "{@issuer}",
+					"fontsize": 10,
+					"align": "center",
+					"color": "#4a4a4a"
+				},
+				{
+					"id": 19,
+					"type": "text",
+					"x": 200,
+					"y": 166,
+					"w": 70,
+					"h": 8,
+					"text": "{date}",
+					"fontsize": 11,
+					"align": "center",
+					"color": "#4a4a4a"
+				}
+			]
+		}
+	],
+	"nextid": 20
+}
