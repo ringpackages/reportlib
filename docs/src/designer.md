@@ -7,6 +7,8 @@ lead: The window, the tools, the mouse and the keyboard.
 
 ![The invoice sample in the designer](img/shots/designer-invoice.png "reportdesigner.ring samples/UsingReportLib/invoice.rrpt")
 
+The designer and its preview window use the application icon `reportdesigner.png` (a report page with a selected element), which is in `tools/reportdesigner/`. `makeicon.ring` in the same folder draws it again.
+
 | Area | What it does |
 |---|---|
 | **Canvas** (center) | the page with its bands, in millimeters with rulers. Each band has a coloured label on the left |
@@ -18,10 +20,11 @@ lead: The window, the tools, the mouse and the keyboard.
 ## Drawing and editing
 
 1. Pick a tool and drag a rectangle inside a band. The element belongs to the band where you start.
-2. Drag an element to move it, drag a corner or an edge handle to resize it. Elements snap to the grid (**View > Snap to Grid**, **Grid Size**).
+2. Drag an element to move it, drag a corner or an edge handle to resize it. Elements snap to the grid (**View > Snap to Grid**, **Grid Size**). **View > Show Grid** (or the grid button of the toolbar, which stays pressed while the grid is shown) draws the grid as dots; when the grid is finer than the screen can show, only every 2nd, 3rd... point is drawn, and snapping still uses the real grid size.
 3. Double click a text element to edit its content. The editor has buttons for fields and, when **Rich text** is on, for bold, italic, color and size.
 4. Drag the bottom edge of a band to change its height. Right click a band label for Band properties and Delete band.
-5. Select several elements with Shift+click or by dragging a rubber band on an empty area; the **Arrange** menu aligns, centers, makes the same size and distributes them.
+5. The **Name** property of an element is only a label for the Report Structure: it does not have to be filled or unique, but the designer shows a message when you give an element a name that another element already has.
+6. Select several elements with Shift+click or by dragging a rubber band on an empty area; the **Arrange** menu aligns, centers, makes the same size and distributes them.
 
 ### The rotate handle
 
