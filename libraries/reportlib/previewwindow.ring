@@ -8,6 +8,7 @@
 
 $oRptPreviewReport = NULL
 $oRptPreviewWin = NULL		# the open preview window (used by automated checks)
+$cRptWindowIcon = ""		# a PNG file for the icon of the preview window (the designer sets its own icon here)
 
 class ReportPreviewWindow from WindowsControllerParent
 
@@ -41,6 +42,7 @@ class ReportPreviewWindow from WindowsControllerParent
 		oWin = new qMainWindow() {
 			setWindowTitle(cWinTitle)
 			resize(1000, 750)
+			if $cRptWindowIcon != "" and fexists($cRptWindowIcon) { setWindowIcon(new qIcon(new qPixmap($cRptWindowIcon))) }
 			setCentralWidget(this.oPreview)
 			setStyleSheet("QToolBar { spacing: 3px; padding: 2px; }")
 		}

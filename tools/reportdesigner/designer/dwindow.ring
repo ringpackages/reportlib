@@ -31,6 +31,7 @@ class ReportDesignerController from DesignerDialogs
 			resize(1400, 860)
 			setCentralWidget(this.oScroll)
 		}
+		setAppIcon()
 		createStatusBar()
 		createMenus()
 		createToolbars()
@@ -45,6 +46,23 @@ class ReportDesignerController from DesignerDialogs
 		updateToolButtons()
 		updateZoomLabel()
 		openStartupFile()
+
+	func setAppIcon
+		# reportdesigner.png sits in the folder of the program (tools/reportdesigner/)
+		cProgram = substr(sysargv[2], "\", "/")
+		nSlash = 0
+		nLenProgram = len(cProgram)
+		for nChar = 1 to nLenProgram {
+			if cProgram[nChar] = "/" { nSlash = nChar }
+		}
+		cIcon = left(cProgram, nSlash) + "reportdesigner.png"
+		if not fexists(cIcon) { cIcon = "reportdesigner.png" }
+		if fexists(cIcon) {
+			oWin.setWindowIcon(new qIcon(new qPixmap(cIcon)))
+			# the preview window uses the same icon (a full path : the file dialogs may change the current folder)
+			if substr(cIcon, ":") = 0 { cIcon = substr(currentdir(), "\", "/") + "/" + cIcon }
+			$cRptWindowIcon = cIcon
+		}
 
 	func openStartupFile
 		# ring reportdesigner.ring myreport.rrpt
