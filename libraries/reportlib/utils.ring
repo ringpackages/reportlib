@@ -500,6 +500,31 @@ func rptKeyOk cKey
 	$aRptKeyCache + [ cKey, lOk ]
 	return lOk
 
+func rptDataToList cText
+	# The rows of a sample data file for the designer : a Ring list or JSON (text starting with {).
+	#	aSampleData = [ :products = [ [ "Espresso Machine", 249.00 ], ... ], :staff = [ [ :name = "Ali" ], ... ] ]
+	# The list passes the same security check as a report file (literals only: no calls, no loading).
+	# Returns [] and sets the error when the text is not safe or is not a list
+	cTrim = trim(cText)
+	if left(cTrim, 3) = char(239) + char(187) + char(191) { cTrim = trim(substr(cTrim, 4, len(cTrim))) }
+	if left(cTrim, 1) = "{" { return rptJsonToList(cTrim) }
+	if not checkRingCode([ :code = cTrim ]) {
+		rptSetError("The sample data file did not pass the security check")
+		return []
+	}
+	aSampleData = []
+	try {
+		eval(cTrim)
+	catch
+		rptSetError("The sample data file is not valid")
+		return []
+	}
+	if not islist(aSampleData) {
+		rptSetError("The sample data file is not valid")
+		return []
+	}
+	return aSampleData
+
 func rptCodeToList cText
 	# The list of a report file. A file that is JSON ({ ... }) is read too (reports of older versions).
 	# Returns [] and sets the error when the text is not safe or is not a list

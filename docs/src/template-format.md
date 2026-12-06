@@ -57,7 +57,7 @@ ring convert_rrpt.ring old1.rrpt old2.rrpt
 | `title` | the title of the report (`{#title}`) |
 | `dataset` | the name of the main data set |
 | `filter`, `sort` | expressions for the main data set |
-| `sampledata` | a JSON file with rows, used only by the designer preview |
+| `sampledata` | a Ring list file (or JSON) with rows, used only by the designer preview |
 | `page` | `size`, `orientation`, `width`, `height`, margins `ml mt mr mb`, `startpage`, `rtl` (1 for a right-to-left report) |
 | `datasets` | `[ { "name": "...", "fields": [ "a", "b" ] } ]`: the schema |
 | `params` | `[ { "name": "...", "default": "...", "description": "..." } ]` |

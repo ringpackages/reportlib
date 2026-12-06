@@ -7,7 +7,7 @@ In this tutorial you build a small report without writing code. When it is finis
 
 ![The finished report in the preview window](img/shots/dtut-11-preview.png "the report of this tutorial: docs/examples/product_list.rrpt")
 
-The report has a **title**, a row of **column captions**, and a **detail line** that is printed once for each product, with the fields `name`, `category`, `price` and `qty`. The finished report and its sample data are in `docs/examples/product_list.rrpt` and `docs/examples/products.json`; open the report in the designer if you want to look at the result first.
+The report has a **title**, a row of **column captions**, and a **detail line** that is printed once for each product, with the fields `name`, `category`, `price` and `qty`. The finished report and its sample data are in `docs/examples/product_list.rrpt` and `docs/examples/products_data.ring`; open the report in the designer if you want to look at the result first.
 
 > [!TIP] The bands of a report are the key idea: a band is a horizontal strip, and everything inside a band is printed with it. The **Report Header** is printed once at the start, the **Column Header** at the top of each page, the **Detail** band once for each row of data, and the **Page Footer** at the bottom of each page.
 
@@ -85,11 +85,18 @@ Select the `{price}` element and set **Align** to `right` and **Format** to `#,#
 
 ## Step 8: see the real result
 
-Press **F5** (or the **Preview** button). The designer needs rows to show: **File > Load Sample Data** loads a JSON file that has the data set name and its rows:
+Press **F5** (or the **Preview** button). The designer needs rows to show: **File > Load Sample Data** loads a file with the rows. The file is a Ring list: the name of each data set and its rows, with the values in the order of the fields:
 
-```json
-{ "products": [ { "name": "Espresso Machine", "category": "Kitchen", "price": 249.0, "qty": 12 } ] }
+```ring
+aSampleData = [
+	:products = [
+		[ "Espresso Machine", "Kitchen", 249.00, 12 ],
+		[ "Coffee Grinder", "Kitchen", 59.90, 40 ]
+	]
+]
 ```
+
+The designer reads the file as data: it is checked like a report file, so it can hold only values (no calls, no `load`). A row can also be a list of `:field = value` pairs, and a file that is JSON works too. Because it is a normal Ring file, your program can `load` it and pass the same rows to `setData`.
 
 Without a file the designer generates rows from the field names. The report remembers the sample data file, so the next time you open it the preview has data. Save the report with **File > Save** (`Ctrl+S`).
 

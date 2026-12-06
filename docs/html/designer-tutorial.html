@@ -51,7 +51,7 @@
 <h1>Designer tutorial</h1><p class="lead">Build a product list step by step with the mouse: a title, column captions and one line of fields for each product.</p>
 <p>In this tutorial you build a small report without writing code. When it is finished it looks like this in the preview window:</p>
 <figure class="shot"><img src="img/shots/dtut-11-preview.png" alt="The finished report in the preview window" loading="lazy"><figcaption>the report of this tutorial: docs/examples/product_list.rrpt</figcaption></figure>
-<p>The report has a <strong>title</strong>, a row of <strong>column captions</strong>, and a <strong>detail line</strong> that is printed once for each product, with the fields <code>name</code>, <code>category</code>, <code>price</code> and <code>qty</code>. The finished report and its sample data are in <code>docs/examples/product_list.rrpt</code> and <code>docs/examples/products.json</code>; open the report in the designer if you want to look at the result first.</p>
+<p>The report has a <strong>title</strong>, a row of <strong>column captions</strong>, and a <strong>detail line</strong> that is printed once for each product, with the fields <code>name</code>, <code>category</code>, <code>price</code> and <code>qty</code>. The finished report and its sample data are in <code>docs/examples/product_list.rrpt</code> and <code>docs/examples/products_data.ring</code>; open the report in the designer if you want to look at the result first.</p>
 <div class="callout tip"><span class="t">Tip</span><p>The bands of a report are the key idea: a band is a horizontal strip, and everything inside a band is printed with it. The <strong>Report Header</strong> is printed once at the start, the <strong>Column Header</strong> at the top of each page, the <strong>Detail</strong> band once for each row of data, and the <strong>Page Footer</strong> at the bottom of each page.</p></div>
 <h2 id="step-1-start-with-a-new-report">Step 1: start with a new report<a class="anchor" href="#step-1-start-with-a-new-report">#</a></h2>
 <p>Start the designer from the <code>tools/reportdesigner</code> folder:</p>
@@ -86,8 +86,14 @@
 <p>Select the <code>{price}</code> element and set <strong>Align</strong> to <code>right</code> and <strong>Format</strong> to <code>#,##0.00</code>, so that every price shows two decimals with a thousands separator. Select <code>{qty}</code> and set <strong>Align</strong> to <code>right</code>.</p>
 <figure class="shot"><img src="img/shots/dtut-9-format.png" alt="Align and format the price" loading="lazy"><figcaption>Align and format the price</figcaption></figure>
 <h2 id="step-8-see-the-real-result">Step 8: see the real result<a class="anchor" href="#step-8-see-the-real-result">#</a></h2>
-<p>Press <strong>F5</strong> (or the <strong>Preview</strong> button). The designer needs rows to show: <strong>File &gt; Load Sample Data</strong> loads a JSON file that has the data set name and its rows:</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>JSON</span><button class="copy" type="button">Copy</button></div><pre><code>{ <span class="s">"products"</span>: [ { <span class="s">"name"</span>: <span class="s">"Espresso Machine"</span>, <span class="s">"category"</span>: <span class="s">"Kitchen"</span>, <span class="s">"price"</span>: 249.0, <span class="s">"qty"</span>: 12 } ] }</code></pre></div>
+<p>Press <strong>F5</strong> (or the <strong>Preview</strong> button). The designer needs rows to show: <strong>File &gt; Load Sample Data</strong> loads a file with the rows. The file is a Ring list: the name of each data set and its rows, with the values in the order of the fields:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>aSampleData = [
+	:products = [
+		[ <span class="s">"Espresso Machine"</span>, <span class="s">"Kitchen"</span>, <span class="n">249.00</span>, <span class="n">12</span> ],
+		[ <span class="s">"Coffee Grinder"</span>, <span class="s">"Kitchen"</span>, <span class="n">59.90</span>, <span class="n">40</span> ]
+	]
+]</code></pre></div>
+<p>The designer reads the file as data: it is checked like a report file, so it can hold only values (no calls, no <code>load</code>). A row can also be a list of <code>:field = value</code> pairs, and a file that is JSON works too. Because it is a normal Ring file, your program can <code>load</code> it and pass the same rows to <code>setData</code>.</p>
 <p>Without a file the designer generates rows from the field names. The report remembers the sample data file, so the next time you open it the preview has data. Save the report with <strong>File &gt; Save</strong> (<code>Ctrl+S</code>).</p>
 <figure class="shot"><img src="img/shots/dtut-10-saved.png" alt="The report is saved and the sample data is loaded" loading="lazy"><figcaption>The report is saved and the sample data is loaded</figcaption></figure>
 <p>The preview window shows the finished report:</p>

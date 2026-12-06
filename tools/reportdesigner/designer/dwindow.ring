@@ -147,7 +147,7 @@ class ReportDesignerController from DesignerDialogs
 		addMenuAction(oFile, "Save", "save", "Ctrl+S", this.Method(:saveReport))
 		addMenuAction(oFile, "Save As...", "", "Ctrl+Shift+S", this.Method(:saveReportAs))
 		oFile.addSeparator()
-		addMenuAction(oFile, "Load Sample Data (JSON)...", "data", "", this.Method(:chooseSampleData))
+		addMenuAction(oFile, "Load Sample Data...", "data", "", this.Method(:chooseSampleData))
 		oFile.addSeparator()
 		addMenuAction(oFile, "Preview", "preview", "F5", this.Method(:previewAction))
 		addMenuAction(oFile, "Export PDF...", "pdf", "", this.Method(:exportPDFAction))

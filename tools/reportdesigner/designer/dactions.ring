@@ -266,8 +266,8 @@ class DesignerActions from DesignerProperties
 	func chooseSampleData
 		cName = ""
 		new qFileDialog(NULL) {
-			cName = getOpenFileName(this.oWin, "Load sample data (JSON)", currentdir(),
-				"JSON files (*.json);;All files (*.*)")
+			cName = getOpenFileName(this.oWin, "Load sample data", currentdir(),
+				"Sample data (*.ring *.json);;All files (*.*)")
 		}
 		if cName = "" { return }
 		pushUndo()
@@ -284,9 +284,9 @@ class DesignerActions from DesignerProperties
 			if not lSilent { MsgInfo(C_APP_NAME, "File not found : " + cPath) }
 			return false
 		}
-		aJson = rptJsonToList(rptReadText(cPath))
+		aJson = rptDataToList(rptReadText(cPath))
 		if not islist(aJson) or len(aJson) = 0 or not rptIsHashRow(aJson) {
-			if not lSilent { MsgInfo(C_APP_NAME, 'The sample data file must be a JSON object : { "dataset": [ rows ] }') }
+			if not lSilent { MsgInfo(C_APP_NAME, "The sample data file must be a Ring list : aSampleData = [ :dataset = [ rows ] ] (or JSON)" + nl + rptLastError()) }
 			return false
 		}
 		aSampleDS = []

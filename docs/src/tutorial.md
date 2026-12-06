@@ -16,7 +16,7 @@ The report lists people grouped by city. It has a title, column captions, a grou
 5. Put `{city}` in the group header. In the group footer put `{count()} people` and `{sum(salary)}`.
 6. In the report footer put `{sum(salary)}` for the grand total. The page footer already has `Page {#page} of {#pages}`.
 7. **Conditional formatting**: select the salary element, **Report > Conditional Formatting...**, and add the rule `salary >= 5000` with the style `color=#1b5e20; bold=1`.
-8. Press **F5**. The preview window shows the pages; **File > Load Sample Data** gives the designer rows to show.
+8. Press **F5**. The preview window shows the pages; **File > Load Sample Data** gives the designer rows to show (a Ring list file, see [Data](data.html)).
 
 > [!TIP] **Report > Quick Report...** does steps 4 and the column header for you: it lays out a table from the fields of a data set. Then add the group.
 

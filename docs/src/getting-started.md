@@ -46,7 +46,7 @@ ring reportdesigner.ring ../../samples/UsingReportLib/invoice.rrpt      # open a
 
 A new report has a report header, a page header, a column header, a detail band and a page footer. Use **Report > Data Sets and Parameters** to declare the fields (they appear in the Data panel), then place text elements with `{field}` expressions in the detail band and press **F5** to preview.
 
-> [!TIP] **File > Load Sample Data** fills the designer with JSON data so that the preview shows real rows while you design.
+> [!TIP] **File > Load Sample Data** fills the designer with the rows of a Ring list file (or JSON) so that the preview shows real rows while you design.
 
 > [!TIP] New to the designer? The [Designer tutorial](designer-tutorial.html) draws a product list step by step with pictures; [Your first report](tutorial.html) then builds a grouped report, in the designer and in code.
 

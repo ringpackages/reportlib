@@ -53,7 +53,14 @@ Inside the detail band the inner fields are used directly (`{product}`); the out
 
 ## Data sets and parameters in the designer
 
-**Report > Data Sets and Parameters** declares the schema that the designer shows in the Data panel: a name and the field names for each data set, and the name, default value and description for each parameter. A template stores only the schema; the rows always come from your program. For the preview in the designer, **File > Load Sample Data** takes a JSON file with the rows.
+**Report > Data Sets and Parameters** declares the schema that the designer shows in the Data panel: a name and the field names for each data set, and the name, default value and description for each parameter. A template stores only the schema; the rows always come from your program. For the preview in the designer, **File > Load Sample Data** takes a file with the rows: a Ring list that names each data set and gives its rows (`docs/examples/products_data.ring`), or JSON. The list is read as data and passes the same security check as a report file, so it cannot run code:
+
+```ring
+aSampleData = [
+	:products = [ [ "Espresso Machine", "Kitchen", 249.00, 12 ] ],
+	:staff    = [ [ :name = "Ali", :city = "Cairo" ] ]
+]
+```
 
 ## Filter and sort
 

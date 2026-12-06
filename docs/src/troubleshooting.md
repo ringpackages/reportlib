@@ -36,7 +36,7 @@ lead: The problems that come up most, and what to check.
 | Symptom | Cause and fix |
 |---|---|
 | double click on a field adds the element to the wrong band | the element goes to the active band. Click the label of the band first |
-| the preview is empty | the designer has no rows. Use **File > Load Sample Data** with a JSON file of rows (sample data stays JSON), or run the report from your program |
+| the preview is empty | the designer has no rows. Use **File > Load Sample Data** with a Ring list file of rows (`aSampleData = [ :dataset = [ rows ] ]`, or JSON), or run the report from your program |
 | a text is cut | set `grow` on it, or make the element taller, and check `wrap` |
 | an element cannot be selected | it may be behind another one: use **Arrange > Bring to Front**, or select it in the **Report Structure** tree |
 

@@ -68,6 +68,16 @@ new qApp {
 	oSample = new Report("../../../samples/UsingReportLib/employees.rrpt")
 	check("sample file loads", oSample.lastError() = "" and oSample.title() = "Employees by City")
 
+	# 5b. sample data files : a Ring list or JSON, with the same security check
+	aData1 = rptDataToList("aSampleData = [ :products = [ [ " + '"A", 1.5' + " ], [ " + '"B", 2' + " ] ] ]")
+	check("data file : Ring list", islist(aData1) and len(aData1) = 1 and aData1[1][1] = "products" and len(aData1[1][2]) = 2 and aData1[1][2][1][2] = 1.5)
+	aData2 = rptDataToList(read("../../../docs/examples/products_data.ring"))
+	check("data file : the tutorial file", len(aData2) = 1 and len(aData2[1][2]) = 12 and aData2[1][2][1][1] = "Espresso Machine")
+	aData3 = rptDataToList('{ "staff": [ { "name": "Ali" } ] }')
+	check("data file : JSON", islist(aData3) and len(aData3) = 1 and aData3[1][1] = "staff")
+	check("data file : refused", len(rptDataToList("aSampleData = [ 1 ]" + nl + "see 1")) = 0 and substr(rptLastError(), "security") > 0)
+	check("data file : not a list", len(rptDataToList("this is not data")) = 0)
+
 	# 6. undo / redo use snapshots of the list
 	oTpl2 = new ReportTemplate()
 	oTpl2.newDefaultReport()
