@@ -27,6 +27,7 @@ class Report
 	nPages     = 0
 	lGenerated = false
 	cError     = ""
+	aOptions   = [ [ "htmlembed", 1 ], [ "htmldpi", 150 ], [ "csvseparator", "," ], [ "csvmode", "detail" ], [ "csvbom", 0 ] ]
 
 	func init cFile
 		oTemplate = new ReportTemplate()
@@ -174,6 +175,42 @@ class Report
 		oPainter.begin(oPdf)
 		drawAllPages(oPainter, oPdf)
 		oPainter.endPaint()
+		return fexists(cFile)
+
+	func setOption cName, value
+		# Export options : htmlembed (1/0), htmldpi (picture quality), csvseparator, csvmode (detail/all), csvbom (1/0)
+		nPos = find(aOptions, lower(cName), 1)
+		if nPos > 0 { aOptions[nPos][2] = value else aOptions + [ lower(cName), value ] }
+
+	func option cName
+		nPos = find(aOptions, lower(cName), 1)
+		if nPos > 0 { return aOptions[nPos][2] }
+		return ""
+
+	func exportHTML cFile
+		# One self contained HTML file (all the pages), returns true when written
+		if not lGenerated { generate() }
+		oExporter = new ReportHtmlExporter(ref(oGen), ref(oRenderer), ref(oTemplate), ref(oFonts))
+		return oExporter.export(cFile, nPages, option("htmlembed") != 0, option("htmldpi"))
+
+	func exportCSV cFile
+		# The table of the report : the column header texts then one line per detail record
+		# (csvmode "all" : every printed band, the band name is the first cell)
+		oCsvGen = new ReportGenerator(ref(oFonts))
+		oCsvGen.setTemplate(oTemplate.aData, cBaseDir)
+		oCsvGen.setData(aDataSets, aParams)
+		oCsvGen.setCollect(option("csvmode"))
+		oCsvGen.generate()
+		cSep = option("csvseparator")
+		cText = ""
+		if option("csvbom") != 0 { cText += char(239) + char(187) + char(191) }
+		if len(oCsvGen.aCsvHead) > 0 and option("csvmode") != "all" {
+			cText += rptCsvLine(oCsvGen.aCsvHead, cSep) + char(13) + char(10)
+		elseif len(oCsvGen.aCsvHead) > 0
+			cText += rptCsvLine(rptCsvPrefix("band", oCsvGen.aCsvHead), cSep) + char(13) + char(10)
+		}
+		for aRow in oCsvGen.aCsvRows { cText += rptCsvLine(aRow, cSep) + char(13) + char(10) }
+		rptWriteText(cFile, cText)
 		return fexists(cFile)
 
 	func exportImages cFolderAndPrefix, nDPI

@@ -131,6 +131,8 @@ class ReportDesignerController from DesignerDialogs
 		oFile.addSeparator()
 		addMenuAction(oFile, "Preview", "preview", "F5", this.Method(:previewAction))
 		addMenuAction(oFile, "Export PDF...", "pdf", "", this.Method(:exportPDFAction))
+		addMenuAction(oFile, "Export HTML...", "", "", this.Method(:exportHTMLAction))
+		addMenuAction(oFile, "Export CSV...", "", "", this.Method(:exportCSVAction))
 		oFile.addSeparator()
 		addMenuAction(oFile, "Exit", "close", "Ctrl+Q", this.Method(:exitAction))
 		# Edit

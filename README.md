@@ -173,6 +173,31 @@ A barcode element with `kind` = `qr` draws a QR code (versions 1-40, chosen auto
 
 QR encoding uses the pure-Ring [ringqr](https://github.com/gaiamap/ringqr) library (MIT, copied unmodified into `reportlib/thirdparty/ringqr`).
 
+## Export : PDF, images, HTML, CSV
+
+```ring
+oReport.exportPDF("report.pdf")
+oReport.exportImages("page_", 150)      # page_1.png, page_2.png ...
+oReport.exportHTML("report.html")       # one self contained web page
+oReport.exportCSV("report.csv")         # the table of the report
+```
+
+The preview window and the designer (File menu) have buttons for the same exports.
+
+**HTML** : every page is a `<div>`; texts are real, selectable text (fonts, colors, alignment, gradients, borders, rotation and opacity become CSS), lines and the common shapes are CSS, images are embedded (reduced to their display size), cross-tabs are `<table>`s and sub-reports are nested blocks. Barcodes, QR codes, charts and the special shapes (triangle, arrow ...) are embedded pictures. The page prints with the right paper size from a browser.
+
+**CSV** : the column header texts followed by one line per detail record, the cells being the texts of the band from left to right *as printed* (formatted numbers, `"3,137.50"`). Options with `oReport.setOption(name, value)` :
+
+| Option | Default | |
+|---|---|---|
+| `csvseparator` | `,` | use `;` for spreadsheets with a comma decimal separator |
+| `csvmode` | `detail` | `all` : every printed band (report/group headers and footers, totals) with the band name in the first cell |
+| `csvbom` | 0 | 1 writes a UTF-8 byte order mark so Excel opens non-English text correctly |
+| `htmlembed` | 1 | 0 links the original image files instead of embedding them |
+| `htmldpi` | 150 | resolution of the embedded pictures |
+
+Tests : `tests/test_export.ring`.
+
 ## Expression language
 
 Text elements contain `{expressions}` (`{{` / `}}` give literal braces). No `eval` is used; expressions are parsed by the library.

@@ -326,3 +326,9 @@ func rptParseStyle cSet
 		if lNum { aOut + [ cKey, 0 + cVal ] else aOut + [ cKey, cVal ] }
 	}
 	return aOut
+
+func rptCsvPrefix cTag, aRow
+	# CSV "all" mode : the band name is the first cell
+	aOut = [ cTag ]
+	for cCell in aRow { aOut + cCell }
+	return aOut

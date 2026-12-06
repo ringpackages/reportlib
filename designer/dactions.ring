@@ -366,3 +366,24 @@ class DesignerActions from DesignerProperties
 		if lower(right(cName, 4)) != ".pdf" { cName += ".pdf" }
 		oPreviewReport = buildReport()
 		if oPreviewReport.exportPDF(cName) { showStatus("Exported " + cName) }
+
+	func exportHTMLAction
+		cName = ""
+		new qFileDialog(NULL) {
+			cName = getSaveFileName(this.oWin, "Export HTML", currentdir(), "HTML (*.html)")
+		}
+		if cName = "" { return }
+		if lower(right(cName, 5)) != ".html" { cName += ".html" }
+		oPreviewReport = buildReport()
+		if oPreviewReport.exportHTML(cName) { showStatus("Exported " + cName) }
+
+	func exportCSVAction
+		cName = ""
+		new qFileDialog(NULL) {
+			cName = getSaveFileName(this.oWin, "Export CSV", currentdir(), "CSV (*.csv)")
+		}
+		if cName = "" { return }
+		if lower(right(cName, 4)) != ".csv" { cName += ".csv" }
+		oPreviewReport = buildReport()
+		oPreviewReport.setOption("csvbom", 1)
+		if oPreviewReport.exportCSV(cName) { showStatus("Exported " + cName) }

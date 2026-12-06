@@ -72,6 +72,8 @@ class ReportPreviewWindow from WindowsControllerParent
 		addAction(oBar, "print", "Print", this.Method(:printReport))
 		addAction(oBar, "pdf", "PDF", this.Method(:pdfReport))
 		addAction(oBar, "export", "Images", this.Method(:imagesReport))
+		addAction(oBar, "export", "HTML", this.Method(:htmlReport))
+		addAction(oBar, "export", "CSV", this.Method(:csvReport))
 		oBar.addSeparator()
 		addAction(oBar, "first", "First", this.Method(:firstPage))
 		addAction(oBar, "prev", "Previous", this.Method(:prevPage))
@@ -115,6 +117,27 @@ class ReportPreviewWindow from WindowsControllerParent
 			oStatus.showMessage("Saved : " + cFile, 5000)
 		else
 			oStatus.showMessage("Could not save the PDF file", 5000)
+		}
+
+	func htmlReport
+		cFile = new qFileDialog(NULL).getSaveFileName(oWin, "Export HTML", currentdir(), "HTML (*.html)")
+		if cFile = "" { return }
+		if lower(right(cFile, 5)) != ".html" { cFile += ".html" }
+		if oReport.exportHTML(cFile) {
+			oStatus.showMessage("Saved : " + cFile, 5000)
+		else
+			oStatus.showMessage("Could not save the HTML file", 5000)
+		}
+
+	func csvReport
+		cFile = new qFileDialog(NULL).getSaveFileName(oWin, "Export CSV", currentdir(), "CSV (*.csv)")
+		if cFile = "" { return }
+		if lower(right(cFile, 4)) != ".csv" { cFile += ".csv" }
+		oReport.setOption("csvbom", 1)
+		if oReport.exportCSV(cFile) {
+			oStatus.showMessage("Saved : " + cFile, 5000)
+		else
+			oStatus.showMessage("Could not save the CSV file", 5000)
 		}
 
 	func imagesReport

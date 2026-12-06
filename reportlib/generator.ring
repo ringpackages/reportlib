@@ -84,12 +84,59 @@ class ReportGenerator
 	aSecCount   = []		# pages per section (current pass)
 	nFooterH    = 0
 	aDupLast    = []
+	lCollect    = false		# collecting the printed texts for the CSV export
+	cCsvMode    = "detail"
+	aCsvHead    = []
+	lCsvHead    = false
+	aCsvRows    = []
 	lSubReport  = false		# generating a sub-report : one tall page, no page header / footer
 	nUsedHeight = 0			# height used by the content (sub-reports)
 	aSubGens    = []		# one generator per sub-report element
 
 	func init oFontsObject
 		oFonts = ref(oFontsObject)
+
+	func setCollect cMode
+		lCollect = true
+		cCsvMode = lower(cMode)
+		aCsvHead = []
+		lCsvHead = false
+		aCsvRows = []
+
+	func collectBand cTag, aEval
+		# CSV : the texts of a printed band, from left to right
+		if not lCollect or lSubReport or aEval[1] = 0 { return }
+		if cTag = "columnheader" {
+			if lCsvHead { return }
+			lCsvHead = true
+		elseif cCsvMode != "all" and cTag != "detail"
+			return
+		}
+		aKeys = []
+		aIdx = []
+		for aItem in aEval[2] {
+			if aItem[C_I_TYPE] != C_IT_TEXT { loop }
+			aKeys + aItem[C_I_X]
+			aIdx + len(aKeys)
+		}
+		aTexts = []
+		for aItem in aEval[2] {
+			if aItem[C_I_TYPE] != C_IT_TEXT { loop }
+			cText = ""
+			for cLine in aItem[C_I_DATA] {
+				if cText != "" { cText += " " }
+				cText += cLine
+			}
+			aTexts + cText
+		}
+		aRow = []
+		for k in rptMergeSort(aKeys, aIdx, false) { aRow + aTexts[k] }
+		if cTag = "columnheader" {
+			aCsvHead = aRow
+		else
+			if cCsvMode = "all" { aRow = rptCsvPrefix(cTag, aRow) }
+			aCsvRows + aRow
+		}
 
 	func setSubReport
 		lSubReport = true
@@ -914,6 +961,8 @@ class ReportGenerator
 		oCtx.lGrand = ( cType != C_BAND_PAGEFOOTER )
 		aEval = evalBand(aBands[nIdx])
 		oCtx.lGrand = false
+		if cType = C_BAND_COLUMNHEADER { collectBand("columnheader", aEval) }
+		if cType = C_BAND_REPORTHEADER { collectBand("report header", aEval) }
 		placeBand(aEval, nY)
 		nY += aEval[1]
 
@@ -964,6 +1013,7 @@ class ReportGenerator
 			aEval = evalBand(aB)
 			oCtx.lGrand = false
 		}
+		if cType = C_BAND_GROUPHEADER { collectBand("group header " + nLevel, aEval) else collectBand("group footer " + nLevel, aEval) }
 		placeBand(aEval, nY)
 		nY += aEval[1]
 		if cType = C_BAND_GROUPHEADER and nLevel <= len(aOpenGroups) { aOpenGroups[nLevel] = true }
@@ -993,6 +1043,7 @@ class ReportGenerator
 		elseif ensureSpace(aEval[1])
 			aEval = evalBand(aB)
 		}
+		collectBand("detail", aEval)
 		placeBand(aEval, nY)
 		nY += aEval[1]
 		if aB[:breakafter] { lBreakNext = true }
@@ -1031,6 +1082,7 @@ class ReportGenerator
 		elseif ensureSpace(aEval[1])
 			aEval = evalBand(aB)
 		}
+		collectBand("report footer", aEval)
 		placeBand(aEval, nY)
 		nY += aEval[1]
 
