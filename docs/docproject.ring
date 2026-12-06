@@ -16,9 +16,9 @@ aDocProject = [
 	:output = "html",
 	:root = "..",
 	:galleries = [
-		[ :name = "samples", :folder = "samples", :prefix = "sample-", :run = "cd samples  then  ring {file}",
+		[ :name = "samples", :folder = "samples/UsingReportLib", :prefix = "sample-", :run = "cd samples/UsingReportLib  then  ring {file}",
 		  :skip = [ "sampledata.ring", "make_advanced.ring", "make_assets.ring", "make_more.ring", "make_subreport.ring", "make_templates.ring", "convert_rrpt.ring", "ar_employees_report.ring", "ar_invoice_report.ring", "ar_students_report.ring", "ar_inventory_report.ring", "ar_sales_report.ring", "ar_certificate_report.ring", "ar_pricelist_report.ring", "ar_contacts_report.ring", "ar_inline_report.ring", "sampledata_ar.ring", "make_arabic.ring" ] ],
-		[ :name = "arabic", :folder = "samples", :prefix = "arabic-", :run = "cd samples  then  ring {file}",
+		[ :name = "arabic", :folder = "samples/UsingReportLib", :prefix = "arabic-", :run = "cd samples/UsingReportLib  then  ring {file}",
 		  :skip = [ "sampledata.ring", "make_advanced.ring", "make_assets.ring", "make_more.ring", "make_subreport.ring", "make_templates.ring", "convert_rrpt.ring", "employees_report.ring", "orders_report.ring", "invoice_report.ring", "catalog_report.ring", "directory_report.ring", "dashboard_report.ring", "salesmatrix_report.ring", "gradebook_report.ring", "stock_report.ring", "certificate_report.ring", "subreport_report.ring", "inline_report.ring", "sampledata_ar.ring", "make_arabic.ring" ] ]
 	],
 	:pages = [

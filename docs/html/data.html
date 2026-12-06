@@ -59,7 +59,7 @@ oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows
 <p>Each row is a list of <code>[key,value]</code> pairs, as Ring builds with <code>[ :name = "Ali" ]</code> or <code>[ :name = "Ali", :city = "Cairo" ]</code>. The columns are read from the keys:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/examples/hash_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The same kind of data as a list of hash tables, exported as CSV with a semicolon</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 
 aRows = [
 	[ :name = <span class="s">"Ali"</span>,  :department = <span class="s">"Sales"</span>,   :age = <span class="n">31</span>, :salary = <span class="n">4100</span>, :city = <span class="s">"Cairo"</span> ],
@@ -68,7 +68,7 @@ aRows = [
 ]
 
 <span class="k">new</span> <span class="t">qApp</span> {
-	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/employees.rrpt"</span>)
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/UsingReportLib/employees.rrpt"</span>)
 	oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows, [])		<span class="c"># columns are only needed for 2D lists</span>
 	oReport.<span class="f">setOption</span>(<span class="s">"csvseparator"</span>, <span class="s">";"</span>)
 	oReport.<span class="f">exportCSV</span>(<span class="s">"hash_report.csv"</span>)
@@ -76,7 +76,7 @@ aRows = [
 	remove(<span class="s">"hash_report.csv"</span>)
 }</code></pre></div>
 <h3 id="nested-lists-masterdetail">Nested lists (master/detail)<a class="anchor" href="#nested-lists-masterdetail">#</a></h3>
-<p>A value of a row can itself be a list of hash tables. A detail band whose <code>source</code> is the name of that field prints the inner rows for every outer row (see <code>samples/orders.rrpt</code> and <code>sampleOrders()</code> in <code>samples/sampledata.ring</code>):</p>
+<p>A value of a row can itself be a list of hash tables. A detail band whose <code>source</code> is the name of that field prints the inner rows for every outer row (see <code>samples/UsingReportLib/orders.rrpt</code> and <code>sampleOrders()</code> in <code>samples/UsingReportLib/sampledata.ring</code>):</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>aOrders = [
 	[ :number = <span class="s">"A-100"</span>, :customer = <span class="s">"Delta Trading"</span>,
 	  :items = [ [ :product = <span class="s">"Keyboard"</span>, :qty = <span class="n">2</span>, :price = <span class="n">25</span> ],

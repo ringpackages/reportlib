@@ -1,6 +1,6 @@
 # A report file (made in the designer) used from Ring code
 load "guilib.ring"
-load "../../reportlib/reportlib.ring"
+load "reportlib.ring"
 
 aProducts = [
 	[ "Laptop 14", "Computers", 12, 1150 ],     [ "Desktop Tower", "Computers", 25, 720 ],

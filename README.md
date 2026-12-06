@@ -2,10 +2,10 @@
 
 A visual report designer and report engine for the [Ring](https://ring-lang.github.io) language, built with RingQt.
 
-* **Designer** - band based visual editor (`reportdesigner.ring`), optional: it draws the report and saves it as a `.rrpt` file
-* **Engine** - `reportlib/`, a library any Ring app can use to preview, print or export reports
+* **Designer** - band based visual editor (`tools/reportdesigner/reportdesigner.ring`), optional: it draws the report and saves it as a `.rrpt` file
+* **Engine** - `libraries/reportlib/`, a library any Ring app can use to preview, print or export reports
 * **Data** - plain Ring lists: 2D lists, lists of hash tables (lists of `[key,value]` pairs), nested lists for master/detail
-* **Report** - a Ring list (page, data sets, groups, bands, elements). It can be written inline in your code and given to `Report.setTemplate()`, or kept in a `.rrpt` file (the same list as text), so the visual designer and the report files are optional (`samples/inline_report.ring`)
+* **Report** - a Ring list (page, data sets, groups, bands, elements). It can be written inline in your code and given to `Report.setTemplate()`, or kept in a `.rrpt` file (the same list as text), so the visual designer and the report files are optional (`samples/UsingReportLib/inline_report.ring`)
 
 ## Install with RingPM
 
@@ -14,13 +14,20 @@ ringpm install reportdesigner
 ringpm run reportdesigner            # starts the designer
 ```
 
-The package is one zip file (`extensions/reportdesigner.zip`) that `setup.ring` extracts into the Ring folder: the project goes to `ring/tools/reportdesigner/` (library, designer, samples, tests and documentation) and a loader goes to `ring/bin/load/reportlib.ring`. Any program can then use the report engine with:
+The package is one zip file (`extensions/reportdesigner.zip`) that `setup.ring` extracts into the Ring folder, like the other packages:
+
+| Folder | What is in it |
+|---|---|
+| `libraries/reportlib/` | the report engine |
+| `bin/load/reportlib.ring` | the loader: any program uses the engine with `load "reportlib.ring"` |
+| `samples/UsingReportLib/` | the samples (run them from that folder) |
+| `tools/reportdesigner/` | the designer, its tests and the documentation (`docs/html/index.html`) |
 
 ```ring
 load "reportlib.ring"
 ```
 
-The samples are in `ring/tools/reportdesigner/samples`; run them from that folder. After a change in the project, rebuild the zip with `ring tools/makepackage.ring`.
+The project folder has the same layout, so a copy of its folders into the Ring folder is an installation too. After a change in the project, rebuild the zip with `ring tools/makepackage.ring`.
 
 ## Documentation
 
@@ -36,7 +43,7 @@ ring ../../ring/tools/ringdoc/ringdoc.ring check
 ## Run the designer
 
 ```
-cd reportdesigner
+cd tools/reportdesigner
 ring reportdesigner.ring [report.rrpt]
 ```
 
@@ -46,7 +53,7 @@ Design reports with bands (report header, page header, column header, group head
 
 ```ring
 load "guilib.ring"
-load "reportdesigner/reportlib/reportlib.ring"
+load "reportlib.ring"
 
 aRows = [ ["Ali", "Cairo", 1500], ["Mona", "Giza", 2100] ]        # 2D list
 # or list of hash tables : [ [ :name = "Ali", :city = "Cairo", :salary = 1500 ], ... ]
@@ -63,16 +70,16 @@ new qApp {
 }
 ```
 
-Other methods: `setRecord(name, hash)`, `loadFromString(text)`, `setTemplate(list)` (a report written as a Ring list in the program, no .rrpt file : `samples/inline_report.ring`), `setBaseDir(dir)`, `generate()` (returns page count), `pageCount()`, `drawPage(painter, n)`.
+Other methods: `setRecord(name, hash)`, `loadFromString(text)`, `setTemplate(list)` (a report written as a Ring list in the program, no .rrpt file : `samples/UsingReportLib/inline_report.ring`), `setBaseDir(dir)`, `generate()` (returns page count), `pageCount()`, `drawPage(painter, n)`.
 
-Nested lists work as child data sets: a detail band with `source` set to the field holding the list (see `samples/orders.rrpt`).
+Nested lists work as child data sets: a detail band with `source` set to the field holding the list (see `samples/UsingReportLib/orders.rrpt`).
 
 ## Samples
 
-Run them from the `samples` folder:
+Run them from the `samples/UsingReportLib` folder:
 
 ```
-cd samples
+cd samples/UsingReportLib
 ring employees_report.ring          # 2D list + groups + aggregates
 ring orders_report.ring             # hash tables + master/detail
 ring invoice_report.ring          # branded invoice: banner, logo, cards, barcode, PAID stamp
@@ -130,7 +137,7 @@ Report > Groups adds a group (group expression + Group Header and Group Footer b
 * the page options (new page, keep together, restart page numbers, widow rows)
 * **Move up / Move down** change the nesting order, the group bands follow
 
-Tests : `tests/test_grouping.ring`.
+Tests : `tools/reportdesigner/tests/test_grouping.ring`.
 
 ### Page break controls
 
@@ -147,7 +154,7 @@ Group options (Report > Groups > Edit) :
 * **Minimum detail rows kept with the group header** (widow control, default 1)
 * **Restart page numbers** (see Page numbering)
 
-Tests : `tests/test_pagebreak.ring`.
+Tests : `tools/reportdesigner/tests/test_pagebreak.ring`.
 
 ### Conditional formatting
 
@@ -156,7 +163,7 @@ Each element can have `rules`: the first rule whose condition is true formats th
 * condition : any expression, for example `salary >= 5000`, `status = 'Late'`, `#row % 2 = 0` (zebra rows)
 * style : `property=value` pairs separated by `;`, any element property works, for example `color=#c62828; bold=1; fill=#ffebee; text=LATE {name}`
 * file format : `"rules": [ { "when": "salary < 3000", "set": "color=#b71c1c; fill=#ffebee" } ]`
-* the employees sample highlights high and low salaries; tests : `tests/test_rules.ring`
+* the employees sample highlights high and low salaries; tests : `tools/reportdesigner/tests/test_rules.ring`
 
 ## Rich text
 
@@ -170,7 +177,7 @@ Turn on **Rich text** on a text element to mix fonts inside one element. The tex
 | `<br>` | new line |
 | `&lt;` `&gt;` `&amp;` | a literal `<` `>` `&` |
 
-Fields and expressions work as usual (`Name: <b>{name}</b> - <font color="#c62828">{qty}</font>`) and their values are escaped, so a name like `Ann <Admin>` prints as is. Word wrap, alignment, vertical alignment, padding, borders, fill, rotation and `grow` apply to the whole element, and the line height follows the biggest font of each line. In the designer, **Edit content** (double click) shows buttons that wrap the selected text in tags. HTML export keeps the formatting as spans, CSV export gives the plain text. The invoice sample uses it in the notes. Tests : `tests/test_richtext.ring`.
+Fields and expressions work as usual (`Name: <b>{name}</b> - <font color="#c62828">{qty}</font>`) and their values are escaped, so a name like `Ann <Admin>` prints as is. Word wrap, alignment, vertical alignment, padding, borders, fill, rotation and `grow` apply to the whole element, and the line height follows the biggest font of each line. In the designer, **Edit content** (double click) shows buttons that wrap the selected text in tags. HTML export keeps the formatting as spans, CSV export gives the plain text. The invoice sample uses it in the notes. Tests : `tools/reportdesigner/tests/test_richtext.ring`.
 
 ## Charts
 
@@ -186,7 +193,7 @@ A **Chart** element draws `bar`, `hbar`, `line`, `area`, `pie` or `donut` charts
 | `sort`, `top` | sort by the first series (`asc`/`desc`) and keep the first N (top-N charts) |
 | `stacked`, `showvalues`, `grid`, `legend`, `colors`, `format`, `title` | appearance |
 
-Values are evaluated per row; do not use `sum()` inside them. See `samples/dashboard.rrpt`.
+Values are evaluated per row; do not use `sum()` inside them. See `samples/UsingReportLib/dashboard.rrpt`.
 
 ## Cross-tab tables
 
@@ -205,7 +212,7 @@ The **Cross-tab** tool (or element type `crosstab`) builds a pivot table from Ri
 | `rowh`, `labelw`, `grow` | row height, label column width; `grow` makes the band as tall as the table |
 | colors | `headfill`, `headcolor`, `labelfill`, `labelcolor`, `textcolor`, `totalfill`, `zebra`, `zebrafill`, `gridcolor`, `bordercolor` |
 
-The table is one element : it is not split across pages, so place it in the report header/footer or in a band of its own (the band grows with `grow`), and the columns are shared equally inside the element width. The designer canvas shows sample data. Tests : `tests/test_crosstab.ring`.
+The table is one element : it is not split across pages, so place it in the report header/footer or in a band of its own (the band grows with `grow`), and the columns are shared equally inside the element width. The designer canvas shows sample data. Tests : `tools/reportdesigner/tests/test_crosstab.ring`.
 
 ## Sub-reports
 
@@ -218,17 +225,17 @@ The **Sub-report** element prints another report file (`.rrpt`) inside a band, f
 | `params` | `name=expression; name=expression` : parameters of the sub-report (the parent's own parameters are passed too) |
 | `grow` | the band grows with the printed content |
 
-The sub-report is an ordinary report : groups, aggregates, charts, cross-tabs, conditional formatting and even other sub-reports work. It is printed as one block as wide as the element, without its page header and page footer. A sub-report is not split across pages (it moves to the next page when it does not fit), so use it for blocks shorter than a page. The designer canvas shows a placeholder with the file name. Sample : `samples/subreport_report.ring` (`make_subreport.ring` builds `order_items.rrpt` and `orders_sub.rrpt`). Tests : `tests/test_subreport.ring`.
+The sub-report is an ordinary report : groups, aggregates, charts, cross-tabs, conditional formatting and even other sub-reports work. It is printed as one block as wide as the element, without its page header and page footer. A sub-report is not split across pages (it moves to the next page when it does not fit), so use it for blocks shorter than a page. The designer canvas shows a placeholder with the file name. Sample : `samples/UsingReportLib/subreport_report.ring` (`make_subreport.ring` builds `order_items.rrpt` and `orders_sub.rrpt`). Tests : `tools/reportdesigner/tests/test_subreport.ring`.
 
 ## Barcodes
 
-Barcode `kind`: `code39`, `code128` (character set A, B or C chosen automatically; `code128a`, `code128b`, `code128c` force one), `ean13` (12 or 13 digits, check digit added) and `qr`. `data` can contain expressions. Code 128 uses the pure-Ring [ringbc](https://github.com/gaiamap/ringbc) library (MIT, unmodified, in `reportlib/thirdparty/ringbc`).
+Barcode `kind`: `code39`, `code128` (character set A, B or C chosen automatically; `code128a`, `code128b`, `code128c` force one), `ean13` (12 or 13 digits, check digit added) and `qr`. `data` can contain expressions. Code 128 uses the pure-Ring [ringbc](https://github.com/gaiamap/ringbc) library (MIT, unmodified, in `libraries/reportlib/thirdparty/ringbc`).
 
 ## QR codes
 
 A barcode element with `kind` = `qr` draws a QR code (versions 1-40, chosen automatically). `data` can contain expressions (`https://pay.example.com/invoice/{@invoiceno}`), `qrlevel` is the error correction (L, M, Q, H), `quiet` the quiet zone in modules, `fill` the background. The designer has a **QR Code** tool. The sample `invoice` has one. Text longer than the QR capacity (about 1273-2953 bytes) is rejected; the element then shows a red placeholder and `rptLastError()` tells why.
 
-QR encoding uses the pure-Ring [ringqr](https://github.com/gaiamap/ringqr) library (MIT, copied unmodified into `reportlib/thirdparty/ringqr`).
+QR encoding uses the pure-Ring [ringqr](https://github.com/gaiamap/ringqr) library (MIT, copied unmodified into `libraries/reportlib/thirdparty/ringqr`).
 
 ## Export : PDF, images, HTML, CSV
 
@@ -253,7 +260,7 @@ The preview window and the designer (File menu) have buttons for the same export
 | `htmlembed` | 1 | 0 links the original image files instead of embedding them |
 | `htmldpi` | 150 | resolution of the embedded pictures |
 
-Tests : `tests/test_export.ring`.
+Tests : `tools/reportdesigner/tests/test_export.ring`.
 
 ## Expression language
 
@@ -277,20 +284,24 @@ Formats: numbers `#,##0.00`, `0%`; dates `dd/MM/yyyy`, `dd MMM yyyy`. `{#pages}`
 * `{#sheet}` / `{#sheets}` : the physical page and the total sheets, never restarted.
 * Number styles : `{roman(#page)}` (IV), `{romanlower(#page)}` (iv), `{alpha(#page)}` (D). Example : `Page {#page} of {#pages}  -  {roman(#sheet)}`
 * Hide a page header on the first page with the band or element `visible` expression `#page > 1`.
-* Tests : `tests/test_pagenum.ring`.
+* Tests : `tools/reportdesigner/tests/test_pagenum.ring`.
 
 ## File format
 
-`.rrpt` is a Ring list in a text file (like the forms of the Ring Form Designer, sizes in mm) : `:title`, `:dataset`, `:filter`, `:sort`, `:page`, `:datasets`, `:params`, `:groups`, `:bands` (each with `:elements`). The file is Ring code that sets `aReport = [ ... ]`; it is checked with `checkRingCode` (tokenslib) before it is evaluated, so a file cannot call functions, load libraries or open windows. JSON files of the older versions are still read; `samples/convert_rrpt.ring` converts them. See `samples/*.rrpt`. Tests : `tests/test_ringlist.ring`.
+`.rrpt` is a Ring list in a text file (like the forms of the Ring Form Designer, sizes in mm) : `:title`, `:dataset`, `:filter`, `:sort`, `:page`, `:datasets`, `:params`, `:groups`, `:bands` (each with `:elements`). The file is Ring code that sets `aReport = [ ... ]`; it is checked with `checkRingCode` (tokenslib) before it is evaluated, so a file cannot call functions, load libraries or open windows. JSON files of the older versions are still read; `samples/UsingReportLib/convert_rrpt.ring` converts them. See `samples/UsingReportLib/*.rrpt`. Tests : `tools/reportdesigner/tests/test_ringlist.ring`.
 
 ## Layout
 
 ```
-reportlib/   engine (template, expression, generator, renderer, preview, Report API)
-designer/    designer UI layers
-samples/     templates + sample apps (employees: 2D list + groups, orders: hash lists + master/detail)
-tests/       test_engine.ring, test_designer.ring, test_preview.ring, try_rotate.ring (simulated rotate-handle drag + screenshot); run from tests/
-             test_mouse.ring (canvas mouse + keyboard interaction through the real handlers)
+libraries/reportlib/            engine (template, expression, generator, renderer, preview, Report API)
+bin/load/reportlib.ring         the loader: load "reportlib.ring"
+tools/reportdesigner/           reportdesigner.ring + designer/ (UI layers) + tests/
+samples/UsingReportLib/         templates + sample apps (employees: 2D list + groups, orders: hash lists + master/detail)
+docs/                           the documentation (ringdoc)
+tools/makepackage.ring          builds extensions/reportdesigner.zip
+
+tests (in tools/reportdesigner/tests/, run from that folder): test_engine.ring, test_designer.ring, test_preview.ring,
+try_rotate.ring (simulated rotate-handle drag + screenshot), test_mouse.ring (canvas mouse + keyboard interaction through the real handlers)
 ```
 
-Run scripts from their own folder. Regenerate the sample templates with `ring make_templates.ring` in `samples/`.
+Run scripts from their own folder. Regenerate the sample templates with `ring make_templates.ring` in `samples/UsingReportLib/`.

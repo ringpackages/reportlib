@@ -1,6 +1,6 @@
 # A report from a 2D Ring list: the pages, the CSV and the PDF are made without a window
 load "guilib.ring"
-load "../../reportlib/reportlib.ring"
+load "reportlib.ring"
 
 aCities = [ "Cairo", "Alexandria", "Giza", "Luxor" ]
 aDepts  = [ "Sales", "Support", "Development", "Finance" ]
@@ -10,7 +10,7 @@ for i = 1 to 45 {
 }
 
 new qApp {
-	oReport = new Report("../../samples/employees.rrpt")
+	oReport = new Report("../../samples/UsingReportLib/employees.rrpt")
 	oReport.setData("employees", aRows, [ "name", "department", "age", "salary", "city" ])
 	? "pages : " + oReport.generate()
 	oReport.exportCSV("list_report.csv")

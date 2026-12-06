@@ -1,7 +1,7 @@
 # A template built in code: title, column headers, a group by city with a subtotal, a grand total and page numbers.
 # The report is then given to Report with setTemplate, no file is needed.
 load "guilib.ring"
-load "../../reportlib/reportlib.ring"
+load "reportlib.ring"
 
 oTpl = new ReportTemplate()
 oTpl.newReport()

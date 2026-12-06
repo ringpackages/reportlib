@@ -60,4 +60,4 @@ These two are described in [Cross-tabs and sub-reports](crosstabs-subreports.htm
 
 ## The elements in the samples
 
-![Dashboard sample: KPI tiles and charts](img/shots/sample-dashboard_report.png "samples/dashboard_report.ring")
+![Dashboard sample: KPI tiles and charts](img/shots/sample-dashboard_report.png "samples/UsingReportLib/dashboard_report.ring")

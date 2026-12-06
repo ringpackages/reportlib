@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Report class · Report Designer</title>
-<meta name="description" content="The class that a Ring app uses; everything else in reportlib/ is behind it.">
+<meta name="description" content="The class that a Ring app uses; everything else in libraries/reportlib/ is behind it.">
 <link rel="stylesheet" href="assets/style.css">
 <script>window.SITE_ROOT="";</script>
 <script src="assets/search-index.js"></script>
@@ -47,9 +47,9 @@
 </nav>
 <main>
 <article>
-<h1>The Report class</h1><p class="lead">The class that a Ring app uses; everything else in reportlib/ is behind it.</p>
+<h1>The Report class</h1><p class="lead">The class that a Ring app uses; everything else in libraries/reportlib/ is behind it.</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"reportdesigner/reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
 	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"employees.rrpt"</span>)      <span class="c"># the template file; use "new Report" for an empty one</span>
@@ -64,7 +64,7 @@
 <h2 id="a-report-in-the-code-without-the-designer">A report in the code, without the designer<a class="anchor" href="#a-report-in-the-code-without-the-designer">#</a></h2>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/examples/code_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A report defined in the code: no .rrpt file and no designer</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 
 aReport = [
 	:title = <span class="s">"Product Stock"</span>,
@@ -368,7 +368,7 @@ aProducts = [
 <p>It opens the same preview window as the report file in <a href="index.html#a-report-file-used-from-ring-code">A report file, used from Ring code</a> (see the picture there), because the list in the code is the same one that the file holds.</p>
 <p>What the list contains:</p>
 <ul><li>a <strong>report header</strong> with a rounded gradient shape (<code>:fill</code>, <code>:fill2</code>, <code>:gradient</code>), the title in Georgia, and the total of the report in <code>{sum(qty * price)}</code></li><li>a <strong>column header</strong> with captions on a dark fill</li><li>a <strong>detail band</strong> that prints once for each of the 10 records. Its <code>:rules</code> give the zebra rows (<code>#row % 2 = 0</code>) and mark a quantity under 20 in red</li><li>a <strong>report footer</strong> with a line and the totals, and a <strong>page footer</strong> with <code>Page {#page} of {#pages}</code></li></ul>
-<p>The complete example, with groups, totals and page numbers, is <code>samples/inline_report.ring</code> (<a href="#a-template-without-a-file">A template without a file</a> below).</p>
+<p>The complete example, with groups, totals and page numbers, is <code>samples/UsingReportLib/inline_report.ring</code> (<a href="#a-template-without-a-file">A template without a file</a> below).</p>
 <p>The list is the same one that the designer saves, so the two ways mix. To keep a report that you wrote in code as a file that the designer can open:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oTpl = <span class="k">new</span> <span class="t">ReportTemplate</span>()
 oTpl.aData = aReport
@@ -377,10 +377,10 @@ oTpl.<span class="f">saveFile</span>(<span class="s">"pricelist.rrpt"</span>)</c
 <p>And a report that you drew in the designer can be loaded with <code>new Report("pricelist.rrpt")</code>, or the text of the file can be pasted into your program: it is already <code>aReport = [ ... ]</code>.</p>
 <h2 id="a-template-without-a-file">A template without a file<a class="anchor" href="#a-template-without-a-file">#</a></h2>
 <p>A template is a Ring list, so a program can define the report itself and give it to <code>setTemplate</code>: no <code>.rrpt</code> file is read or written. The list has the structure of the <a href="template-format.html">.rrpt file</a> (<code>:page</code>, <code>:datasets</code>, <code>:groups</code>, <code>:bands</code> with their <code>:elements</code>), and what you leave out takes its default: element ids, the page margins you do not set and so on.</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/inline_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : a report written as a Ring list inside the program, no .rrpt file (Report.setTemplate)</span>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingReportLib/inline_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : a report written as a Ring list inside the program, no .rrpt file (Report.setTemplate)</span>
 <span class="c"># Run from this folder :  ring inline_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 
 aReport = [
 	:title = <span class="s">"Price list"</span>,
@@ -568,7 +568,7 @@ aProducts = [
 		exec()
 	}
 }</code></pre></div>
-<figure class="shot"><img src="img/shots/sample-inline_report.png" alt="The report of inline_report.ring" loading="lazy"><figcaption>samples/inline_report.ring</figcaption></figure>
+<figure class="shot"><img src="img/shots/sample-inline_report.png" alt="The report of inline_report.ring" loading="lazy"><figcaption>samples/UsingReportLib/inline_report.ring</figcaption></figure>
 <p>Three ways to get a template without a file:</p>
 <div class="tablewrap"><table><thead><tr><th>Way</th><th>Use it when</th></tr></thead><tbody><tr><td>a list literal, as above</td><td>the report is small and belongs to the program</td></tr><tr><td><code>ReportTemplate</code> calls (<code>addBand</code>, <code>addElementTo</code>), then <code>setTemplate(oTpl.aData)</code></td><td>the report is built by a loop or from data (<a href="tutorial.html#in-code">Your first report</a>)</td></tr><tr><td><code>loadFromString(cText)</code></td><td>the text of a report file comes from somewhere else (a database, a web request). It is checked like a file (<a href="template-format.html#reading-is-checked">The .rrpt file</a>)</td></tr></tbody></table></div>
 <div class="callout note"><span class="t">Note</span><p><code>setTemplate</code> takes the list as it is and does not run the security check, because a list in your program is not a file. Text that comes from outside goes through <code>loadFromString</code>.</p></div>

@@ -53,13 +53,13 @@
 <ul><li><strong>condition</strong>: any expression, for example <code>salary &gt;= 5000</code>, <code>status = 'Late'</code>, <code>#row % 2 = 0</code> (zebra rows)</li><li><strong>style</strong>: <code>property=value</code> pairs separated by <code>;</code>. Any element property works: <code>color=#c62828; bold=1; fill=#ffebee; text=LATE {name}</code></li></ul>
 <p>In the file:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>:rules = [ [ :when = <span class="s">"salary &lt; 3000"</span>, :set = <span class="s">"color=#b71c1c; fill=#ffebee"</span> ] ]</code></pre></div>
-<p>In code (see <code>samples/make_more.ring</code>), a rule is a pair <code>when</code>, <code>set</code>:</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/make_more.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Builds more sample templates : sales matrix, gradebook, stock report, certificate.</span>
+<p>In code (see <code>samples/UsingReportLib/make_more.ring</code>), a rule is a pair <code>when</code>, <code>set</code>:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingReportLib/make_more.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Builds more sample templates : sales matrix, gradebook, stock report, certificate.</span>
 <span class="c"># They use cross-tabs, conditional formatting, page numbering per group, cover page, rich text and QR codes.</span>
 <span class="c"># (Normally you design such reports visually with reportdesigner.ring.)</span>
 <span class="c"># Run from this folder :  ring make_more.ring</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 
 makeSalesMatrix()
 makeGradebook()
@@ -283,13 +283,13 @@ makeCertificate()
 	txt(oTpl, nDet, <span class="n">200</span>, <span class="n">166</span>, <span class="n">70</span>, <span class="n">8</span>, <span class="s">"{date}"</span>, [ :fontsize = <span class="n">11</span>,:align = <span class="s">"center"</span>,:color = <span class="s">"#4a4a4a"</span> ])
 	oTpl.<span class="f">saveFile</span>(<span class="s">"certificate.rrpt"</span>)</code></pre></div>
 <p>The gradebook colors scores under 50 red and 90 or more green, and the inventory report puts out-of-stock rows on red:</p>
-<figure class="shot"><img src="img/shots/sample-stock_report.png" alt="The inventory sample: rules on low stock" loading="lazy"><figcaption>samples/stock_report.ring</figcaption></figure>
+<figure class="shot"><img src="img/shots/sample-stock_report.png" alt="The inventory sample: rules on low stock" loading="lazy"><figcaption>samples/UsingReportLib/stock_report.ring</figcaption></figure>
 <h2 id="rich-text">Rich text<a class="anchor" href="#rich-text">#</a></h2>
 <p>Turn on <strong>Rich text</strong> on a text element to mix fonts inside one element. The text is a small HTML subset:</p>
 <div class="tablewrap"><table><thead><tr><th>Markup</th><th>Effect</th></tr></thead><tbody><tr><td><code>&lt;b&gt;..&lt;/b&gt;</code>, <code>&lt;i&gt;..&lt;/i&gt;</code>, <code>&lt;u&gt;..&lt;/u&gt;</code></td><td>bold, italic, underline</td></tr><tr><td><code>&lt;font color="#c62828" size="14" face="Georgia"&gt;..&lt;/font&gt;</code></td><td>color, size (points), font name</td></tr><tr><td><code>&lt;big&gt;..&lt;/big&gt;</code>, <code>&lt;small&gt;..&lt;/small&gt;</code></td><td>2 points bigger or smaller</td></tr><tr><td><code>&lt;br&gt;</code></td><td>a new line</td></tr><tr><td><code>&amp;lt;</code> <code>&amp;gt;</code> <code>&amp;amp;</code></td><td>a literal <code>&lt;</code>, <code>&gt;</code> or <code>&amp;</code></td></tr></tbody></table></div>
 <p>Fields and expressions work as usual: <code>Name: &lt;b&gt;{name}&lt;/b&gt; - &lt;font color="#c62828"&gt;{qty}&lt;/font&gt;</code>. Their values are escaped, so a name like <code>Ann &lt;Admin&gt;</code> prints as it is. Word wrap, alignment, padding, borders, fill, rotation and <code>grow</code> apply to the whole element; the line height follows the biggest font of each line.</p>
 <p>In the designer, the content editor of a rich text element has buttons that wrap the selected text in tags. HTML export keeps the formatting as spans; CSV export gives the plain text.</p>
-<figure class="shot"><img src="img/shots/sample-certificate_report.png" alt="The certificate sample uses rich text, a rotated seal and a QR code" loading="lazy"><figcaption>samples/certificate_report.ring</figcaption></figure>
+<figure class="shot"><img src="img/shots/sample-certificate_report.png" alt="The certificate sample uses rich text, a rotated seal and a QR code" loading="lazy"><figcaption>samples/UsingReportLib/certificate_report.ring</figcaption></figure>
 <h2 id="rotation">Rotation<a class="anchor" href="#rotation">#</a></h2>
 <p><code>rotate</code> (degrees, clockwise) works on every element: text, line, shape, image, barcode, QR code and chart.</p>
 <ul><li>90 and 270 degrees give vertical labels: the text wraps along the element height.</li><li>Other angles turn the whole element around its center; the fill, border and clipping rotate with it (stamps, watermarks, corner ribbons, tilted photos).</li><li>In the designer drag the round handle above the selected element (<a href="designer.html#the-rotate-handle">The designer</a>), or type the angle in the <code>rotate</code> property.</li></ul>

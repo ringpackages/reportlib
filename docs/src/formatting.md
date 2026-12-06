@@ -16,13 +16,13 @@ In the file:
 :rules = [ [ :when = "salary < 3000", :set = "color=#b71c1c; fill=#ffebee" ] ]
 ```
 
-In code (see `samples/make_more.ring`), a rule is a pair `when`, `set`:
+In code (see `samples/UsingReportLib/make_more.ring`), a rule is a pair `when`, `set`:
 
-{{file:samples/make_more.ring}}
+{{file:samples/UsingReportLib/make_more.ring}}
 
 The gradebook colors scores under 50 red and 90 or more green, and the inventory report puts out-of-stock rows on red:
 
-![The inventory sample: rules on low stock](img/shots/sample-stock_report.png "samples/stock_report.ring")
+![The inventory sample: rules on low stock](img/shots/sample-stock_report.png "samples/UsingReportLib/stock_report.ring")
 
 ## Rich text
 
@@ -40,7 +40,7 @@ Fields and expressions work as usual: `Name: <b>{name}</b> - <font color="#c6282
 
 In the designer, the content editor of a rich text element has buttons that wrap the selected text in tags. HTML export keeps the formatting as spans; CSV export gives the plain text.
 
-![The certificate sample uses rich text, a rotated seal and a QR code](img/shots/sample-certificate_report.png "samples/certificate_report.ring")
+![The certificate sample uses rich text, a rotated seal and a QR code](img/shots/sample-certificate_report.png "samples/UsingReportLib/certificate_report.ring")
 
 ## Rotation
 

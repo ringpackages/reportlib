@@ -14,8 +14,8 @@ A report is a Ring list: its page, data sets, groups, bands and the elements in 
 
 | Part | What it is |
 |---|---|
-| **The engine** | `reportlib/`, a library: your app gives it a report (a list in the code, or a file) and Ring lists as data, and it previews, prints or exports the result. This is all that a program needs |
-| **The designer** | `reportdesigner.ring`, a RingQt window with bands, a canvas, a property grid, a data tree and undo/redo. Use it when you prefer to draw the report; it writes the `.rrpt` file |
+| **The engine** | `libraries/reportlib/`, a library: your app gives it a report (a list in the code, or a file) and Ring lists as data, and it previews, prints or exports the result. This is all that a program needs |
+| **The designer** | `tools/reportdesigner/reportdesigner.ring`, a RingQt window with bands, a canvas, a property grid, a data tree and undo/redo. Use it when you prefer to draw the report; it writes the `.rrpt` file |
 
 ![The same report in the designer](img/shots/designer-code.png "reportdesigner.ring docs/examples/code_report.rrpt")
 
@@ -51,7 +51,7 @@ Its output:
 
 ## Requirements
 
-Ring 1.29 or later with RingQt (`load "guilib.ring"`). Windows is the platform that the project is tested on. The QR code and Code 128 encoders are pure Ring libraries ([ringqr](https://github.com/gaiamap/ringqr) and [ringbc](https://github.com/gaiamap/ringbc), MIT) that are copied into `reportlib/thirdparty`.
+Ring 1.29 or later with RingQt (`load "guilib.ring"`). Windows is the platform that the project is tested on. The QR code and Code 128 encoders are pure Ring libraries ([ringqr](https://github.com/gaiamap/ringqr) and [ringbc](https://github.com/gaiamap/ringbc), MIT) that are copied into `libraries/reportlib/thirdparty`.
 
 ## Where to go next
 

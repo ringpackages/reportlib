@@ -48,7 +48,7 @@
 <main>
 <article>
 <h1>The .rrpt file</h1><p class="lead">A report template is a Ring list in a text file, like the forms of the Ring Form Designer; sizes are in millimeters.</p>
-<p>The designer saves it and <code>Report</code> reads it. You can also write it by hand or build it in code (see <code>samples/make_more.ring</code>).</p>
+<p>The designer saves it and <code>Report</code> reads it. You can also write it by hand or build it in code (see <code>samples/UsingReportLib/make_more.ring</code>).</p>
 <h2 id="the-format">The format<a class="anchor" href="#the-format">#</a></h2>
 <p>The file is Ring code that sets one list, <code>aReport</code>. Pairs are written as <code>:key = value</code>, lists as <code>[ ... ]</code>:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Ring Report Designer File</span>
@@ -73,7 +73,7 @@ aReport = [
 <p>A report file is code, so it is checked before it is run, the way the Ring Form Designer checks its form files: <code>checkRingCode</code> of the <code>tokenslib</code> library reads the tokens of the text and refuses it when it has a keyword (<code>load</code>, <code>new</code>, <code>see</code>, <code>for</code> ...) or one of the operators <code>? ( ) { } .</code>. What is left is literals, names, lists, <code>=</code>, <code>+</code> and <code>,</code>: a file cannot call a function, load a library or open a window. A file that does not pass is not loaded and <code>rptLastError()</code> says so.</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oReport = <span class="k">new</span> <span class="t">Report</span>
 <span class="k">if</span> <span class="k">not</span> oReport.<span class="f">loadFromString</span>(cText) { ? oReport.<span class="f">lastError</span>() }</code></pre></div>
-<p>Convert old JSON files with <code>samples/convert_rrpt.ring</code>:</p>
+<p>Convert old JSON files with <code>samples/UsingReportLib/convert_rrpt.ring</code>:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd samples
 ring convert_rrpt.ring old1.rrpt old2.rrpt</code></pre></div>
 <h2 id="the-top-level">The top level<a class="anchor" href="#the-top-level">#</a></h2>
@@ -84,7 +84,7 @@ ring convert_rrpt.ring old1.rrpt old2.rrpt</code></pre></div>
 <p>Every element has <code>id</code>, <code>type</code> (<code>text</code>, <code>line</code>, <code>shape</code>, <code>image</code>, <code>barcode</code>, <code>chart</code>, <code>crosstab</code>, <code>subreport</code>), <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>, and the properties of its type (<a href="elements.html">Elements</a>). Unknown or missing properties take their defaults.</p>
 <h2 id="an-example">An example<a class="anchor" href="#an-example">#</a></h2>
 <p>The employees sample, folded:</p>
-<details class="src"><summary>samples/employees.rrpt</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/employees.rrpt</span><button class="copy" type="button">Copy</button></div><pre><code># Ring Report Designer File
+<details class="src"><summary>samples/UsingReportLib/employees.rrpt</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingReportLib/employees.rrpt</span><button class="copy" type="button">Copy</button></div><pre><code># Ring Report Designer File
 aReport = [
 	:version = 1,
 	:title = "Employees by City",

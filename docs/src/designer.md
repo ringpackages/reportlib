@@ -5,7 +5,7 @@ lead: The window, the tools, the mouse and the keyboard.
 
 ## The window
 
-![The invoice sample in the designer](img/shots/designer-invoice.png "reportdesigner.ring samples/invoice.rrpt")
+![The invoice sample in the designer](img/shots/designer-invoice.png "reportdesigner.ring samples/UsingReportLib/invoice.rrpt")
 
 | Area | What it does |
 |---|---|
@@ -69,7 +69,7 @@ Right click an element for Edit content, Conditional formatting, Cut, Copy, Past
 For automated checks the designer can grab itself and close:
 
 ```
-ring reportdesigner.ring samples/dashboard.rrpt --shot out.png
+ring reportdesigner.ring ../../samples/UsingReportLib/dashboard.rrpt --shot out.png
 ```
 
 The pictures of this documentation were made with it (`docs/tools/makeshots.ring`).

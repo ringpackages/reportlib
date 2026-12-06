@@ -9,7 +9,7 @@ The designer and the library print Arabic as it must be: the letters are joined 
 * the **right-to-left** setting, so that the text keeps its order when Arabic words, numbers and Latin words are mixed;
 * a **mirrored layout**: in an Arabic table the first column is on the right.
 
-The samples of this page are complete reports. Run them from the `samples` folder, for example `ring ar_invoice_report.ring`.
+The samples of this page are complete reports. Run them from the `samples/UsingReportLib` folder, for example `ring ar_invoice_report.ring`.
 
 {{gallery:arabic}}
 
@@ -52,7 +52,7 @@ In a right-to-left report the first column is on the right, the title is at the 
 * the left and right margins are exchanged;
 * the report is marked right to left (`page.rtl`).
 
-It is one action for undo, and a second **Mirror Layout** restores the design. The same thing in code is `oTpl.mirrorLayout()` on a `ReportTemplate`, which is how the samples are made (`samples/make_arabic.ring`): every template is written in the natural way, the first column at the left and `align = "left"` for "start of the text", and ends with:
+It is one action for undo, and a second **Mirror Layout** restores the design. The same thing in code is `oTpl.mirrorLayout()` on a `ReportTemplate`, which is how the samples are made (`samples/UsingReportLib/make_arabic.ring`): every template is written in the natural way, the first column at the left and `align = "left"` for "start of the text", and ends with:
 
 ```ring
 oTpl.mirrorLayout()
@@ -67,9 +67,9 @@ oTpl.saveFile("ar_employees.rrpt")
 
 A report written as a Ring list needs no file and no designer ([The Report class](api.html)). For a right-to-left report the list has `:rtl = 1` in the page and the coordinates are already mirrored: the first column has the largest `x`.
 
-{{file:samples/ar_inline_report.ring}}
+{{file:samples/UsingReportLib/ar_inline_report.ring}}
 
-![An Arabic report written in the program](img/shots/arabic-ar_inline_report.png "samples/ar_inline_report.ring")
+![An Arabic report written in the program](img/shots/arabic-ar_inline_report.png "samples/UsingReportLib/ar_inline_report.ring")
 
 ## Arabic digits, month and day names
 

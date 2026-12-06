@@ -50,15 +50,17 @@
 <h1>Getting started</h1><p class="lead">Run the designer, run a sample, and use a report from your own program.</p>
 <h2 id="run-the-designer">Run the designer<a class="anchor" href="#run-the-designer">#</a></h2>
 <p>Run the scripts from their own folder: the designer finds its files relative to it.</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd reportdesigner
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ringpm run reportdesigner</code></pre></div>
+<p>or, from the Ring folder:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd tools/reportdesigner
 ring reportdesigner.ring
-ring reportdesigner.ring samples/invoice.rrpt      # open a report at startup</code></pre></div>
+ring reportdesigner.ring ../../samples/UsingReportLib/invoice.rrpt      # open a report at startup</code></pre></div>
 <p>A new report has a report header, a page header, a column header, a detail band and a page footer. Use <strong>Report &gt; Data Sets and Parameters</strong> to declare the fields (they appear in the Data panel), then place text elements with <code>{field}</code> expressions in the detail band and press <strong>F5</strong> to preview.</p>
 <div class="callout tip"><span class="t">Tip</span><p><strong>File &gt; Load Sample Data</strong> fills the designer with JSON data so that the preview shows real rows while you design.</p></div>
 <div class="callout tip"><span class="t">Tip</span><p>New to the designer? <a href="tutorial.html">Your first report</a> builds a grouped report step by step, in the designer and in code.</p></div>
 <h2 id="run-a-sample">Run a sample<a class="anchor" href="#run-a-sample">#</a></h2>
-<p>Each sample is a small program with its own file in <code>samples/</code>:</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd samples
+<p>Each sample is a small program with its own file in <code>samples/UsingReportLib/</code>:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd samples/UsingReportLib
 ring invoice_report.ring            # the preview window
 ring invoice_report.ring --pdf      # write invoice.pdf instead</code></pre></div>
 <p>The <a href="samples.html">Samples</a> page lists all of them with a picture and the source.</p>
@@ -66,7 +68,7 @@ ring invoice_report.ring --pdf      # write invoice.pdf instead</code></pre></di
 <p>Load the library, create a <code>Report</code> from a template, give it data and call one of the output methods:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/examples/list_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A report from a 2D Ring list: the pages, the CSV and the PDF are made without a window</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 
 aCities = [ <span class="s">"Cairo"</span>, <span class="s">"Alexandria"</span>, <span class="s">"Giza"</span>, <span class="s">"Luxor"</span> ]
 aDepts  = [ <span class="s">"Sales"</span>, <span class="s">"Support"</span>, <span class="s">"Development"</span>, <span class="s">"Finance"</span> ]
@@ -76,7 +78,7 @@ aRows = []
 }
 
 <span class="k">new</span> <span class="t">qApp</span> {
-	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/employees.rrpt"</span>)
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/UsingReportLib/employees.rrpt"</span>)
 	oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows, [ <span class="s">"name"</span>, <span class="s">"department"</span>, <span class="s">"age"</span>, <span class="s">"salary"</span>, <span class="s">"city"</span> ])
 	? <span class="s">"pages : "</span> + oReport.<span class="f">generate</span>()
 	oReport.<span class="f">exportCSV</span>(<span class="s">"list_report.csv"</span>)
@@ -92,7 +94,7 @@ pdf   : 1</code></pre></div>
 <p>The data can also be a list of hash tables (a list of <code>[key,value]</code> pairs per row). The columns are only needed for a 2D list:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/examples/hash_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The same kind of data as a list of hash tables, exported as CSV with a semicolon</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 
 aRows = [
 	[ :name = <span class="s">"Ali"</span>,  :department = <span class="s">"Sales"</span>,   :age = <span class="n">31</span>, :salary = <span class="n">4100</span>, :city = <span class="s">"Cairo"</span> ],
@@ -101,7 +103,7 @@ aRows = [
 ]
 
 <span class="k">new</span> <span class="t">qApp</span> {
-	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/employees.rrpt"</span>)
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/UsingReportLib/employees.rrpt"</span>)
 	oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows, [])		<span class="c"># columns are only needed for 2D lists</span>
 	oReport.<span class="f">setOption</span>(<span class="s">"csvseparator"</span>, <span class="s">";"</span>)
 	oReport.<span class="f">exportCSV</span>(<span class="s">"hash_report.csv"</span>)
@@ -114,7 +116,7 @@ Mona;Support;28;3,900.00
 Omar;Sales;45;5,200.00</code></pre></div>
 <div class="callout note"><span class="t">Note</span><p><code>new qApp {}</code> is needed because the pages are drawn with Qt. A program that only prints or exports does not need <code>exec()</code>; call <code>exec()</code> after <code>preview()</code> to keep the preview window open.</p></div>
 <h2 id="the-folders">The folders<a class="anchor" href="#the-folders">#</a></h2>
-<div class="tablewrap"><table><thead><tr><th>Folder</th><th>What is in it</th></tr></thead><tbody><tr><td><code>reportdesigner.ring</code></td><td>the program of the designer</td></tr><tr><td><code>reportlib/</code></td><td>the engine: template, expression, generator, renderer, preview window, <code>Report</code> class</td></tr><tr><td><code>designer/</code></td><td>the layers of the designer window</td></tr><tr><td><code>samples/</code></td><td>templates (<code>.rrpt</code>), sample programs, sample data (<code>sampledata.ring</code>) and images</td></tr><tr><td><code>tests/</code></td><td>the tests (see <a href="testing.html">Tests and architecture</a>)</td></tr><tr><td><code>docs/</code></td><td>this documentation</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Folder</th><th>What is in it</th></tr></thead><tbody><tr><td><code>libraries/reportlib/</code></td><td>the engine: template, expression, generator, renderer, preview window, <code>Report</code> class. <code>load "reportlib.ring"</code> loads it</td></tr><tr><td><code>tools/reportdesigner/</code></td><td>the designer (<code>reportdesigner.ring</code>, with its layers in <code>designer/</code>) and the tests (<code>tests/</code>, see <a href="testing.html">Tests and architecture</a>)</td></tr><tr><td><code>samples/UsingReportLib/</code></td><td>templates (<code>.rrpt</code>), sample programs, sample data (<code>sampledata.ring</code>) and images</td></tr><tr><td><code>bin/load/reportlib.ring</code></td><td>the loader that makes <code>load "reportlib.ring"</code> work in every program</td></tr><tr><td><code>docs/</code></td><td>this documentation</td></tr></tbody></table></div>
 <div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="designer.html"><small>Next</small>The designer</a></div>
 <footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
 </article>

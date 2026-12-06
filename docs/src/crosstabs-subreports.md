@@ -7,7 +7,7 @@ lead: Pivot tables from a list, and a report inside a band.
 
 The **Cross-tab** element builds a pivot table: one row per distinct *row expression*, one column per distinct *column expression*, and the *value expression* aggregated in each cell.
 
-![Two heat-map cross-tabs of the sales matrix](img/shots/sample-salesmatrix_report.png "samples/salesmatrix_report.ring")
+![Two heat-map cross-tabs of the sales matrix](img/shots/sample-salesmatrix_report.png "samples/UsingReportLib/salesmatrix_report.ring")
 
 | Property | Meaning |
 |---|---|
@@ -37,6 +37,6 @@ The **Sub-report** element prints another `.rrpt` file inside a band, fed by its
 
 The sub-report is an ordinary report: groups, aggregates, charts, cross-tabs, conditional formatting and even other sub-reports work. It prints as one block as wide as the element, without its page header and footer. It is **not split across pages** (it moves to the next page if it does not fit), so use it for blocks shorter than a page. The designer shows a placeholder with the file name.
 
-The sample program `samples/subreport_report.ring` prints orders, each with its items from `samples/order_items.rrpt`; `make_subreport.ring` builds the two templates.
+The sample program `samples/UsingReportLib/subreport_report.ring` prints orders, each with its items from `samples/UsingReportLib/order_items.rrpt`; `make_subreport.ring` builds the two templates.
 
-{{file:samples/subreport_report.ring}}
+{{file:samples/UsingReportLib/subreport_report.ring}}

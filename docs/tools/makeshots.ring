@@ -1,11 +1,11 @@
 # Makes the pictures of the documentation (docs/html/img/shots):
 #  - the first page of every sample report, for the samples gallery
-#  - some screenshots of the designer window (ring reportdesigner.ring file.rrpt --shot out.png)
+#  - some screenshots of the designer window (ring tools/reportdesigner/reportdesigner.ring file.rrpt --shot out.png)
 # Run from the docs folder :  ring tools/makeshots.ring
 load "guilib.ring"
-load "../reportlib/reportlib.ring"
-load "../samples/sampledata.ring"
-load "../samples/sampledata_ar.ring"
+load "reportlib.ring"
+load "../samples/UsingReportLib/sampledata.ring"
+load "../samples/UsingReportLib/sampledata_ar.ring"
 
 cOut = currentdir() + "/html/img/shots/"
 if not direxists("html") { system("mkdir html") }
@@ -29,7 +29,7 @@ aSamples = [
 
 new qApp {
 	for aSample in aSamples {
-		oReport = new Report("../samples/" + aSample[2] + ".rrpt")
+		oReport = new Report("../samples/UsingReportLib/" + aSample[2] + ".rrpt")
 		oReport.setParam("currency", "EUR")
 		cCode = "aRowsNow = " + aSample[4] + "()"
 		eval(cCode)
@@ -52,7 +52,7 @@ for i = 1 to 45 {
 	aEmp + [ "Employee " + i, aDepts[i % 4 + 1], 22 + (i * 7) % 30, 3000 + (i * 137) % 4000 + 0.5, aCities[i % 4 + 1] ]
 }
 new qApp {
-	oReport = new Report("../samples/employees.rrpt")
+	oReport = new Report("../samples/UsingReportLib/employees.rrpt")
 	oReport.setData("employees", aEmp, [ "name", "department", "age", "salary", "city" ])
 	oReport.exportImages("html/img/shots/tmp_employees", 90)
 	cFinal = "html/img/shots/sample-employees_report.png"
@@ -69,9 +69,9 @@ if fexists("html/img/shots/tmp_build1.png") {
 }
 
 # The inline sample : a copy of the program that saves the page as a picture
-write("../samples/inline_shot_tmp.ring", substr(read("../samples/inline_report.ring"), 'oReport.exportPDF("inline.pdf")', 'oReport.exportImages("../docs/html/img/shots/tmp_inline", 90)'))
-system('cd ../samples  &&  "' + exefilename() + '" inline_shot_tmp.ring --pdf')
-remove("../samples/inline_shot_tmp.ring")
+write("../samples/UsingReportLib/inline_shot_tmp.ring", substr(read("../samples/UsingReportLib/inline_report.ring"), 'oReport.exportPDF("inline.pdf")', 'oReport.exportImages("../../docs/html/img/shots/tmp_inline", 90)'))
+system('cd ../samples/UsingReportLib  &&  "' + exefilename() + '" inline_shot_tmp.ring --pdf')
+remove("../samples/UsingReportLib/inline_shot_tmp.ring")
 if fexists("html/img/shots/tmp_inline1.png") {
 	if fexists("html/img/shots/sample-inline_report.png") { remove("html/img/shots/sample-inline_report.png") }
 	rename("html/img/shots/tmp_inline1.png", "html/img/shots/sample-inline_report.png")
@@ -91,7 +91,7 @@ aArabic = [
 ]
 new qApp {
 	for aArItem in aArabic {
-		oArRep = new Report("../samples/" + aArItem[2] + ".rrpt")
+		oArRep = new Report("../samples/UsingReportLib/" + aArItem[2] + ".rrpt")
 		eval("aArRows = " + aArItem[4] + "()")
 		oArRep.setData(aArItem[3], aArRows, [])
 		nArFiles = oArRep.exportImages("html/img/shots/tmp_" + aArItem[1], 90)
@@ -103,9 +103,9 @@ new qApp {
 	}
 }
 # the inline Arabic sample : a copy of the program that saves the page as a picture
-write("../samples/ar_inline_shot_tmp.ring", substr(read("../samples/ar_inline_report.ring"), 'oReport.exportPDF("ar_inline.pdf")', 'oReport.exportImages("../docs/html/img/shots/tmp_arinline", 90)'))
-system('cd ../samples  &&  "' + exefilename() + '" ar_inline_shot_tmp.ring --pdf')
-remove("../samples/ar_inline_shot_tmp.ring")
+write("../samples/UsingReportLib/ar_inline_shot_tmp.ring", substr(read("../samples/UsingReportLib/ar_inline_report.ring"), 'oReport.exportPDF("ar_inline.pdf")', 'oReport.exportImages("../../docs/html/img/shots/tmp_arinline", 90)'))
+system('cd ../samples/UsingReportLib  &&  "' + exefilename() + '" ar_inline_shot_tmp.ring --pdf')
+remove("../samples/UsingReportLib/ar_inline_shot_tmp.ring")
 if fexists("html/img/shots/tmp_arinline1.png") {
 	if fexists("html/img/shots/arabic-ar_inline_report.png") { remove("html/img/shots/arabic-ar_inline_report.png") }
 	rename("html/img/shots/tmp_arinline1.png", "html/img/shots/arabic-ar_inline_report.png")
@@ -121,17 +121,17 @@ remove("examples/code_report_save_tmp.ring")
 see "code_report.rrpt : " + fexists("examples/code_report.rrpt") + nl
 
 # The designer window : each run opens the window, grabs it and closes it
-cDesigner = currentdir() + "/../reportdesigner.ring"
+cDesigner = currentdir() + "/../tools/reportdesigner/reportdesigner.ring"
 aWindows = [
-	[ "designer-invoice", "samples/invoice.rrpt" ],
-	[ "designer-gradebook", "samples/gradebook.rrpt" ],
-	[ "designer-dashboard", "samples/dashboard.rrpt" ],
-	[ "designer-code", "docs/examples/code_report.rrpt" ],
-	[ "designer-arabic", "samples/ar_invoice.rrpt" ]
+	[ "designer-invoice", "../../samples/UsingReportLib/invoice.rrpt" ],
+	[ "designer-gradebook", "../../samples/UsingReportLib/gradebook.rrpt" ],
+	[ "designer-dashboard", "../../samples/UsingReportLib/dashboard.rrpt" ],
+	[ "designer-code", "../../docs/examples/code_report.rrpt" ],
+	[ "designer-arabic", "../../samples/UsingReportLib/ar_invoice.rrpt" ]
 ]
 for aWin in aWindows {
 	cShot = currentdir() + "/html/img/shots/" + aWin[1] + ".png"
-	system('cd ..  &&  "' + exefilename() + '" reportdesigner.ring ' + aWin[2] + ' --shot "' + cShot + '"')
+	system('cd ../tools/reportdesigner  &&  "' + exefilename() + '" reportdesigner.ring ' + aWin[2] + ' --shot "' + cShot + '"')
 	see aWin[1] + " : " + fexists(cShot) + nl
 }
 

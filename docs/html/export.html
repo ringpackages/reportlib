@@ -65,7 +65,7 @@ oReport.<span class="f">exportCSV</span>(<span class="s">"report.csv"</span>)   
 <p>The column header texts, then one line per detail record. The cells are the texts of the detail band from left to right <strong>as printed</strong> (formatted numbers, so <code>3,137.50</code> is quoted).</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/examples/hash_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The same kind of data as a list of hash tables, exported as CSV with a semicolon</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 
 aRows = [
 	[ :name = <span class="s">"Ali"</span>,  :department = <span class="s">"Sales"</span>,   :age = <span class="n">31</span>, :salary = <span class="n">4100</span>, :city = <span class="s">"Cairo"</span> ],
@@ -74,7 +74,7 @@ aRows = [
 ]
 
 <span class="k">new</span> <span class="t">qApp</span> {
-	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/employees.rrpt"</span>)
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/UsingReportLib/employees.rrpt"</span>)
 	oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows, [])		<span class="c"># columns are only needed for 2D lists</span>
 	oReport.<span class="f">setOption</span>(<span class="s">"csvseparator"</span>, <span class="s">";"</span>)
 	oReport.<span class="f">exportCSV</span>(<span class="s">"hash_report.csv"</span>)

@@ -28,7 +28,7 @@ Each row is a list of `[key,value]` pairs, as Ring builds with `[ :name = "Ali" 
 
 ### Nested lists (master/detail)
 
-A value of a row can itself be a list of hash tables. A detail band whose `source` is the name of that field prints the inner rows for every outer row (see `samples/orders.rrpt` and `sampleOrders()` in `samples/sampledata.ring`):
+A value of a row can itself be a list of hash tables. A detail band whose `source` is the name of that field prints the inner rows for every outer row (see `samples/UsingReportLib/orders.rrpt` and `sampleOrders()` in `samples/UsingReportLib/sampledata.ring`):
 
 ```ring
 aOrders = [

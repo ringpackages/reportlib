@@ -1,11 +1,11 @@
 ---
 title: The Report class
-lead: The class that a Ring app uses; everything else in reportlib/ is behind it.
+lead: The class that a Ring app uses; everything else in libraries/reportlib/ is behind it.
 ---
 
 ```ring
 load "guilib.ring"
-load "reportdesigner/reportlib/reportlib.ring"
+load "reportlib.ring"
 
 new qApp {
 	oReport = new Report("employees.rrpt")      # the template file; use "new Report" for an empty one
@@ -42,7 +42,7 @@ What the list contains:
 * a **detail band** that prints once for each of the 10 records. Its `:rules` give the zebra rows (`#row % 2 = 0`) and mark a quantity under 20 in red
 * a **report footer** with a line and the totals, and a **page footer** with `Page {#page} of {#pages}`
 
-The complete example, with groups, totals and page numbers, is `samples/inline_report.ring` ([A template without a file](#a-template-without-a-file) below).
+The complete example, with groups, totals and page numbers, is `samples/UsingReportLib/inline_report.ring` ([A template without a file](#a-template-without-a-file) below).
 
 The list is the same one that the designer saves, so the two ways mix. To keep a report that you wrote in code as a file that the designer can open:
 
@@ -59,9 +59,9 @@ And a report that you drew in the designer can be loaded with `new Report("price
 
 A template is a Ring list, so a program can define the report itself and give it to `setTemplate`: no `.rrpt` file is read or written. The list has the structure of the [.rrpt file](template-format.html) (`:page`, `:datasets`, `:groups`, `:bands` with their `:elements`), and what you leave out takes its default: element ids, the page margins you do not set and so on.
 
-{{file:samples/inline_report.ring}}
+{{file:samples/UsingReportLib/inline_report.ring}}
 
-![The report of inline_report.ring](img/shots/sample-inline_report.png "samples/inline_report.ring")
+![The report of inline_report.ring](img/shots/sample-inline_report.png "samples/UsingReportLib/inline_report.ring")
 
 Three ways to get a template without a file:
 

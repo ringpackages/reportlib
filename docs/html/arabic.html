@@ -50,11 +50,11 @@
 <h1>Arabic and right-to-left reports</h1><p class="lead">Reports in Arabic (or Hebrew, Persian, Urdu): the text direction, the mirrored layout, Arabic digits and month names.</p>
 <p>The designer and the library print Arabic as it must be: the letters are joined (shaped) and the words follow the right-to-left order, because the text is drawn by Qt, which knows the Unicode rules. A report only needs three things:</p>
 <ul><li>a font that has the Arabic letters (<code>Tahoma</code>, <code>Arial</code>, <code>Segoe UI</code>, <code>Times New Roman</code>...);</li><li>the <strong>right-to-left</strong> setting, so that the text keeps its order when Arabic words, numbers and Latin words are mixed;</li><li>a <strong>mirrored layout</strong>: in an Arabic table the first column is on the right.</li></ul>
-<p>The samples of this page are complete reports. Run them from the <code>samples</code> folder, for example <code>ring ar_invoice_report.ring</code>.</p>
-<div class="gallery"><div class="item" id="ar-certificate-report"><div class="pic"><img src="img/shots/arabic-ar_certificate_report.png" alt="Ar certificate report" loading="lazy"></div><div class="info"><h3>Ar certificate report</h3><p>Sample app (Arabic, right to left) : certificate, a page for each record Run from this folder :  ring ar_certificate_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring ar_certificate_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : certificate, a page for each record</span>
+<p>The samples of this page are complete reports. Run them from the <code>samples/UsingReportLib</code> folder, for example <code>ring ar_invoice_report.ring</code>.</p>
+<div class="gallery"><div class="item" id="ar-certificate-report"><div class="pic"><img src="img/shots/arabic-ar_certificate_report.png" alt="Ar certificate report" loading="lazy"></div><div class="info"><h3>Ar certificate report</h3><p>Sample app (Arabic, right to left) : certificate, a page for each record Run from this folder :  ring ar_certificate_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring ar_certificate_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : certificate, a page for each record</span>
 <span class="c"># Run from this folder :  ring ar_certificate_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata_ar.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -67,10 +67,10 @@
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="ar-contacts-report"><div class="pic"><img src="img/shots/arabic-ar_contacts_report.png" alt="Ar contacts report" loading="lazy"></div><div class="info"><h3>Ar contacts report</h3><p>Sample app (Arabic, right to left) : contact cards with Latin phone and e-mail Run from this folder :  ring ar_contacts_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring ar_contacts_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : contact cards with Latin phone and e-mail</span>
+}</code></pre></div></details></div></div><div class="item" id="ar-contacts-report"><div class="pic"><img src="img/shots/arabic-ar_contacts_report.png" alt="Ar contacts report" loading="lazy"></div><div class="info"><h3>Ar contacts report</h3><p>Sample app (Arabic, right to left) : contact cards with Latin phone and e-mail Run from this folder :  ring ar_contacts_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring ar_contacts_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : contact cards with Latin phone and e-mail</span>
 <span class="c"># Run from this folder :  ring ar_contacts_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata_ar.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -83,10 +83,10 @@
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="ar-employees-report"><div class="pic"><img src="img/shots/arabic-ar_employees_report.png" alt="Ar employees report" loading="lazy"></div><div class="info"><h3>Ar employees report</h3><p>Sample app (Arabic, right to left) : employees by department, zebra rows, totals Run from this folder :  ring ar_employees_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring ar_employees_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : employees by department, zebra rows, totals</span>
+}</code></pre></div></details></div></div><div class="item" id="ar-employees-report"><div class="pic"><img src="img/shots/arabic-ar_employees_report.png" alt="Ar employees report" loading="lazy"></div><div class="info"><h3>Ar employees report</h3><p>Sample app (Arabic, right to left) : employees by department, zebra rows, totals Run from this folder :  ring ar_employees_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring ar_employees_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : employees by department, zebra rows, totals</span>
 <span class="c"># Run from this folder :  ring ar_employees_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata_ar.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -99,10 +99,10 @@
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="ar-inline-report"><div class="pic"><img src="img/shots/arabic-ar_inline_report.png" alt="Ar inline report" loading="lazy"></div><div class="info"><h3>Ar inline report</h3><p>Sample app (Arabic, right to left) : a report written as a Ring list inside the program, no .rrpt file Run from this folder :  ring ar_inline_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring ar_inline_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : a report written as a Ring list inside the program, no .rrpt file</span>
+}</code></pre></div></details></div></div><div class="item" id="ar-inline-report"><div class="pic"><img src="img/shots/arabic-ar_inline_report.png" alt="Ar inline report" loading="lazy"></div><div class="info"><h3>Ar inline report</h3><p>Sample app (Arabic, right to left) : a report written as a Ring list inside the program, no .rrpt file Run from this folder :  ring ar_inline_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring ar_inline_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : a report written as a Ring list inside the program, no .rrpt file</span>
 <span class="c"># Run from this folder :  ring ar_inline_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 
 aReport = [
 	:title = <span class="s">"قائمة الكتب"</span>,
@@ -316,10 +316,10 @@ aBooks = [
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="ar-inventory-report"><div class="pic"><img src="img/shots/arabic-ar_inventory_report.png" alt="Ar inventory report" loading="lazy"></div><div class="info"><h3>Ar inventory report</h3><p>Sample app (Arabic, right to left) : landscape inventory with low stock rules Run from this folder :  ring ar_inventory_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring ar_inventory_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : landscape inventory with low stock rules</span>
+}</code></pre></div></details></div></div><div class="item" id="ar-inventory-report"><div class="pic"><img src="img/shots/arabic-ar_inventory_report.png" alt="Ar inventory report" loading="lazy"></div><div class="info"><h3>Ar inventory report</h3><p>Sample app (Arabic, right to left) : landscape inventory with low stock rules Run from this folder :  ring ar_inventory_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring ar_inventory_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : landscape inventory with low stock rules</span>
 <span class="c"># Run from this folder :  ring ar_inventory_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata_ar.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -332,10 +332,10 @@ aBooks = [
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="ar-invoice-report"><div class="pic"><img src="img/shots/arabic-ar_invoice_report.png" alt="Ar invoice report" loading="lazy"></div><div class="info"><h3>Ar invoice report</h3><p>Sample app (Arabic, right to left) : invoice with Arabic-Indic digits and a QR code Run from this folder :  ring ar_invoice_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring ar_invoice_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : invoice with Arabic-Indic digits and a QR code</span>
+}</code></pre></div></details></div></div><div class="item" id="ar-invoice-report"><div class="pic"><img src="img/shots/arabic-ar_invoice_report.png" alt="Ar invoice report" loading="lazy"></div><div class="info"><h3>Ar invoice report</h3><p>Sample app (Arabic, right to left) : invoice with Arabic-Indic digits and a QR code Run from this folder :  ring ar_invoice_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring ar_invoice_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : invoice with Arabic-Indic digits and a QR code</span>
 <span class="c"># Run from this folder :  ring ar_invoice_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata_ar.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -348,10 +348,10 @@ aBooks = [
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="ar-pricelist-report"><div class="pic"><img src="img/shots/arabic-ar_pricelist_report.png" alt="Ar pricelist report" loading="lazy"></div><div class="info"><h3>Ar pricelist report</h3><p>Sample app (Arabic, right to left) : bilingual price list with images Run from this folder :  ring ar_pricelist_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring ar_pricelist_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : bilingual price list with images</span>
+}</code></pre></div></details></div></div><div class="item" id="ar-pricelist-report"><div class="pic"><img src="img/shots/arabic-ar_pricelist_report.png" alt="Ar pricelist report" loading="lazy"></div><div class="info"><h3>Ar pricelist report</h3><p>Sample app (Arabic, right to left) : bilingual price list with images Run from this folder :  ring ar_pricelist_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring ar_pricelist_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : bilingual price list with images</span>
 <span class="c"># Run from this folder :  ring ar_pricelist_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata_ar.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -364,10 +364,10 @@ aBooks = [
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="ar-sales-report"><div class="pic"><img src="img/shots/arabic-ar_sales_report.png" alt="Ar sales report" loading="lazy"></div><div class="info"><h3>Ar sales report</h3><p>Sample app (Arabic, right to left) : cross-tabs and a chart, mirrored Run from this folder :  ring ar_sales_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring ar_sales_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : cross-tabs and a chart, mirrored</span>
+}</code></pre></div></details></div></div><div class="item" id="ar-sales-report"><div class="pic"><img src="img/shots/arabic-ar_sales_report.png" alt="Ar sales report" loading="lazy"></div><div class="info"><h3>Ar sales report</h3><p>Sample app (Arabic, right to left) : cross-tabs and a chart, mirrored Run from this folder :  ring ar_sales_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring ar_sales_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : cross-tabs and a chart, mirrored</span>
 <span class="c"># Run from this folder :  ring ar_sales_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata_ar.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -380,10 +380,10 @@ aBooks = [
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="ar-students-report"><div class="pic"><img src="img/shots/arabic-ar_students_report.png" alt="Ar students report" loading="lazy"></div><div class="info"><h3>Ar students report</h3><p>Sample app (Arabic, right to left) : grades, groups, color rules and progress bars Run from this folder :  ring ar_students_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring ar_students_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : grades, groups, color rules and progress bars</span>
+}</code></pre></div></details></div></div><div class="item" id="ar-students-report"><div class="pic"><img src="img/shots/arabic-ar_students_report.png" alt="Ar students report" loading="lazy"></div><div class="info"><h3>Ar students report</h3><p>Sample app (Arabic, right to left) : grades, groups, color rules and progress bars Run from this folder :  ring ar_students_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring ar_students_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : grades, groups, color rules and progress bars</span>
 <span class="c"># Run from this folder :  ring ar_students_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata_ar.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -413,17 +413,17 @@ rtl = "ltr"      {phone}   +20 100 123 4567</code></pre></div>
 <h2 id="the-mirrored-layout">The mirrored layout<a class="anchor" href="#the-mirrored-layout">#</a></h2>
 <p>In a right-to-left report the first column is on the right, the title is at the right, and text starts at the right edge. The easiest way is to design the report as usual, left to right, and then use <strong>Report &gt; Mirror Layout (right to left)</strong>:</p>
 <ul><li>every element moves to the opposite side of the page (<code>x</code> becomes the page width minus <code>x</code> minus <code>w</code>);</li><li><code>left</code> alignment becomes <code>right</code> and the reverse, and <code>L</code> and <code>R</code> in the borders are exchanged;</li><li>the left and right margins are exchanged;</li><li>the report is marked right to left (<code>page.rtl</code>).</li></ul>
-<p>It is one action for undo, and a second <strong>Mirror Layout</strong> restores the design. The same thing in code is <code>oTpl.mirrorLayout()</code> on a <code>ReportTemplate</code>, which is how the samples are made (<code>samples/make_arabic.ring</code>): every template is written in the natural way, the first column at the left and <code>align = "left"</code> for "start of the text", and ends with:</p>
+<p>It is one action for undo, and a second <strong>Mirror Layout</strong> restores the design. The same thing in code is <code>oTpl.mirrorLayout()</code> on a <code>ReportTemplate</code>, which is how the samples are made (<code>samples/UsingReportLib/make_arabic.ring</code>): every template is written in the natural way, the first column at the left and <code>align = "left"</code> for "start of the text", and ends with:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oTpl.<span class="f">mirrorLayout</span>()
 oTpl.<span class="f">saveFile</span>(<span class="s">"ar_employees.rrpt"</span>)</code></pre></div>
 <div class="callout tip"><span class="t">Tip</span><p>After the mirror, you can still change a single element: drag it, or set its <code>align</code>. A numeric column written with <code>align = "right"</code> becomes left aligned in the mirrored report; change it back if you prefer the numbers at the right of their column.</p></div>
 <p><strong>Cross-tabs</strong> are mirrored by the report setting: the label column is at the right and the columns follow from right to left. <strong>Charts</strong> keep their own layout; their texts are drawn with the Arabic shaping.</p>
 <h2 id="an-arabic-report-in-the-code">An Arabic report in the code<a class="anchor" href="#an-arabic-report-in-the-code">#</a></h2>
 <p>A report written as a Ring list needs no file and no designer (<a href="api.html">The Report class</a>). For a right-to-left report the list has <code>:rtl = 1</code> in the page and the coordinates are already mirrored: the first column has the largest <code>x</code>.</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/ar_inline_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : a report written as a Ring list inside the program, no .rrpt file</span>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingReportLib/ar_inline_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app (Arabic, right to left) : a report written as a Ring list inside the program, no .rrpt file</span>
 <span class="c"># Run from this folder :  ring ar_inline_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 
 aReport = [
 	:title = <span class="s">"قائمة الكتب"</span>,
@@ -638,7 +638,7 @@ aBooks = [
 		exec()
 	}
 }</code></pre></div>
-<figure class="shot"><img src="img/shots/arabic-ar_inline_report.png" alt="An Arabic report written in the program" loading="lazy"><figcaption>samples/ar_inline_report.ring</figcaption></figure>
+<figure class="shot"><img src="img/shots/arabic-ar_inline_report.png" alt="An Arabic report written in the program" loading="lazy"><figcaption>samples/UsingReportLib/ar_inline_report.ring</figcaption></figure>
 <h2 id="arabic-digits-month-and-day-names">Arabic digits, month and day names<a class="anchor" href="#arabic-digits-month-and-day-names">#</a></h2>
 <p>The numbers are printed with the digits <code>0-9</code> by default, which is what most Arabic countries use in business reports. For the Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩) use <code>arabicdigits</code>:</p>
 <div class="tablewrap"><table><thead><tr><th>Expression</th><th>Result</th></tr></thead><tbody><tr><td><code>{arabicdigits(qty)}</code></td><td><code>٣</code></td></tr><tr><td><code>{arabicdigits(format(total, '#,##0.00'))}</code></td><td><code>٧٬٤٧٨٫٠٠</code> (the thousands and the decimal separators are changed too)</td></tr><tr><td><code>{arabicdigits(#page)}</code></td><td>the page number</td></tr></tbody></table></div>

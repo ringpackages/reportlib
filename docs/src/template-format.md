@@ -3,7 +3,7 @@ title: The .rrpt file
 lead: A report template is a Ring list in a text file, like the forms of the Ring Form Designer; sizes are in millimeters.
 ---
 
-The designer saves it and `Report` reads it. You can also write it by hand or build it in code (see `samples/make_more.ring`).
+The designer saves it and `Report` reads it. You can also write it by hand or build it in code (see `samples/UsingReportLib/make_more.ring`).
 
 ## The format
 
@@ -42,7 +42,7 @@ oReport = new Report
 if not oReport.loadFromString(cText) { ? oReport.lastError() }
 ```
 
-Convert old JSON files with `samples/convert_rrpt.ring`:
+Convert old JSON files with `samples/UsingReportLib/convert_rrpt.ring`:
 
 ```
 cd samples
@@ -84,7 +84,7 @@ Every element has `id`, `type` (`text`, `line`, `shape`, `image`, `barcode`, `ch
 
 The employees sample, folded:
 
-{{source:samples/employees.rrpt}}
+{{source:samples/UsingReportLib/employees.rrpt}}
 
 ## Building a template in code
 

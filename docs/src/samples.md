@@ -3,7 +3,7 @@ title: Samples
 lead: A card for each sample program: the first page, the comment, the command and the source.
 ---
 
-Each program is in `samples/`. Run it from that folder: `ring invoice_report.ring` opens the preview, `ring invoice_report.ring --pdf` writes a PDF. The pictures are the first page of each report. The templates (`.rrpt`) were made with the helper programs `make_templates.ring`, `make_advanced.ring`, `make_more.ring` and `make_subreport.ring`, or with the designer.
+Each program is in `samples/UsingReportLib/`. Run it from that folder: `ring invoice_report.ring` opens the preview, `ring invoice_report.ring --pdf` writes a PDF. The pictures are the first page of each report. The templates (`.rrpt`) were made with the helper programs `make_templates.ring`, `make_advanced.ring`, `make_more.ring` and `make_subreport.ring`, or with the designer.
 
 {{gallery:samples}}
 

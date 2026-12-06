@@ -1,6 +1,6 @@
 # A report defined in the code: no .rrpt file and no designer
 load "guilib.ring"
-load "../../reportlib/reportlib.ring"
+load "reportlib.ring"
 
 aReport = [
 	:title = "Product Stock",

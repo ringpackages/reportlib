@@ -1,10 +1,12 @@
-# Removes what setup.ring extracted : the loader and the folder tools/reportdesigner
+# Removes what setup.ring extracted : the loader and the folders of the package
 
 func main
 	? "Removing the Report Designer package"
 	cDir = CurrentDir()
 	chdir(exefolder() + "../")
 	remove("bin/load/reportlib.ring")
+	OSDeleteFolder("libraries/reportlib")
+	OSDeleteFolder("samples/UsingReportLib")
 	OSDeleteFolder("tools/reportdesigner")
 	chdir(cDir)
 

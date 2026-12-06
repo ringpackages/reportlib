@@ -36,7 +36,7 @@ In the group dialog:
 | **Restart page numbers** | see [Page numbering](expressions.html#page-numbering) |
 | **Move up**, **Move down** | change the nesting order; the group bands follow |
 
-![The gradebook: groups with their own page numbers](img/shots/sample-gradebook_report.png "samples/gradebook_report.ring")
+![The gradebook: groups with their own page numbers](img/shots/sample-gradebook_report.png "samples/UsingReportLib/gradebook_report.ring")
 
 ## Page break controls
 
@@ -50,7 +50,7 @@ These are properties of a band:
 
 The inventory sample has a cover page: its report header is 255 mm tall with *Page break after* on.
 
-![The inventory report: a cover page and low-stock rows](img/shots/sample-stock_report.png "samples/stock_report.ring")
+![The inventory report: a cover page and low-stock rows](img/shots/sample-stock_report.png "samples/UsingReportLib/stock_report.ring")
 
 ## Parameters that change the layout
 

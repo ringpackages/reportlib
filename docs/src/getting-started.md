@@ -8,9 +8,15 @@ lead: Run the designer, run a sample, and use a report from your own program.
 Run the scripts from their own folder: the designer finds its files relative to it.
 
 ```
-cd reportdesigner
+ringpm run reportdesigner
+```
+
+or, from the Ring folder:
+
+```
+cd tools/reportdesigner
 ring reportdesigner.ring
-ring reportdesigner.ring samples/invoice.rrpt      # open a report at startup
+ring reportdesigner.ring ../../samples/UsingReportLib/invoice.rrpt      # open a report at startup
 ```
 
 A new report has a report header, a page header, a column header, a detail band and a page footer. Use **Report > Data Sets and Parameters** to declare the fields (they appear in the Data panel), then place text elements with `{field}` expressions in the detail band and press **F5** to preview.
@@ -21,10 +27,10 @@ A new report has a report header, a page header, a column header, a detail band 
 
 ## Run a sample
 
-Each sample is a small program with its own file in `samples/`:
+Each sample is a small program with its own file in `samples/UsingReportLib/`:
 
 ```
-cd samples
+cd samples/UsingReportLib
 ring invoice_report.ring            # the preview window
 ring invoice_report.ring --pdf      # write invoice.pdf instead
 ```
@@ -51,9 +57,8 @@ The data can also be a list of hash tables (a list of `[key,value]` pairs per ro
 
 | Folder | What is in it |
 |---|---|
-| `reportdesigner.ring` | the program of the designer |
-| `reportlib/` | the engine: template, expression, generator, renderer, preview window, `Report` class |
-| `designer/` | the layers of the designer window |
-| `samples/` | templates (`.rrpt`), sample programs, sample data (`sampledata.ring`) and images |
-| `tests/` | the tests (see [Tests and architecture](testing.html)) |
+| `libraries/reportlib/` | the engine: template, expression, generator, renderer, preview window, `Report` class. `load "reportlib.ring"` loads it |
+| `tools/reportdesigner/` | the designer (`reportdesigner.ring`, with its layers in `designer/`) and the tests (`tests/`, see [Tests and architecture](testing.html)) |
+| `samples/UsingReportLib/` | templates (`.rrpt`), sample programs, sample data (`sampledata.ring`) and images |
+| `bin/load/reportlib.ring` | the loader that makes `load "reportlib.ring"` work in every program |
 | `docs/` | this documentation |

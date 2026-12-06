@@ -1,17 +1,21 @@
 # Builds extensions/reportdesigner.zip : the files of the package with the paths they have inside the Ring folder.
 #
-# RingPM copies this one zip into ring/extensions (one file instead of hundreds) and setup.ring extracts it into
-# the Ring folder :  the project goes to ring/tools/reportdesigner/ and the loader to ring/bin/load/reportlib.ring.
+# The project is laid out like the Ring folder (libraries/, samples/, tools/, bin/), so the zip keeps the paths of the repository :
+#	libraries/reportlib/		the report engine
+#	samples/UsingReportLib/		the samples
+#	tools/reportdesigner/		the designer and its tests
+#	bin/load/reportlib.ring		the loader : load "reportlib.ring"
+# and the documentation (docs/) goes to tools/reportdesigner/docs/.
+# RingPM copies this one zip into ring/extensions (one file instead of hundreds) and setup.ring extracts it into the Ring folder.
 # Run it again whenever the library, the designer, the samples or the documentation change :
 #     ring tools/makepackage.ring
 #
-# The files are the ones that git tracks (git ls-files), and still exist on the disk.
+# The files are the ones that git knows (tracked, or new and not ignored), and still exist on the disk.
 load "ziplib.ring"
 
-C_TARGETFOLDER = "tools/reportdesigner/"                   # the folder of the project inside the Ring folder
-C_LOADER = "bin/load/reportlib.ring"                       # load "reportlib.ring" works from any program
-C_LOADERTEXT = 'load "../../tools/reportdesigner/reportlib/reportlib.ring"'
-C_MANIFEST = C_TARGETFOLDER + "package-files.txt"          # the list of the files
+C_PREFIXES = [ "libraries/", "samples/", "tools/", "bin/" ]   # the folders that keep their paths
+C_DOCS = "docs/"                                              # goes to tools/reportdesigner/docs/
+C_DOCSTARGET = "tools/reportdesigner/docs/"
 
 func main
 
@@ -31,11 +35,6 @@ func main
 		? "No files : run this program inside the git repository of the project"
 		return
 	ok
-	cList = ""
-	for cFile in aFiles
-		cList += C_TARGETFOLDER + cFile + nl
-	next
-	cList += C_LOADER + nl + C_MANIFEST + nl
 	if not direxists("extensions")
 		systemSilent("mkdir extensions")
 	ok
@@ -45,44 +44,52 @@ func main
 	ok
 	oZip = zip_openfile(cTarget, "w")
 	# the folders first : the extractor of RingZip needs them
-	for cFolder in folderList(aFiles)
-		zip_entry_open(oZip, C_TARGETFOLDER + cFolder)
-		zip_entry_close(oZip)
-	next
-	zip_entry_open(oZip, "bin/")
-	zip_entry_close(oZip)
-	zip_entry_open(oZip, "bin/load/")
-	zip_entry_close(oZip)
+	aNames = []
 	for cFile in aFiles
-		zip_entry_open(oZip, C_TARGETFOLDER + cFile)
-		zip_entry_fwrite(oZip, cFile)
+		aNames + zipName(cFile)
+	next
+	for cFolder in folderList(aNames)
+		zip_entry_open(oZip, cFolder)
 		zip_entry_close(oZip)
 	next
-	zip_entry_open(oZip, C_LOADER)
-	zip_entry_write(oZip, C_LOADERTEXT, len(C_LOADERTEXT))
-	zip_entry_close(oZip)
-	zip_entry_open(oZip, C_MANIFEST)
-	zip_entry_write(oZip, cList, len(cList))
-	zip_entry_close(oZip)
+	for nFile = 1 to len(aFiles)
+		zip_entry_open(oZip, aNames[nFile])
+		zip_entry_fwrite(oZip, aFiles[nFile])
+		zip_entry_close(oZip)
+	next
 	zip_close(oZip)
 	nBytes = len(read(cTarget))
-	? "" + (len(aFiles) + 2) + " files, " + (floor(nBytes / 104857.6 + 0.5) / 10) + " MB -> " + currentdir() + "/" + cTarget
+	? "" + len(aFiles) + " files, " + (floor(nBytes / 104857.6 + 0.5) / 10) + " MB -> " + currentdir() + "/" + cTarget
+
+# The name of a file inside the zip
+func zipName cFile
+	if left(cFile, len(C_DOCS)) = C_DOCS
+		return C_DOCSTARGET + right(cFile, len(cFile) - len(C_DOCS))
+	ok
+	return cFile
 
 # The files of the package : what git tracks, without the package files, the generated files and the test outputs
 func packageFiles
 
 	cOutput = tempFolder() + "/reportdesigner_makepackage_files.txt"
-	system("git -c core.quotepath=off ls-files > " + cOutput)
+	system("git -c core.quotepath=off ls-files --cached --others --exclude-standard > " + cOutput)
 	aLines = str2list(read(cOutput))
 	remove(cOutput)
 	aFiles = []
 	for cLine in aLines
 		cLine = trim(cLine)
 		if cLine = "" or not fexists(cLine) { loop }
-		if find(["package.ring", "main.ring", "setup.ring", "uninstall.ring", "tools/makepackage.ring"], cLine) > 0 { loop }
-		if left(cLine, 11) = "extensions/" or left(cLine, 18) = "docs/.ringdoc-cache" { loop }
-		if left(cLine, 6) = "tests/" and right(cLine, 5) != ".ring" { loop }
+		if cLine = "tools/makepackage.ring" { loop }
+		if left(cLine, 18) = "docs/.ringdoc-cache" { loop }
+		if left(cLine, 6) = "tests/" or substr(cLine, "/tests/") > 0
+			if right(cLine, 5) != ".ring" { loop }
+		ok
 		if right(cLine, 4) = ".pdf" or right(cLine, 4) = ".csv" { loop }
+		lKeep = ( left(cLine, len(C_DOCS)) = C_DOCS )
+		for cPrefix in C_PREFIXES
+			if left(cLine, len(cPrefix)) = cPrefix { lKeep = true }
+		next
+		if not lKeep { loop }
 		aFiles + cLine
 	next
 	return sort(aFiles)

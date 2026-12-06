@@ -48,11 +48,11 @@
 <main>
 <article>
 <h1>Samples</h1><p class="lead">A card for each sample program: the first page, the comment, the command and the source.</p>
-<p>Each program is in <code>samples/</code>. Run it from that folder: <code>ring invoice_report.ring</code> opens the preview, <code>ring invoice_report.ring --pdf</code> writes a PDF. The pictures are the first page of each report. The templates (<code>.rrpt</code>) were made with the helper programs <code>make_templates.ring</code>, <code>make_advanced.ring</code>, <code>make_more.ring</code> and <code>make_subreport.ring</code>, or with the designer.</p>
-<div class="gallery"><div class="item" id="catalog-report"><div class="pic"><img src="img/shots/sample-catalog_report.png" alt="Catalog report" loading="lazy"></div><div class="info"><h3>Catalog report</h3><p>Sample app : landscape product catalog (KPI tiles, images, data bars, groups) Run from this folder :  ring catalog_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring catalog_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : landscape product catalog (KPI tiles, images, data bars, groups)</span>
+<p>Each program is in <code>samples/UsingReportLib/</code>. Run it from that folder: <code>ring invoice_report.ring</code> opens the preview, <code>ring invoice_report.ring --pdf</code> writes a PDF. The pictures are the first page of each report. The templates (<code>.rrpt</code>) were made with the helper programs <code>make_templates.ring</code>, <code>make_advanced.ring</code>, <code>make_more.ring</code> and <code>make_subreport.ring</code>, or with the designer.</p>
+<div class="gallery"><div class="item" id="catalog-report"><div class="pic"><img src="img/shots/sample-catalog_report.png" alt="Catalog report" loading="lazy"></div><div class="info"><h3>Catalog report</h3><p>Sample app : landscape product catalog (KPI tiles, images, data bars, groups) Run from this folder :  ring catalog_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring catalog_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : landscape product catalog (KPI tiles, images, data bars, groups)</span>
 <span class="c"># Run from this folder :  ring catalog_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -65,10 +65,10 @@
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="certificate-report"><div class="pic"><img src="img/shots/sample-certificate_report.png" alt="Certificate report" loading="lazy"></div><div class="info"><h3>Certificate report</h3><p>Sample app : certificates (one landscape page per record, rich text, rotated seal, QR code) Run from this folder :  ring certificate_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring certificate_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : certificates (one landscape page per record, rich text, rotated seal, QR code)</span>
+}</code></pre></div></details></div></div><div class="item" id="certificate-report"><div class="pic"><img src="img/shots/sample-certificate_report.png" alt="Certificate report" loading="lazy"></div><div class="info"><h3>Certificate report</h3><p>Sample app : certificates (one landscape page per record, rich text, rotated seal, QR code) Run from this folder :  ring certificate_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring certificate_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : certificates (one landscape page per record, rich text, rotated seal, QR code)</span>
 <span class="c"># Run from this folder :  ring certificate_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -81,10 +81,10 @@
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="dashboard-report"><div class="pic"><img src="img/shots/sample-dashboard_report.png" alt="Dashboard report" loading="lazy"></div><div class="info"><h3>Dashboard report</h3><p>Sample app : dashboard (KPI tiles and six chart types) Run from this folder :  ring dashboard_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring dashboard_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : dashboard (KPI tiles and six chart types)</span>
+}</code></pre></div></details></div></div><div class="item" id="dashboard-report"><div class="pic"><img src="img/shots/sample-dashboard_report.png" alt="Dashboard report" loading="lazy"></div><div class="info"><h3>Dashboard report</h3><p>Sample app : dashboard (KPI tiles and six chart types) Run from this folder :  ring dashboard_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring dashboard_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : dashboard (KPI tiles and six chart types)</span>
 <span class="c"># Run from this folder :  ring dashboard_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -97,10 +97,10 @@
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="directory-report"><div class="pic"><img src="img/shots/sample-directory_report.png" alt="Directory report" loading="lazy"></div><div class="info"><h3>Directory report</h3><p>Sample app : staff cards (circular avatars, badges, salary bars) Run from this folder :  ring directory_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring directory_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : staff cards (circular avatars, badges, salary bars)</span>
+}</code></pre></div></details></div></div><div class="item" id="directory-report"><div class="pic"><img src="img/shots/sample-directory_report.png" alt="Directory report" loading="lazy"></div><div class="info"><h3>Directory report</h3><p>Sample app : staff cards (circular avatars, badges, salary bars) Run from this folder :  ring directory_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring directory_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : staff cards (circular avatars, badges, salary bars)</span>
 <span class="c"># Run from this folder :  ring directory_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -113,10 +113,10 @@
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="employees-report"><div class="pic"><img src="img/shots/sample-employees_report.png" alt="Employees report" loading="lazy"></div><div class="info"><h3>Employees report</h3><p>Sample app : a report fed by a 2D Ring list Run from this folder :  ring employees_report.ring</p><div class="run"><code>cd samples  then  ring employees_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : a report fed by a 2D Ring list</span>
+}</code></pre></div></details></div></div><div class="item" id="employees-report"><div class="pic"><img src="img/shots/sample-employees_report.png" alt="Employees report" loading="lazy"></div><div class="info"><h3>Employees report</h3><p>Sample app : a report fed by a 2D Ring list Run from this folder :  ring employees_report.ring</p><div class="run"><code>cd samples/UsingReportLib  then  ring employees_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : a report fed by a 2D Ring list</span>
 <span class="c"># Run from this folder :  ring employees_report.ring</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 
 aCities = [ <span class="s">"Cairo"</span>, <span class="s">"Alexandria"</span>, <span class="s">"Giza"</span>, <span class="s">"Luxor"</span> ]
 aDepts  = [ <span class="s">"Sales"</span>, <span class="s">"Support"</span>, <span class="s">"Development"</span>, <span class="s">"Finance"</span> ]
@@ -135,10 +135,10 @@ aRows = []
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="gradebook-report"><div class="pic"><img src="img/shots/sample-gradebook_report.png" alt="Gradebook report" loading="lazy"></div><div class="info"><h3>Gradebook report</h3><p>Sample app : gradebook (groups with own page numbers, conditional colors, progress bars) Run from this folder :  ring gradebook_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring gradebook_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : gradebook (groups with own page numbers, conditional colors, progress bars)</span>
+}</code></pre></div></details></div></div><div class="item" id="gradebook-report"><div class="pic"><img src="img/shots/sample-gradebook_report.png" alt="Gradebook report" loading="lazy"></div><div class="info"><h3>Gradebook report</h3><p>Sample app : gradebook (groups with own page numbers, conditional colors, progress bars) Run from this folder :  ring gradebook_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring gradebook_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : gradebook (groups with own page numbers, conditional colors, progress bars)</span>
 <span class="c"># Run from this folder :  ring gradebook_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -151,10 +151,10 @@ aRows = []
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="inline-report"><div class="pic"><img src="img/shots/sample-inline_report.png" alt="Inline report" loading="lazy"></div><div class="info"><h3>Inline report</h3><p>Sample app : a report written as a Ring list inside the program, no .rrpt file (Report.setTemplate) Run from this folder :  ring inline_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring inline_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : a report written as a Ring list inside the program, no .rrpt file (Report.setTemplate)</span>
+}</code></pre></div></details></div></div><div class="item" id="inline-report"><div class="pic"><img src="img/shots/sample-inline_report.png" alt="Inline report" loading="lazy"></div><div class="info"><h3>Inline report</h3><p>Sample app : a report written as a Ring list inside the program, no .rrpt file (Report.setTemplate) Run from this folder :  ring inline_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring inline_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : a report written as a Ring list inside the program, no .rrpt file (Report.setTemplate)</span>
 <span class="c"># Run from this folder :  ring inline_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 
 aReport = [
 	:title = <span class="s">"Price list"</span>,
@@ -341,10 +341,10 @@ aProducts = [
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="invoice-report"><div class="pic"><img src="img/shots/sample-invoice_report.png" alt="Invoice report" loading="lazy"></div><div class="info"><h3>Invoice report</h3><p>Sample app : branded invoice (banner, logo, cards, barcode, PAID stamp) Run from this folder :  ring invoice_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring invoice_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : branded invoice (banner, logo, cards, barcode, PAID stamp)</span>
+}</code></pre></div></details></div></div><div class="item" id="invoice-report"><div class="pic"><img src="img/shots/sample-invoice_report.png" alt="Invoice report" loading="lazy"></div><div class="info"><h3>Invoice report</h3><p>Sample app : branded invoice (banner, logo, cards, barcode, PAID stamp) Run from this folder :  ring invoice_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring invoice_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : branded invoice (banner, logo, cards, barcode, PAID stamp)</span>
 <span class="c"># Run from this folder :  ring invoice_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -357,11 +357,11 @@ aProducts = [
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="orders-report"><div class="pic"><img src="img/shots/sample-orders_report.png" alt="Orders report" loading="lazy"></div><div class="info"><h3>Orders report</h3><p>Sample app : master/detail report fed by a list of hash tables (each order contains a nested list of items) Run from this folder :  ring orders_report.ring</p><div class="run"><code>cd samples  then  ring orders_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : master/detail report fed by a list of hash tables</span>
+}</code></pre></div></details></div></div><div class="item" id="orders-report"><div class="pic"><img src="img/shots/sample-orders_report.png" alt="Orders report" loading="lazy"></div><div class="info"><h3>Orders report</h3><p>Sample app : master/detail report fed by a list of hash tables (each order contains a nested list of items) Run from this folder :  ring orders_report.ring</p><div class="run"><code>cd samples/UsingReportLib  then  ring orders_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : master/detail report fed by a list of hash tables</span>
 <span class="c"># (each order contains a nested list of items)</span>
 <span class="c"># Run from this folder :  ring orders_report.ring</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -375,10 +375,10 @@ aProducts = [
 		oReport.<span class="f">preview</span>()
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="salesmatrix-report"><div class="pic"><img src="img/shots/sample-salesmatrix_report.png" alt="Salesmatrix report" loading="lazy"></div><div class="info"><h3>Salesmatrix report</h3><p>Sample app : sales matrix (two heat-map cross-tabs and a donut chart) Run from this folder :  ring salesmatrix_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring salesmatrix_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : sales matrix (two heat-map cross-tabs and a donut chart)</span>
+}</code></pre></div></details></div></div><div class="item" id="salesmatrix-report"><div class="pic"><img src="img/shots/sample-salesmatrix_report.png" alt="Salesmatrix report" loading="lazy"></div><div class="info"><h3>Salesmatrix report</h3><p>Sample app : sales matrix (two heat-map cross-tabs and a donut chart) Run from this folder :  ring salesmatrix_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring salesmatrix_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : sales matrix (two heat-map cross-tabs and a donut chart)</span>
 <span class="c"># Run from this folder :  ring salesmatrix_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -391,10 +391,10 @@ aProducts = [
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="stock-report"><div class="pic"><img src="img/shots/sample-stock_report.png" alt="Stock report" loading="lazy"></div><div class="info"><h3>Stock report</h3><p>Sample app : inventory report (cover page, low-stock rules, showdetail parameter, cross-tab) Run from this folder :  ring stock_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring stock_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : inventory report (cover page, low-stock rules, showdetail parameter, cross-tab)</span>
+}</code></pre></div></details></div></div><div class="item" id="stock-report"><div class="pic"><img src="img/shots/sample-stock_report.png" alt="Stock report" loading="lazy"></div><div class="info"><h3>Stock report</h3><p>Sample app : inventory report (cover page, low-stock rules, showdetail parameter, cross-tab) Run from this folder :  ring stock_report.ring [--pdf]</p><div class="run"><code>cd samples/UsingReportLib  then  ring stock_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : inventory report (cover page, low-stock rules, showdetail parameter, cross-tab)</span>
 <span class="c"># Run from this folder :  ring stock_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
@@ -407,10 +407,10 @@ aProducts = [
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
-}</code></pre></div></details></div></div><div class="item" id="subreport-report"><div class="pic"><img src="img/shots/sample-subreport_report.png" alt="Subreport report" loading="lazy"></div><div class="info"><h3>Subreport report</h3><p>Sub-report sample : every order prints its own list of items with a total Run from this folder :  ring subreport_report.ring</p><div class="run"><code>cd samples  then  ring subreport_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sub-report sample : every order prints its own list of items with a total</span>
+}</code></pre></div></details></div></div><div class="item" id="subreport-report"><div class="pic"><img src="img/shots/sample-subreport_report.png" alt="Subreport report" loading="lazy"></div><div class="info"><h3>Subreport report</h3><p>Sub-report sample : every order prints its own list of items with a total Run from this folder :  ring subreport_report.ring</p><div class="run"><code>cd samples/UsingReportLib  then  ring subreport_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sub-report sample : every order prints its own list of items with a total</span>
 <span class="c"># Run from this folder :  ring subreport_report.ring</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>
-<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+<span class="k">load</span> <span class="s">"reportlib.ring"</span>
 <span class="k">load</span> <span class="s">"sampledata.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
