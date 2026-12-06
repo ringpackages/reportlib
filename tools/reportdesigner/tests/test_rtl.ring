@@ -46,6 +46,22 @@ new qApp {
 	oRep2.setTemplate(oTpl.aData)
 	oRep2.setData("d", [ [ :a = "x" ] ], [])
 	check("pages", oRep2.pageCount(), 1)
+	# the directional runs (a preview window draws the pieces of a text and must not move the neutral characters)
+	aRuns = rptBidiRuns("رقم الفاتورة : INV-2026-0142")
+	check("runs : 3", len(aRuns), 3)
+	check("runs : arabic", aRuns[1][1], "رقم الفاتورة")
+	check("runs : colon is its own run", aRuns[2][1], " : ")
+	check("runs : latin + digits", aRuns[3][1], "INV-2026-0142")
+	aRuns = rptBidiRuns("6 جهات")
+	check("runs : digit first", aRuns[1][1], "6")
+	check("runs : digit kind", aRuns[1][2], 2)
+	aRuns = rptBidiRuns("ضريبة (14%)")
+	check("runs : brackets are mirrored", aRuns[2][1], ") ")
+	check("runs : the number", aRuns[3][1], "14")
+	check("runs : the sign and the bracket after an Arabic digit group, mirrored", aRuns[4][1], "(%")
+	check("runs : one run", len(rptBidiRuns("مرحبا بالعالم")), 1)
+	check("runs : same text twice", rptBidiRuns("INV-1")[1][1], "INV-1")
+	check("runs : the case of the text is kept", rptBidiRuns("inv-1")[1][1], "inv-1")
 }
 
 if nFail = 0 { ? "Failures: 0" else ? "Failures: " + nFail }

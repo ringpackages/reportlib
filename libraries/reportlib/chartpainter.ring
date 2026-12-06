@@ -11,7 +11,8 @@ class ReportChartPainter
 
 	# Text with its top-left corner at (x,y) - cAlign tells what x means
 	func chartText oPainter, nFont, cText, x, y, cAlign, cColor
-		nWidth = oFonts.textWidth(nFont, cText)
+		lRtlText = oFonts.hasRtlText(cText)
+		if lRtlText { nWidth = oFonts.bidiWidth(nFont, cText) else nWidth = oFonts.textWidth(nFont, cText) }
 		if cAlign = "center" {
 			x -= floor(nWidth / 2)
 		but cAlign = "right"
@@ -19,7 +20,11 @@ class ReportChartPainter
 		}
 		oPainter.setFont(oFonts.qfont(nFont))
 		oPainter.setPen(pen(cColor, 1, 1))
-		oPainter.drawText(x, y + oFonts.ascent(nFont), cText)
+		if lRtlText {
+			oFonts.drawBidi(oPainter, nFont, x, y + oFonts.ascent(nFont), cText, oPainter.layoutDirection())
+		else
+			oPainter.drawText(x, y + oFonts.ascent(nFont), cText)
+		}
 
 	# Shorten a text to fit a width
 	func chartFit nFont, cText, nMaxWidth

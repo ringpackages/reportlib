@@ -36,6 +36,8 @@ There are two settings:
 
 The direction decides how a line that mixes Arabic, numbers and Latin words is arranged, and where a final dot or a colon goes. For `المجموع : 1,500 ريال` it gives the same order as in a word processor. It does not change the alignment: `align` is still `left`, `center` or `right` as written.
 
+The line is drawn in pieces (runs): the Arabic words, the numbers and Latin words, and the spaces and punctuation between them (`:` `-` `(` `)`). Each piece is drawn on its own, in the order of the Unicode bidirectional algorithm. This keeps the space after a colon, the dash of `قائمة - List` and the brackets around a number in the right place in the preview window, in the printer and in the PDF, where the text engine alone can move them to the wrong end of the line.
+
 Use `"ltr"` for the elements that hold only Latin text, such as an e-mail address, a phone number with a `+`, a code or an English name; with the direction of the report they would be arranged in the wrong order.
 
 ```
