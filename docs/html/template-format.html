@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The .rrpt file · Report Designer</title>
+<meta name="description" content="A report template is a JSON file; sizes are in millimeters.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>Report Designer<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="designer.html">The designer</a>
+<a href="tutorial.html">Your first report</a>
+<h4>Guide</h4>
+<a href="data.html">Data</a>
+<a href="elements.html">Elements</a>
+<a href="expressions.html">Expressions</a>
+<a href="layout.html">Bands, groups and pages</a>
+<a href="formatting.html">Conditional formatting, rich text, rotation</a>
+<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>
+<a href="export.html">Preview, print and export</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">The Report class</a>
+<a href="template-format.html" class="cur">The .rrpt file</a>
+<a href="testing.html">Tests and architecture</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+<main>
+<article>
+<h1>The .rrpt file</h1><p class="lead">A report template is a JSON file; sizes are in millimeters.</p>
+<p>The designer saves it and <code>Report</code> reads it. You can also write it by hand or build it in code (see <code>samples/make_more.ring</code>).</p>
+<h2 id="the-top-level">The top level<a class="anchor" href="#the-top-level">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><code>version</code></td><td>the format version, <code>1</code></td></tr><tr><td><code>title</code></td><td>the title of the report (<code>{#title}</code>)</td></tr><tr><td><code>dataset</code></td><td>the name of the main data set</td></tr><tr><td><code>filter</code>, <code>sort</code></td><td>expressions for the main data set</td></tr><tr><td><code>sampledata</code></td><td>a JSON file with rows, used only by the designer preview</td></tr><tr><td><code>page</code></td><td><code>size</code>, <code>orientation</code>, <code>width</code>, <code>height</code>, margins <code>ml mt mr mb</code>, <code>startpage</code></td></tr><tr><td><code>datasets</code></td><td><code>[ { "name": "...", "fields": [ "a", "b" ] } ]</code>: the schema</td></tr><tr><td><code>params</code></td><td><code>[ { "name": "...", "default": "...", "description": "..." } ]</code></td></tr><tr><td><code>groups</code></td><td><code>[ { "name", "expr", "newpage", "restart", "keep", "minrows", "desc", "repeat", "summary" } ]</code></td></tr><tr><td><code>bands</code></td><td>the bands, each with its <code>elements</code></td></tr></tbody></table></div>
+<h2 id="a-band">A band<a class="anchor" href="#a-band">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>reportheader</code>, <code>pageheader</code>, <code>columnheader</code>, <code>groupheader</code>, <code>detail</code>, <code>groupfooter</code>, <code>reportfooter</code>, <code>pagefooter</code></td></tr><tr><td><code>level</code></td><td>the group number for group bands (1, 2 ...); 0 for the others</td></tr><tr><td><code>height</code></td><td>in mm</td></tr><tr><td><code>visible</code></td><td>an expression (print when)</td></tr><tr><td><code>source</code>, <code>filter</code></td><td>for a detail band of a nested list: the field and a filter</td></tr><tr><td><code>newpage</code>, <code>breakwhen</code>, <code>breakafter</code></td><td><a href="layout.html#page-break-controls">page breaks</a></td></tr><tr><td><code>elements</code></td><td>the list of elements</td></tr></tbody></table></div>
+<h2 id="an-element">An element<a class="anchor" href="#an-element">#</a></h2>
+<p>Every element has <code>id</code>, <code>type</code> (<code>text</code>, <code>line</code>, <code>shape</code>, <code>image</code>, <code>barcode</code>, <code>chart</code>, <code>crosstab</code>, <code>subreport</code>), <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>, and the properties of its type (<a href="elements.html">Elements</a>). Unknown or missing properties take their defaults.</p>
+<h2 id="an-example">An example<a class="anchor" href="#an-example">#</a></h2>
+<p>The employees sample, folded:</p>
+<details class="src"><summary>samples/employees.rrpt</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/employees.rrpt</span><button class="copy" type="button">Copy</button></div><pre><code>{
+	"version": 1,
+	"title": "Employees by City",
+	"dataset": "employees",
+	"filter": "",
+	"sort": "",
+	"sampledata": "",
+	"page": {
+		"size": "A4",
+		"orientation": "portrait",
+		"width": 210,
+		"height": 297,
+		"ml": 15,
+		"mt": 15,
+		"mr": 15,
+		"mb": 15,
+		"startpage": 1
+	},
+	"datasets": [
+		{
+			"name": "employees",
+			"fields": [
+				"name",
+				"department",
+				"age",
+				"salary",
+				"city"
+			]
+		}
+	],
+	"params": [],
+	"groups": [
+		{
+			"name": "city",
+			"expr": "city",
+			"newpage": 0,
+			"restart": 0
+		}
+	],
+	"bands": [
+		{
+			"type": "reportheader",
+			"level": 0,
+			"height": 22,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 1,
+					"type": "text",
+					"x": 0,
+					"y": 2,
+					"w": 180,
+					"h": 12,
+					"text": "Employees by City",
+					"fontsize": 20,
+					"bold": 1,
+					"align": "center"
+				},
+				{
+					"id": 5,
+					"type": "text",
+					"x": 0,
+					"y": 12,
+					"w": 180,
+					"h": 6,
+					"text": "Printed on {#date} - {#recordcount} employees",
+					"align": "center",
+					"color": "#607d8b"
+				}
+			]
+		},
+		{
+			"type": "pageheader",
+			"level": 0,
+			"height": 8,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": []
+		},
+		{
+			"type": "columnheader",
+			"level": 0,
+			"height": 8,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 6,
+					"type": "text",
+					"x": 0,
+					"y": 0,
+					"w": 60,
+					"h": 7,
+					"text": "Name",
+					"bold": 1,
+					"align": "left",
+					"fill": "#37474f",
+					"color": "#ffffff"
+				},
+				{
+					"id": 7,
+					"type": "text",
+					"x": 60,
+					"y": 0,
+					"w": 45,
+					"h": 7,
+					"text": "Department",
+					"bold": 1,
+					"align": "left",
+					"fill": "#37474f",
+					"color": "#ffffff"
+				},
+				{
+					"id": 8,
+					"type": "text",
+					"x": 105,
+					"y": 0,
+					"w": 20,
+					"h": 7,
+					"text": "Age",
+					"bold": 1,
+					"align": "right",
+					"fill": "#37474f",
+					"color": "#ffffff"
+				},
+				{
+					"id": 9,
+					"type": "text",
+					"x": 125,
+					"y": 0,
+					"w": 45,
+					"h": 7,
+					"text": "Salary",
+					"bold": 1,
+					"align": "right",
+					"fill": "#37474f",
+					"color": "#ffffff"
+				}
+			]
+		},
+		{
+			"type": "groupheader",
+			"level": 1,
+			"height": 8,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 10,
+					"type": "text",
+					"x": 0,
+					"y": 1,
+					"w": 170,
+					"h": 7,
+					"text": "City : {city}",
+					"bold": 1,
+					"fill": "#dde6f0"
+				}
+			]
+		},
+		{
+			"type": "detail",
+			"level": 0,
+			"height": 7,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 11,
+					"type": "text",
+					"x": 0,
+					"y": 0,
+					"w": 60,
+					"h": 6,
+					"text": "{name}"
+				},
+				{
+					"id": 12,
+					"type": "text",
+					"x": 60,
+					"y": 0,
+					"w": 45,
+					"h": 6,
+					"text": "{department}"
+				},
+				{
+					"id": 13,
+					"type": "text",
+					"x": 105,
+					"y": 0,
+					"w": 20,
+					"h": 6,
+					"text": "{age}",
+					"align": "right"
+				},
+				{
+					"id": 14,
+					"type": "text",
+					"x": 125,
+					"y": 0,
+					"w": 45,
+					"h": 6,
+					"text": "{salary}",
+					"format": "#,##0.00",
+					"align": "right",
+					"rules": [
+						{
+							"when": "salary &gt;= 5000",
+							"set": "color=#1b5e20; bold=1; fill=#e8f5e9"
+						},
+						{
+							"when": "salary &lt; 3000",
+							"set": "color=#b71c1c; fill=#ffebee"
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "groupfooter",
+			"level": 1,
+			"height": 8,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 15,
+					"type": "line",
+					"x": 60,
+					"y": 0,
+					"w": 110,
+					"h": 0
+				},
+				{
+					"id": 16,
+					"type": "text",
+					"x": 0,
+					"y": 1,
+					"w": 125,
+					"h": 6,
+					"text": "{city} : {count()} employees, average age {round(avg(age),1)}",
+					"italic": 1
+				},
+				{
+					"id": 17,
+					"type": "text",
+					"x": 125,
+					"y": 1,
+					"w": 45,
+					"h": 6,
+					"text": "{sum(salary)}",
+					"format": "#,##0.00",
+					"align": "right",
+					"bold": 1
+				}
+			]
+		},
+		{
+			"type": "reportfooter",
+			"level": 0,
+			"height": 12,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 18,
+					"type": "text",
+					"x": 0,
+					"y": 3,
+					"w": 125,
+					"h": 7,
+					"text": "Grand total",
+					"bold": 1,
+					"size": 12
+				},
+				{
+					"id": 19,
+					"type": "text",
+					"x": 125,
+					"y": 3,
+					"w": 45,
+					"h": 7,
+					"text": "{sum(salary)}",
+					"format": "#,##0.00",
+					"align": "right",
+					"bold": 1,
+					"size": 12
+				}
+			]
+		},
+		{
+			"type": "pagefooter",
+			"level": 0,
+			"height": 10,
+			"visible": "",
+			"newpage": 0,
+			"source": "",
+			"filter": "",
+			"elements": [
+				{
+					"id": 2,
+					"type": "line",
+					"x": 0,
+					"y": 0,
+					"w": 180,
+					"h": 0
+				},
+				{
+					"id": 3,
+					"type": "text",
+					"x": 0,
+					"y": 2,
+					"w": 60,
+					"h": 6,
+					"text": "{#date}",
+					"fontsize": 8
+				},
+				{
+					"id": 4,
+					"type": "text",
+					"x": 120,
+					"y": 2,
+					"w": 60,
+					"h": 6,
+					"text": "Page {#page} of {#pages}",
+					"fontsize": 8,
+					"align": "right"
+				}
+			]
+		}
+	],
+	"nextid": 20
+}</code></pre></div></details>
+<h2 id="building-a-template-in-code">Building a template in code<a class="anchor" href="#building-a-template-in-code">#</a></h2>
+<p><code>ReportTemplate</code> is the class that the designer edits. A template that needs a lot of similar elements is easier to write as a program: the sample generators use <code>addBand</code>, <code>addElementTo</code>, <code>addGroup</code> and <code>saveFile</code>. Bands are kept sorted, so a band index can change when another band is added: look the band up again with <code>findBand(type, level)</code> after the bands are added.</p>
+<div class="pager"><a href="api.html"><small>Previous</small>The Report class</a><a class="next" href="testing.html"><small>Next</small>Tests and architecture</a></div>
+<footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

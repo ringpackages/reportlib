@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elements · Report Designer</title>
+<meta name="description" content="The eight element types of a band and their properties.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>Report Designer<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="designer.html">The designer</a>
+<a href="tutorial.html">Your first report</a>
+<h4>Guide</h4>
+<a href="data.html">Data</a>
+<a href="elements.html" class="cur">Elements</a>
+<a href="expressions.html">Expressions</a>
+<a href="layout.html">Bands, groups and pages</a>
+<a href="formatting.html">Conditional formatting, rich text, rotation</a>
+<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>
+<a href="export.html">Preview, print and export</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">The Report class</a>
+<a href="template-format.html">The .rrpt file</a>
+<a href="testing.html">Tests and architecture</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+<main>
+<article>
+<h1>Elements</h1><p class="lead">The eight element types of a band and their properties.</p>
+<p>Every element sits in a band and has a position <code>x</code>, <code>y</code> and size <code>w</code>, <code>h</code> in millimeters (relative to the band and the left margin). These properties exist on every element:</p>
+<div class="tablewrap"><table><thead><tr><th>Property</th><th>Meaning</th></tr></thead><tbody><tr><td><code>visible</code></td><td>an expression; the element is printed when it is true (<code>#page &gt; 1</code>, <code>status = 'PAID'</code>)</td></tr><tr><td><code>rotate</code></td><td>the angle in degrees, clockwise</td></tr><tr><td><code>rules</code></td><td>conditional formatting rules (<a href="formatting.html">Formatting</a>)</td></tr><tr><td><code>opacity</code>, <code>shadow</code></td><td>0-100 percent; shadow offset in mm</td></tr></tbody></table></div>
+<h2 id="text">Text<a class="anchor" href="#text">#</a></h2>
+<p>The text may contain <code>{expressions}</code>. Properties: <code>text</code>, <code>fontname</code>, <code>fontsize</code>, <code>bold</code>, <code>italic</code>, <code>underline</code>, <code>color</code>, <code>align</code> (left, center, right), <code>valign</code> (top, middle, bottom), <code>fill</code>, <code>fill2</code> + <code>gradient</code>, <code>bordercolor</code>, <code>borderwidth</code>, <code>padding</code>, <code>wrap</code>, <code>hidedup</code> (print a value only when it differs from the row above), <code>grow</code> (the element and the band grow with the text), <code>format</code> (a number or date pattern) and <code>rich</code> (the text is a small HTML subset).</p>
+<h2 id="line-and-shape">Line and shape<a class="anchor" href="#line-and-shape">#</a></h2>
+<p>A line has <code>linecolor</code>, <code>linewidth</code> and a <code>style</code> (solid, dash, dot, dashdot); it can be diagonal. A shape has a <code>shape</code> kind: <code>rect</code>, <code>rounded</code>, <code>pill</code>, <code>ellipse</code>, <code>triangle</code>, <code>diamond</code> or <code>arrow</code>, a fill (solid or gradient), a border, a corner <code>radius</code> and a <code>shadow</code>.</p>
+<p>A shape with <code>percent</code> set to an expression from 0 to 100 draws a <strong>data bar</strong>: the shape over a <code>trackcolor</code> background (see the gradebook sample).</p>
+<h2 id="image">Image<a class="anchor" href="#image">#</a></h2>
+<p><code>source</code> is a path or an expression (<code>{photo}</code>). <code>fit</code> is <code>keep</code>, <code>stretch</code>, <code>center</code> or <code>cover</code>; <code>clip</code> is <code>rounded</code>, <code>ellipse</code>, <code>pill</code> or <code>diamond</code> (round avatars, thumbnails). Images have a border and opacity too. Relative paths are resolved from the folder of the template (or <code>setBaseDir</code>).</p>
+<h2 id="barcode-and-qr-code">Barcode and QR code<a class="anchor" href="#barcode-and-qr-code">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Property</th><th>Meaning</th></tr></thead><tbody><tr><td><code>kind</code></td><td><code>code39</code>, <code>code128</code> (the set A, B or C is chosen automatically; <code>code128a</code>, <code>code128b</code>, <code>code128c</code> force one), <code>ean13</code> (12 or 13 digits, the check digit is added) or <code>qr</code></td></tr><tr><td><code>data</code></td><td>the content, may contain expressions: <code>https://pay.example.com/invoice/{@invoiceno}</code></td></tr><tr><td><code>showtext</code></td><td>print the readable text under the bars</td></tr><tr><td><code>qrlevel</code></td><td>QR error correction: L, M, Q or H</td></tr><tr><td><code>quiet</code></td><td>the quiet zone in modules; <code>fill</code> is the background</td></tr></tbody></table></div>
+<p>QR versions 1-40 are chosen automatically. Content longer than the capacity of the code (about 1273-2953 bytes) is rejected: the element then shows a red placeholder and <code>rptLastError()</code> tells why.</p>
+<h2 id="chart">Chart<a class="anchor" href="#chart">#</a></h2>
+<p>A <strong>Chart</strong> draws <code>bar</code>, <code>hbar</code>, <code>line</code>, <code>area</code>, <code>pie</code> or <code>donut</code> charts from any data set or nested list.</p>
+<div class="tablewrap"><table><thead><tr><th>Property</th><th>Meaning</th></tr></thead><tbody><tr><td><code>source</code></td><td>data set name, or an expression returning a list (for example the <code>items</code> of an order). Empty = the main data set (filtered and sorted)</td></tr><tr><td><code>label</code></td><td>the expression for the category of each row, such as <code>month</code></td></tr><tr><td><code>values</code></td><td>one expression per series, comma separated: <code>sales, cost</code> or <code>iif(region = 'East', sales, 0)</code></td></tr><tr><td><code>seriesnames</code></td><td>the legend names, comma separated</td></tr><tr><td><code>aggregate</code></td><td>rows with the same label are combined: <code>sum</code> (default), <code>avg</code>, <code>count</code>, <code>min</code>, <code>max</code>, <code>none</code></td></tr><tr><td><code>sort</code>, <code>top</code></td><td>sort by the first series (<code>asc</code> or <code>desc</code>) and keep the first N rows</td></tr><tr><td><code>stacked</code>, <code>showvalues</code>, <code>grid</code>, <code>legend</code>, <code>colors</code>, <code>format</code>, <code>title</code></td><td>appearance</td></tr></tbody></table></div>
+<p>The values are evaluated for each row: do not use <code>sum()</code> inside them.</p>
+<h2 id="cross-tab-and-sub-report">Cross-tab and sub-report<a class="anchor" href="#cross-tab-and-sub-report">#</a></h2>
+<p>These two are described in <a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>.</p>
+<h2 id="the-elements-in-the-samples">The elements in the samples<a class="anchor" href="#the-elements-in-the-samples">#</a></h2>
+<figure class="shot"><img src="img/shots/sample-dashboard_report.png" alt="Dashboard sample: KPI tiles and charts" loading="lazy"><figcaption>samples/dashboard_report.ring</figcaption></figure>
+<div class="pager"><a href="data.html"><small>Previous</small>Data</a><a class="next" href="expressions.html"><small>Next</small>Expressions</a></div>
+<footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

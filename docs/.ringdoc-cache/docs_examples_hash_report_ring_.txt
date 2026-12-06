@@ -1,0 +1,4 @@
+Name;Department;Age;Salary
+Ali;Sales;31;4,100.00
+Mona;Support;28;3,900.00
+Omar;Sales;45;5,200.00

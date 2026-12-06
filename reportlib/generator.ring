@@ -773,6 +773,9 @@ class ReportGenerator
 
 	func runPass
 		aPages = []
+		aCsvHead = []
+		lCsvHead = false
+		aCsvRows = []
 		oAggs.resetAll()
 		oCtx.clearFrames()
 		oCtx.nRow = 0

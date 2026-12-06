@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bands, groups and pages · Report Designer</title>
+<meta name="description" content="How the bands print, how groups work, and how to control page breaks.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>Report Designer<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="designer.html">The designer</a>
+<a href="tutorial.html">Your first report</a>
+<h4>Guide</h4>
+<a href="data.html">Data</a>
+<a href="elements.html">Elements</a>
+<a href="expressions.html">Expressions</a>
+<a href="layout.html" class="cur">Bands, groups and pages</a>
+<a href="formatting.html">Conditional formatting, rich text, rotation</a>
+<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>
+<a href="export.html">Preview, print and export</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">The Report class</a>
+<a href="template-format.html">The .rrpt file</a>
+<a href="testing.html">Tests and architecture</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+<main>
+<article>
+<h1>Bands, groups and pages</h1><p class="lead">How the bands print, how groups work, and how to control page breaks.</p>
+<h2 id="the-bands">The bands<a class="anchor" href="#the-bands">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Band</th><th>Prints</th></tr></thead><tbody><tr><td>Report Header</td><td>once, at the start of the report</td></tr><tr><td>Page Header</td><td>at the top of every page</td></tr><tr><td>Column Header</td><td>at the top of every page, under the page header (the captions of the columns)</td></tr><tr><td>Group Header <em>n</em></td><td>when the value of group <em>n</em> changes</td></tr><tr><td>Detail</td><td>once for each record</td></tr><tr><td>Child Detail</td><td>for the inner list of a record (master/detail), see <a href="data.html">Data</a></td></tr><tr><td>Group Footer <em>n</em></td><td>when group <em>n</em> ends (subtotals)</td></tr><tr><td>Report Footer</td><td>once, at the end (grand totals)</td></tr><tr><td>Page Footer</td><td>at the bottom of every page</td></tr></tbody></table></div>
+<p>A detail band can have its own <code>source</code> (a nested list), a <strong>Print when</strong> expression (<code>visible</code>), and can <strong>grow</strong> with its content.</p>
+<h2 id="groups">Groups<a class="anchor" href="#groups">#</a></h2>
+<p><strong>Report &gt; Groups</strong> adds a group: a name, a group expression, and a pair of Group Header and Group Footer bands. The records are sorted by the group expressions, and groups nest in the order of the list. Aggregates in a group band (<code>{sum(price)}</code>) and <code>{#grouprow}</code> work per group.</p>
+<p>In the group dialog:</p>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Effect</th></tr></thead><tbody><tr><td><strong>Sort descending</strong></td><td>the groups come out Z..A or newest first</td></tr><tr><td><strong>Repeat the group header</strong></td><td>the header prints again on every page that the group continues on</td></tr><tr><td><strong>Summary only</strong></td><td>the detail rows are hidden: you get headers, footers and totals, a drill-up version of the same report</td></tr><tr><td><strong>Start every group on a new page</strong></td><td>one group per page, without an empty last page</td></tr><tr><td><strong>Keep the group on one page</strong></td><td>if it does not fit in the rest of the page but would fit on a page of its own, it moves to the next page. The height is an estimate (header, footer, detail rows; growing texts are not measured)</td></tr><tr><td><strong>Minimum detail rows kept with the group header</strong></td><td>widow control, default 1</td></tr><tr><td><strong>Restart page numbers</strong></td><td>see <a href="expressions.html#page-numbering">Page numbering</a></td></tr><tr><td><strong>Move up</strong>, <strong>Move down</strong></td><td>change the nesting order; the group bands follow</td></tr></tbody></table></div>
+<figure class="shot"><img src="img/shots/sample-gradebook_report.png" alt="The gradebook: groups with their own page numbers" loading="lazy"><figcaption>samples/gradebook_report.ring</figcaption></figure>
+<h2 id="page-break-controls">Page break controls<a class="anchor" href="#page-break-controls">#</a></h2>
+<p>These are properties of a band:</p>
+<div class="tablewrap"><table><thead><tr><th>Property</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Page break before</strong> (<code>newpage</code>)</td><td>the band starts a new page. For a detail band, every row</td></tr><tr><td><strong>Page break before when</strong> (<code>breakwhen</code>)</td><td>an expression: the band starts a new page when it is true. <code>#row &gt; 1 and (#row - 1) % 25 = 0</code> gives 25 rows per page</td></tr><tr><td><strong>Page break after</strong> (<code>breakafter</code>)</td><td>the next band starts a new page. On a <strong>Report Header</strong> it makes a cover page. On a group footer it gives one group per page</td></tr></tbody></table></div>
+<p>The inventory sample has a cover page: its report header is 255 mm tall with <em>Page break after</em> on.</p>
+<figure class="shot"><img src="img/shots/sample-stock_report.png" alt="The inventory report: a cover page and low-stock rows" loading="lazy"><figcaption>samples/stock_report.ring</figcaption></figure>
+<h2 id="parameters-that-change-the-layout">Parameters that change the layout<a class="anchor" href="#parameters-that-change-the-layout">#</a></h2>
+<p>A band's <code>visible</code> expression can use a parameter: the inventory report prints its detail band only when <code>@showdetail = 1</code>, so <code>oReport.setParam("showdetail", 0)</code> gives the warehouse totals only.</p>
+<div class="pager"><a href="expressions.html"><small>Previous</small>Expressions</a><a class="next" href="formatting.html"><small>Next</small>Conditional formatting, rich text, rotation</a></div>
+<footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditional formatting, rich text, rotation · Report Designer</title>
+<meta name="description" content="Change how an element looks from its data, mix fonts inside one text, and turn any element.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>Report Designer<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="designer.html">The designer</a>
+<a href="tutorial.html">Your first report</a>
+<h4>Guide</h4>
+<a href="data.html">Data</a>
+<a href="elements.html">Elements</a>
+<a href="expressions.html">Expressions</a>
+<a href="layout.html">Bands, groups and pages</a>
+<a href="formatting.html" class="cur">Conditional formatting, rich text, rotation</a>
+<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>
+<a href="export.html">Preview, print and export</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">The Report class</a>
+<a href="template-format.html">The .rrpt file</a>
+<a href="testing.html">Tests and architecture</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+<main>
+<article>
+<h1>Conditional formatting, rich text, rotation</h1><p class="lead">Change how an element looks from its data, mix fonts inside one text, and turn any element.</p>
+<h2 id="conditional-formatting">Conditional formatting<a class="anchor" href="#conditional-formatting">#</a></h2>
+<p>Each element can have <code>rules</code>. The first rule whose condition is true formats the element. In the designer select an element and use <strong>Report &gt; Conditional Formatting...</strong> or right click &gt; <strong>Conditional formatting...</strong>.</p>
+<ul><li><strong>condition</strong>: any expression, for example <code>salary &gt;= 5000</code>, <code>status = 'Late'</code>, <code>#row % 2 = 0</code> (zebra rows)</li><li><strong>style</strong>: <code>property=value</code> pairs separated by <code>;</code>. Any element property works: <code>color=#c62828; bold=1; fill=#ffebee; text=LATE {name}</code></li></ul>
+<p>In the file:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>JSON</span><button class="copy" type="button">Copy</button></div><pre><code><span class="s">"rules"</span>: [ { <span class="s">"when"</span>: <span class="s">"salary &lt; 3000"</span>, <span class="s">"set"</span>: <span class="s">"color=#b71c1c; fill=#ffebee"</span> } ]</code></pre></div>
+<p>In code (see <code>samples/make_more.ring</code>), a rule is a pair <code>when</code>, <code>set</code>:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/make_more.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Builds more sample templates : sales matrix, gradebook, stock report, certificate.</span>
+<span class="c"># They use cross-tabs, conditional formatting, page numbering per group, cover page, rich text and QR codes.</span>
+<span class="c"># (Normally you design such reports visually with reportdesigner.ring.)</span>
+<span class="c"># Run from this folder :  ring make_more.ring</span>
+<span class="k">load</span> <span class="s">"guilib.ring"</span>
+<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+
+makeSalesMatrix()
+makeGradebook()
+makeStock()
+makeCertificate()
+<span class="k">see</span> <span class="s">"More templates created."</span> + nl
+
+<span class="c"># Helpers</span>
+<span class="c">#------------------------------------------------------------------------------</span>
+
+<span class="k">func</span> <span class="f">newPage</span> cTitle, cDataSet, aFields, cOrient, nMargin
+	oTpl = <span class="k">new</span> <span class="t">ReportTemplate</span>()
+	oTpl.<span class="f">newReport</span>()
+	oTpl.<span class="f">setValue</span>(:title, cTitle)
+	oTpl.<span class="f">setValue</span>(:dataset, cDataSet)
+	oTpl.<span class="f">setDataSetSchema</span>(cDataSet, aFields)
+	oTpl.<span class="f">setPaper</span>(<span class="s">"A4"</span>, cOrient)
+	<span class="k">for</span> cKey <span class="k">in</span> [ <span class="s">"ml"</span>, <span class="s">"mt"</span>, <span class="s">"mr"</span>, <span class="s">"mb"</span> ] { oTpl.<span class="f">setPage</span>(cKey, nMargin) }
+	<span class="k">return</span> oTpl
+
+<span class="k">func</span> <span class="f">addParam</span> oTpl, cName, cDefault
+	oTpl.aData[:params] + [ [ :name, cName ], [ :default, cDefault ], [ :description, <span class="s">""</span> ] ]
+
+<span class="k">func</span> <span class="f">ex</span> aList, aMore
+	<span class="k">for</span> aItem <span class="k">in</span> aMore { aList + aItem }
+	<span class="k">return</span> aList
+
+<span class="k">func</span> <span class="f">txt</span> oTpl, nBand, x, y, w, h, cText, aMore
+	<span class="k">return</span> oTpl.<span class="f">addElementTo</span>(nBand, C_EL_TEXT, ex([ [:x,x],[:y,y],[:w,w],[:h,h],[:text,cText] ], aMore))
+
+<span class="k">func</span> <span class="f">shp</span> oTpl, nBand, x, y, w, h, aMore
+	<span class="k">return</span> oTpl.<span class="f">addElementTo</span>(nBand, C_EL_SHAPE, ex([ [:x,x],[:y,y],[:w,w],[:h,h] ], aMore))
+
+<span class="k">func</span> <span class="f">lin</span> oTpl, nBand, x, y, w, aMore
+	<span class="k">return</span> oTpl.<span class="f">addElementTo</span>(nBand, C_EL_LINE, ex([ [:x,x],[:y,y],[:w,w],[:h,<span class="n">0</span>] ], aMore))
+
+<span class="k">func</span> <span class="f">rule</span> cWhen, cSet
+	<span class="k">return</span> [ [ <span class="s">"when"</span>, cWhen ], [ <span class="s">"set"</span>, cSet ] ]
+
+<span class="c"># Sales matrix : cross-tabs with heat maps and a chart</span>
+<span class="c">#------------------------------------------------------------------------------</span>
+
+<span class="k">func</span> <span class="f">makeSalesMatrix</span>
+	oTpl = newPage(<span class="s">"Sales Matrix"</span>, <span class="s">"sales"</span>, [ <span class="s">"month"</span>, <span class="s">"region"</span>, <span class="s">"category"</span>, <span class="s">"product"</span>, <span class="s">"sales"</span>, <span class="s">"cost"</span> ], <span class="s">"landscape"</span>, <span class="n">12</span>)
+	nHead = oTpl.<span class="f">addBand</span>(C_BAND_REPORTHEADER, <span class="n">0</span>, <span class="n">160</span>)
+	nFoot = oTpl.<span class="f">addBand</span>(C_BAND_PAGEFOOTER, <span class="n">0</span>, <span class="n">10</span>)
+	shp(oTpl, nHead, <span class="n">0</span>, <span class="n">0</span>, <span class="n">273</span>, <span class="n">20</span>, [ [:fill,<span class="s">"#0d47a1"</span>],[:fill2,<span class="s">"#1976d2"</span>],[:gradient,<span class="s">"horizontal"</span>],[:bordercolor,<span class="s">""</span>],[:radius,<span class="n">2</span>],[:shape,<span class="s">"rounded"</span>] ])
+	txt(oTpl, nHead, <span class="n">6</span>, <span class="n">2.5</span>, <span class="n">200</span>, <span class="n">10</span>, <span class="s">"Sales Matrix 2026"</span>, [ [:fontsize,<span class="n">20</span>],[:bold,<span class="n">1</span>],[:color,<span class="s">"#ffffff"</span>] ])
+	txt(oTpl, nHead, <span class="n">6</span>, <span class="n">12</span>, <span class="n">200</span>, <span class="n">6</span>, <span class="s">"Region, category and product pivots - every cell adds the sales of its records"</span>, [ [:fontsize,<span class="n">9</span>],[:color,<span class="s">"#bbdefb"</span>] ])
+	txt(oTpl, nHead, <span class="n">213</span>, <span class="n">6</span>, <span class="n">54</span>, <span class="n">8</span>, <span class="s">"{count()} records"</span>, [ [:align,<span class="s">"right"</span>],[:color,<span class="s">"#ffffff"</span>],[:fontsize,<span class="n">10</span>],[:bold,<span class="n">1</span>] ])
+	txt(oTpl, nHead, <span class="n">0</span>, <span class="n">24</span>, <span class="n">132</span>, <span class="n">5</span>, <span class="s">"Sales by region and category"</span>, [ [:bold,<span class="n">1</span>],[:fontsize,<span class="n">9</span>],[:color,<span class="s">"#37474f"</span>] ])
+	oTpl.<span class="f">addElementTo</span>(nHead, C_EL_CROSSTAB, [ [:x,<span class="n">0</span>],[:y,<span class="n">30</span>],[:w,<span class="n">132</span>],[:h,<span class="n">30</span>],[:rows,<span class="s">"region"</span>],[:cols,<span class="s">"category"</span>],[:value,<span class="s">"sales"</span>],
+		[:cornertext,<span class="s">"Region"</span>],[:format,<span class="s">"#,##0"</span>],[:heat,<span class="n">1</span>],[:heatcolor,<span class="s">"#1976d2"</span>],[:rowsort,<span class="s">"totaldesc"</span>],[:labelw,<span class="n">26</span>],[:rowh,<span class="n">7</span>],[:headfill,<span class="s">"#0d47a1"</span>] ])
+	txt(oTpl, nHead, <span class="n">140</span>, <span class="n">24</span>, <span class="n">133</span>, <span class="n">5</span>, <span class="s">"Share of every category"</span>, [ [:bold,<span class="n">1</span>],[:fontsize,<span class="n">9</span>],[:color,<span class="s">"#37474f"</span>] ])
+	oTpl.<span class="f">addElementTo</span>(nHead, C_EL_CHART, [ [:x,<span class="n">140</span>],[:y,<span class="n">30</span>],[:w,<span class="n">133</span>],[:h,<span class="n">58</span>],[:kind,<span class="s">"donut"</span>],[:title,<span class="s">"Sales by category"</span>],
+		[:label,<span class="s">"category"</span>],[:values,<span class="s">"sales"</span>],[:aggregate,<span class="s">"sum"</span>],[:format,<span class="s">"#,##0"</span>],[:legend,<span class="s">"right"</span>],[:showvalues,<span class="n">0</span>] ])
+	txt(oTpl, nHead, <span class="n">0</span>, <span class="n">92</span>, <span class="n">273</span>, <span class="n">5</span>, <span class="s">"Units sold per product and month"</span>, [ [:bold,<span class="n">1</span>],[:fontsize,<span class="n">9</span>],[:color,<span class="s">"#37474f"</span>] ])
+	oTpl.<span class="f">addElementTo</span>(nHead, C_EL_CROSSTAB, [ [:x,<span class="n">0</span>],[:y,<span class="n">98</span>],[:w,<span class="n">273</span>],[:h,<span class="n">56</span>],[:rows,<span class="s">"product"</span>],[:cols,<span class="s">"month"</span>],[:value,<span class="s">"sales"</span>],
+		[:cornertext,<span class="s">"Product"</span>],[:format,<span class="s">"#,##0"</span>],[:heat,<span class="n">1</span>],[:heatcolor,<span class="s">"#2e7d32"</span>],[:rowsort,<span class="s">"totaldesc"</span>],[:colsort,<span class="s">"none"</span>],
+		[:labelw,<span class="n">38</span>],[:rowh,<span class="n">7</span>],[:headfill,<span class="s">"#1b5e20"</span>],[:fontsize,<span class="n">7.5</span>] ])
+	lin(oTpl, nFoot, <span class="n">0</span>, <span class="n">0</span>, <span class="n">273</span>, [ [:linecolor,<span class="s">"#90a4ae"</span>],[:linewidth,<span class="n">0.3</span>] ])
+	txt(oTpl, nFoot, <span class="n">0</span>, <span class="n">2.5</span>, <span class="n">100</span>, <span class="n">5</span>, <span class="s">"{#date}"</span>, [ [:fontsize,<span class="n">8</span>],[:color,<span class="s">"#607d8b"</span>] ])
+	txt(oTpl, nFoot, <span class="n">173</span>, <span class="n">2.5</span>, <span class="n">100</span>, <span class="n">5</span>, <span class="s">"Page {#page} of {#pages}"</span>, [ [:fontsize,<span class="n">8</span>],[:align,<span class="s">"right"</span>],[:color,<span class="s">"#607d8b"</span>] ])
+	oTpl.<span class="f">saveFile</span>(<span class="s">"salesmatrix.rrpt"</span>)
+
+<span class="c"># Gradebook : groups with their own page numbers, repeated header, conditional formatting</span>
+<span class="c">#------------------------------------------------------------------------------</span>
+
+<span class="k">func</span> <span class="f">scoreRules</span>
+	<span class="k">return</span> [ rule(<span class="s">"{col} &lt; 50"</span>, <span class="s">"color=#b71c1c; bold=1; fill=#ffebee"</span>), rule(<span class="s">"{col} &gt;= 90"</span>, <span class="s">"color=#1b5e20; bold=1; fill=#e8f5e9"</span>) ]
+
+<span class="k">func</span> <span class="f">makeGradebook</span>
+	oTpl = newPage(<span class="s">"Gradebook"</span>, <span class="s">"grades"</span>, [ <span class="s">"class"</span>, <span class="s">"student"</span>, <span class="s">"math"</span>, <span class="s">"science"</span>, <span class="s">"english"</span>, <span class="s">"history"</span> ], <span class="s">"portrait"</span>, <span class="n">12</span>)
+	oTpl.<span class="f">addGroup</span>(<span class="s">"class"</span>, <span class="s">"class"</span>)
+	oTpl.aData[:groups][<span class="n">1</span>][:restart] = <span class="n">1</span>
+	oTpl.aData[:groups][<span class="n">1</span>][:repeat] = <span class="n">1</span>
+	oTpl.aData[:groups][<span class="n">1</span>][:keep] = <span class="n">1</span>
+	nHead = oTpl.<span class="f">addBand</span>(C_BAND_REPORTHEADER, <span class="n">0</span>, <span class="n">24</span>)
+	nColH = oTpl.<span class="f">addBand</span>(C_BAND_COLUMNHEADER, <span class="n">0</span>, <span class="n">8</span>)
+	nGH = oTpl.<span class="f">findBand</span>(C_BAND_GROUPHEADER, <span class="n">1</span>)
+	nGF = oTpl.<span class="f">findBand</span>(C_BAND_GROUPFOOTER, <span class="n">1</span>)
+	oTpl.<span class="f">setBandHeight</span>(nGH, <span class="n">10</span>)
+	oTpl.<span class="f">setBandHeight</span>(nGF, <span class="n">12</span>)
+	nDet = oTpl.<span class="f">addBand</span>(C_BAND_DETAIL, <span class="n">0</span>, <span class="n">6.5</span>)
+	nFoot = oTpl.<span class="f">addBand</span>(C_BAND_PAGEFOOTER, <span class="n">0</span>, <span class="n">9</span>)
+	nRF = oTpl.<span class="f">addBand</span>(C_BAND_REPORTFOOTER, <span class="n">0</span>, <span class="n">14</span>)
+	nHead = oTpl.<span class="f">findBand</span>(C_BAND_REPORTHEADER, <span class="n">0</span>)  nColH = oTpl.<span class="f">findBand</span>(C_BAND_COLUMNHEADER, <span class="n">0</span>)
+	nGH = oTpl.<span class="f">findBand</span>(C_BAND_GROUPHEADER, <span class="n">1</span>)  nGF = oTpl.<span class="f">findBand</span>(C_BAND_GROUPFOOTER, <span class="n">1</span>)
+	nDet = oTpl.<span class="f">findBand</span>(C_BAND_DETAIL, <span class="n">0</span>)  nFoot = oTpl.<span class="f">findBand</span>(C_BAND_PAGEFOOTER, <span class="n">0</span>)  nRF = oTpl.<span class="f">findBand</span>(C_BAND_REPORTFOOTER, <span class="n">0</span>)
+	oTpl.<span class="f">setBandHeight</span>(nGH, <span class="n">10</span>)  oTpl.<span class="f">setBandHeight</span>(nGF, <span class="n">11</span>)
+	shp(oTpl, nHead, <span class="n">0</span>, <span class="n">0</span>, <span class="n">186</span>, <span class="n">20</span>, [ [:fill,<span class="s">"#4a148c"</span>],[:fill2,<span class="s">"#7b1fa2"</span>],[:gradient,<span class="s">"horizontal"</span>],[:bordercolor,<span class="s">""</span>],[:shape,<span class="s">"rounded"</span>],[:radius,<span class="n">2</span>] ])
+	txt(oTpl, nHead, <span class="n">5</span>, <span class="n">2.5</span>, <span class="n">140</span>, <span class="n">9</span>, <span class="s">"Annual Gradebook"</span>, [ [:fontsize,<span class="n">18</span>],[:bold,<span class="n">1</span>],[:color,<span class="s">"#ffffff"</span>] ])
+	txt(oTpl, nHead, <span class="n">5</span>, <span class="n">12</span>, <span class="n">150</span>, <span class="n">6</span>, <span class="s">'Scores below &lt;b&gt;50&lt;/b&gt; are marked &lt;font color="#ffcdd2"&gt;&lt;b&gt;red&lt;/b&gt;&lt;/font&gt;, above &lt;b&gt;90&lt;/b&gt; &lt;font color="#c8e6c9"&gt;&lt;b&gt;green&lt;/b&gt;&lt;/font&gt;'</span>, [ [:fontsize,<span class="n">9</span>],[:color,<span class="s">"#e1bee7"</span>],[:rich,<span class="n">1</span>] ])
+	txt(oTpl, nHead, <span class="n">145</span>, <span class="n">5</span>, <span class="n">36</span>, <span class="n">8</span>, <span class="s">"{count()} students"</span>, [ [:align,<span class="s">"right"</span>],[:color,<span class="s">"#ffffff"</span>],[:bold,<span class="n">1</span>] ])
+	aCols = [ [ <span class="s">"Student"</span>, <span class="n">0</span>, <span class="n">50</span>, <span class="s">"left"</span> ], [ <span class="s">"Math"</span>, <span class="n">52</span>, <span class="n">16</span>, <span class="s">"right"</span> ], [ <span class="s">"Science"</span>, <span class="n">68</span>, <span class="n">16</span>, <span class="s">"right"</span> ], [ <span class="s">"English"</span>, <span class="n">84</span>, <span class="n">16</span>, <span class="s">"right"</span> ], [ <span class="s">"History"</span>, <span class="n">100</span>, <span class="n">16</span>, <span class="s">"right"</span> ], [ <span class="s">"Average"</span>, <span class="n">118</span>, <span class="n">18</span>, <span class="s">"right"</span> ] ]
+	<span class="k">for</span> aCol <span class="k">in</span> aCols {
+		txt(oTpl, nColH, aCol[<span class="n">2</span>], <span class="n">0</span>, aCol[<span class="n">3</span>], <span class="n">8</span>, aCol[<span class="n">1</span>], [ [:bold,<span class="n">1</span>],[:align,aCol[<span class="n">4</span>]],[:fill,<span class="s">"#37474f"</span>],[:color,<span class="s">"#ffffff"</span>],[:fontsize,<span class="n">9</span>] ])
+	}
+	txt(oTpl, nColH, <span class="n">138</span>, <span class="n">0</span>, <span class="n">48</span>, <span class="n">8</span>, <span class="s">"Progress"</span>, [ [:bold,<span class="n">1</span>],[:fill,<span class="s">"#37474f"</span>],[:color,<span class="s">"#ffffff"</span>],[:fontsize,<span class="n">9</span>],[:align,<span class="s">"center"</span>] ])
+	txt(oTpl, nGH, <span class="n">0</span>, <span class="n">1</span>, <span class="n">186</span>, <span class="n">8</span>, <span class="s">"{class}"</span>, [ [:bold,<span class="n">1</span>],[:fontsize,<span class="n">12</span>],[:fill,<span class="s">"#ede7f6"</span>],[:color,<span class="s">"#311b92"</span>],[:padding,<span class="n">2</span>] ])
+	txt(oTpl, nGF, <span class="n">0</span>, <span class="n">2</span>, <span class="n">118</span>, <span class="n">7</span>, <span class="s">"{class} : {count()} students, class average {round(avg((math + science + english + history) / 4), 1)}"</span>, [ [:italic,<span class="n">1</span>],[:fontsize,<span class="n">9</span>] ])
+	txt(oTpl, nGF, <span class="n">118</span>, <span class="n">2</span>, <span class="n">18</span>, <span class="n">7</span>, <span class="s">"{round(avg((math + science + english + history) / 4), 1)}"</span>, [ [:bold,<span class="n">1</span>],[:align,<span class="s">"right"</span>],[:fill,<span class="s">"#ede7f6"</span>] ])
+	lin(oTpl, nGF, <span class="n">0</span>, <span class="n">0.5</span>, <span class="n">186</span>, [ [:linecolor,<span class="s">"#b39ddb"</span>],[:linewidth,<span class="n">0.3</span>] ])
+	txt(oTpl, nDet, <span class="n">0</span>, <span class="n">0</span>, <span class="n">50</span>, <span class="n">6.5</span>, <span class="s">"{student}"</span>, [ [:fontsize,<span class="n">9</span>],[:rules, [ rule(<span class="s">"#grouprow % 2 = 0"</span>, <span class="s">"fill=#f6f3fa"</span>) ] ] ])
+	<span class="k">for</span> aField <span class="k">in</span> [ [ <span class="s">"math"</span>, <span class="n">52</span> ], [ <span class="s">"science"</span>, <span class="n">68</span> ], [ <span class="s">"english"</span>, <span class="n">84</span> ], [ <span class="s">"history"</span>, <span class="n">100</span> ] ] {
+		aRules = []
+		aRules + rule(aField[<span class="n">1</span>] + <span class="s">" &lt; 50"</span>, <span class="s">"color=#b71c1c; bold=1; fill=#ffebee"</span>)
+		aRules + rule(aField[<span class="n">1</span>] + <span class="s">" &gt;= 90"</span>, <span class="s">"color=#1b5e20; bold=1; fill=#e8f5e9"</span>)
+		aRules + rule(<span class="s">"#grouprow % 2 = 0"</span>, <span class="s">"fill=#f6f3fa"</span>)
+		txt(oTpl, nDet, aField[<span class="n">2</span>], <span class="n">0</span>, <span class="n">16</span>, <span class="n">6.5</span>, <span class="s">"{"</span> + aField[<span class="n">1</span>] + <span class="s">"}"</span>, [ [:align,<span class="s">"right"</span>],[:fontsize,<span class="n">9</span>],[:rules,aRules] ])
+	}
+	cAvg = <span class="s">"(math + science + english + history) / 4"</span>
+	txt(oTpl, nDet, <span class="n">118</span>, <span class="n">0</span>, <span class="n">18</span>, <span class="n">6.5</span>, <span class="s">"{round("</span> + cAvg + <span class="s">", 1)}"</span>, [ [:align,<span class="s">"right"</span>],[:bold,<span class="n">1</span>],[:fontsize,<span class="n">9</span>],
+		[:rules, [ rule(cAvg + <span class="s">" &lt; 50"</span>, <span class="s">"color=#b71c1c"</span>), rule(cAvg + <span class="s">" &gt;= 85"</span>, <span class="s">"color=#1b5e20"</span>) ] ] ])
+	shp(oTpl, nDet, <span class="n">140</span>, <span class="n">1.6</span>, <span class="n">44</span>, <span class="n">3.4</span>, [ [:shape,<span class="s">"pill"</span>],[:fill,<span class="s">"#7b1fa2"</span>],[:fill2,<span class="s">"#ba68c8"</span>],[:gradient,<span class="s">"horizontal"</span>],[:bordercolor,<span class="s">""</span>],[:trackcolor,<span class="s">"#ede7f6"</span>],[:percent,cAvg] ])
+	lin(oTpl, nFoot, <span class="n">0</span>, <span class="n">0</span>, <span class="n">186</span>, [ [:linecolor,<span class="s">"#b39ddb"</span>],[:linewidth,<span class="n">0.3</span>] ])
+	txt(oTpl, nFoot, <span class="n">0</span>, <span class="n">2</span>, <span class="n">120</span>, <span class="n">5</span>, <span class="s">"{class}"</span>, [ [:fontsize,<span class="n">8</span>],[:color,<span class="s">"#607d8b"</span>] ])
+	txt(oTpl, nFoot, <span class="n">120</span>, <span class="n">2</span>, <span class="n">66</span>, <span class="n">5</span>, <span class="s">"Page {#page} of {#pages}   (sheet {#sheet}/{#sheets})"</span>, [ [:fontsize,<span class="n">8</span>],[:align,<span class="s">"right"</span>],[:color,<span class="s">"#607d8b"</span>] ])
+	txt(oTpl, nRF, <span class="n">0</span>, <span class="n">3</span>, <span class="n">118</span>, <span class="n">8</span>, <span class="s">"All classes : {count()} students"</span>, [ [:bold,<span class="n">1</span>],[:fontsize,<span class="n">10</span>] ])
+	txt(oTpl, nRF, <span class="n">118</span>, <span class="n">3</span>, <span class="n">18</span>, <span class="n">8</span>, <span class="s">"{round(avg((math + science + english + history) / 4), 1)}"</span>, [ [:bold,<span class="n">1</span>],[:align,<span class="s">"right"</span>],[:fill,<span class="s">"#4a148c"</span>],[:color,<span class="s">"#ffffff"</span>] ])
+	oTpl.<span class="f">saveFile</span>(<span class="s">"gradebook.rrpt"</span>)
+
+<span class="c"># Stock report : cover page, groups, low stock rules, summary only option, closing cross-tab</span>
+<span class="c">#------------------------------------------------------------------------------</span>
+
+<span class="k">func</span> <span class="f">makeStock</span>
+	oTpl = newPage(<span class="s">"Inventory Report"</span>, <span class="s">"stock"</span>, [ <span class="s">"warehouse"</span>, <span class="s">"category"</span>, <span class="s">"item"</span>, <span class="s">"qty"</span>, <span class="s">"minqty"</span>, <span class="s">"price"</span> ], <span class="s">"portrait"</span>, <span class="n">12</span>)
+	addParam(oTpl, <span class="s">"showdetail"</span>, <span class="s">"1"</span>)
+	addParam(oTpl, <span class="s">"company"</span>, <span class="s">"Ring Systems Ltd"</span>)
+	oTpl.<span class="f">setPage</span>(:startpage, <span class="n">0</span>)
+	oTpl.<span class="f">addGroup</span>(<span class="s">"warehouse"</span>, <span class="s">"warehouse"</span>)
+	oTpl.aData[:groups][<span class="n">1</span>][:repeat] = <span class="n">1</span>
+	oTpl.aData[:groups][<span class="n">1</span>][:keep] = <span class="n">1</span>
+	nHead = oTpl.<span class="f">addBand</span>(C_BAND_REPORTHEADER, <span class="n">0</span>, <span class="n">255</span>)
+	nPageH = oTpl.<span class="f">addBand</span>(C_BAND_PAGEHEADER, <span class="n">0</span>, <span class="n">8</span>)
+	nColH = oTpl.<span class="f">addBand</span>(C_BAND_COLUMNHEADER, <span class="n">0</span>, <span class="n">8</span>)
+	nGH = oTpl.<span class="f">findBand</span>(C_BAND_GROUPHEADER, <span class="n">1</span>)
+	nGF = oTpl.<span class="f">findBand</span>(C_BAND_GROUPFOOTER, <span class="n">1</span>)
+	oTpl.<span class="f">setBandHeight</span>(nGH, <span class="n">10</span>)
+	oTpl.<span class="f">setBandHeight</span>(nGF, <span class="n">11</span>)
+	nDet = oTpl.<span class="f">addBand</span>(C_BAND_DETAIL, <span class="n">0</span>, <span class="n">6</span>)
+	nFoot = oTpl.<span class="f">addBand</span>(C_BAND_PAGEFOOTER, <span class="n">0</span>, <span class="n">9</span>)
+	nRF = oTpl.<span class="f">addBand</span>(C_BAND_REPORTFOOTER, <span class="n">0</span>, <span class="n">60</span>)
+	nHead = oTpl.<span class="f">findBand</span>(C_BAND_REPORTHEADER, <span class="n">0</span>)  nPageH = oTpl.<span class="f">findBand</span>(C_BAND_PAGEHEADER, <span class="n">0</span>)  nColH = oTpl.<span class="f">findBand</span>(C_BAND_COLUMNHEADER, <span class="n">0</span>)
+	nGH = oTpl.<span class="f">findBand</span>(C_BAND_GROUPHEADER, <span class="n">1</span>)  nGF = oTpl.<span class="f">findBand</span>(C_BAND_GROUPFOOTER, <span class="n">1</span>)
+	nDet = oTpl.<span class="f">findBand</span>(C_BAND_DETAIL, <span class="n">0</span>)  nFoot = oTpl.<span class="f">findBand</span>(C_BAND_PAGEFOOTER, <span class="n">0</span>)  nRF = oTpl.<span class="f">findBand</span>(C_BAND_REPORTFOOTER, <span class="n">0</span>)
+	oTpl.<span class="f">setBandHeight</span>(nGH, <span class="n">10</span>)  oTpl.<span class="f">setBandHeight</span>(nGF, <span class="n">11</span>)
+	oTpl.<span class="f">setBandProp</span>(nHead, <span class="s">"breakafter"</span>, <span class="n">1</span>)
+	oTpl.<span class="f">setBandProp</span>(nDet, <span class="s">"visible"</span>, <span class="s">"@showdetail = 1"</span>)
+	<span class="c"># cover</span>
+	oTpl.<span class="f">addElementTo</span>(nHead, C_EL_IMAGE, [ [:x,<span class="n">0</span>],[:y,<span class="n">0</span>],[:w,<span class="n">186</span>],[:h,<span class="n">90</span>],[:source,<span class="s">"images/banner.png"</span>],[:fit,<span class="s">"cover"</span>],[:radius,<span class="n">3</span>],[:clip,<span class="s">"rounded"</span>] ])
+	shp(oTpl, nHead, <span class="n">0</span>, <span class="n">60</span>, <span class="n">186</span>, <span class="n">30</span>, [ [:fill,<span class="s">"#000000"</span>],[:fill2,<span class="s">"#102a43"</span>],[:gradient,<span class="s">"vertical"</span>],[:opacity,<span class="n">70</span>],[:bordercolor,<span class="s">""</span>] ])
+	txt(oTpl, nHead, <span class="n">8</span>, <span class="n">66</span>, <span class="n">170</span>, <span class="n">16</span>, <span class="s">"Inventory Report"</span>, [ [:fontsize,<span class="n">34</span>],[:bold,<span class="n">1</span>],[:color,<span class="s">"#ffffff"</span>],[:fontname,<span class="s">"Georgia"</span>] ])
+	txt(oTpl, nHead, <span class="n">0</span>, <span class="n">100</span>, <span class="n">186</span>, <span class="n">40</span>,
+		<span class="s">'Stock position of &lt;b&gt;{#recordcount}&lt;/b&gt; items in three warehouses, prepared for &lt;font color="#0d47a1"&gt;&lt;b&gt;{@company}&lt;/b&gt;&lt;/font&gt;.&lt;br&gt;&lt;br&gt;'</span> +
+		<span class="s">'Items under their &lt;font color="#b71c1c"&gt;&lt;b&gt;minimum quantity&lt;/b&gt;&lt;/font&gt; are highlighted, &lt;font color="#b71c1c"&gt;&lt;b&gt;out of stock&lt;/b&gt;&lt;/font&gt; items are shown on a red background. '</span> +
+		<span class="s">'Print the report with &lt;i&gt;showdetail = 0&lt;/i&gt; to get the warehouse totals only.'</span>,
+		[ [:fontsize,<span class="n">12</span>],[:rich,<span class="n">1</span>],[:color,<span class="s">"#334e68"</span>],[:valign,<span class="s">"top"</span>] ])
+	txt(oTpl, nHead, <span class="n">0</span>, <span class="n">150</span>, <span class="n">90</span>, <span class="n">22</span>, <span class="s">"{sum(qty * price)}"</span>, [ [:fontsize,<span class="n">28</span>],[:bold,<span class="n">1</span>],[:color,<span class="s">"#0d47a1"</span>],[:format,<span class="s">"$ #,##0"</span>] ])
+	txt(oTpl, nHead, <span class="n">0</span>, <span class="n">166</span>, <span class="n">90</span>, <span class="n">6</span>, <span class="s">"total stock value"</span>, [ [:fontsize,<span class="n">10</span>],[:color,<span class="s">"#607d8b"</span>] ])
+	txt(oTpl, nHead, <span class="n">95</span>, <span class="n">150</span>, <span class="n">90</span>, <span class="n">22</span>, <span class="s">"{sum(iif(qty &lt; minqty, 1, 0))}"</span>, [ [:fontsize,<span class="n">28</span>],[:bold,<span class="n">1</span>],[:color,<span class="s">"#c62828"</span>],[:align,<span class="s">"right"</span>] ])
+	txt(oTpl, nHead, <span class="n">95</span>, <span class="n">166</span>, <span class="n">91</span>, <span class="n">6</span>, <span class="s">"items below their minimum"</span>, [ [:fontsize,<span class="n">10</span>],[:color,<span class="s">"#607d8b"</span>],[:align,<span class="s">"right"</span>] ])
+	<span class="c"># page header and columns</span>
+	txt(oTpl, nPageH, <span class="n">0</span>, <span class="n">1</span>, <span class="n">120</span>, <span class="n">6</span>, <span class="s">"{@company} - Inventory"</span>, [ [:fontsize,<span class="n">8</span>],[:color,<span class="s">"#607d8b"</span>] ])
+	txt(oTpl, nPageH, <span class="n">120</span>, <span class="n">1</span>, <span class="n">66</span>, <span class="n">6</span>, <span class="s">"{#date}"</span>, [ [:fontsize,<span class="n">8</span>],[:color,<span class="s">"#607d8b"</span>],[:align,<span class="s">"right"</span>] ])
+	aCols = [ [ <span class="s">"Item"</span>, <span class="n">0</span>, <span class="n">56</span>, <span class="s">"left"</span> ], [ <span class="s">"Category"</span>, <span class="n">56</span>, <span class="n">40</span>, <span class="s">"left"</span> ], [ <span class="s">"Qty"</span>, <span class="n">96</span>, <span class="n">18</span>, <span class="s">"right"</span> ], [ <span class="s">"Min"</span>, <span class="n">114</span>, <span class="n">18</span>, <span class="s">"right"</span> ], [ <span class="s">"Price"</span>, <span class="n">132</span>, <span class="n">24</span>, <span class="s">"right"</span> ], [ <span class="s">"Value"</span>, <span class="n">156</span>, <span class="n">30</span>, <span class="s">"right"</span> ] ]
+	<span class="k">for</span> aCol <span class="k">in</span> aCols {
+		txt(oTpl, nColH, aCol[<span class="n">2</span>], <span class="n">0</span>, aCol[<span class="n">3</span>], <span class="n">8</span>, aCol[<span class="n">1</span>], [ [:bold,<span class="n">1</span>],[:align,aCol[<span class="n">4</span>]],[:fill,<span class="s">"#243b53"</span>],[:color,<span class="s">"#ffffff"</span>],[:fontsize,<span class="n">9</span>],[:padding,<span class="n">1.5</span>] ])
+	}
+	txt(oTpl, nGH, <span class="n">0</span>, <span class="n">1</span>, <span class="n">186</span>, <span class="n">8</span>, <span class="s">"{warehouse}"</span>, [ [:bold,<span class="n">1</span>],[:fontsize,<span class="n">12</span>],[:fill,<span class="s">"#d9e2ec"</span>],[:color,<span class="s">"#102a43"</span>],[:padding,<span class="n">2</span>] ])
+	txt(oTpl, nGF, <span class="n">0</span>, <span class="n">2</span>, <span class="n">114</span>, <span class="n">7</span>, <span class="s">"{warehouse} : {count()} items, {sum(iif(qty &lt; minqty, 1, 0))} below minimum"</span>, [ [:italic,<span class="n">1</span>],[:fontsize,<span class="n">9</span>] ])
+	txt(oTpl, nGF, <span class="n">114</span>, <span class="n">2</span>, <span class="n">72</span>, <span class="n">7</span>, <span class="s">"{sum(qty * price)}"</span>, [ [:bold,<span class="n">1</span>],[:align,<span class="s">"right"</span>],[:format,<span class="s">"$ #,##0"</span>],[:fill,<span class="s">"#d9e2ec"</span>] ])
+	lin(oTpl, nGF, <span class="n">0</span>, <span class="n">0.5</span>, <span class="n">186</span>, [ [:linecolor,<span class="s">"#9fb3c8"</span>],[:linewidth,<span class="n">0.3</span>] ])
+	aLow = [ rule(<span class="s">"qty = 0"</span>, <span class="s">"color=#ffffff; fill=#c62828; bold=1"</span>), rule(<span class="s">"qty &lt; minqty"</span>, <span class="s">"color=#b71c1c; fill=#ffebee; bold=1"</span>), rule(<span class="s">"#grouprow % 2 = 0"</span>, <span class="s">"fill=#f0f4f8"</span>) ]
+	txt(oTpl, nDet, <span class="n">0</span>, <span class="n">0</span>, <span class="n">56</span>, <span class="n">6</span>, <span class="s">"{item}"</span>, [ [:fontsize,<span class="n">9</span>],[:padding,<span class="n">1.5</span>],[:rules,aLow] ])
+	txt(oTpl, nDet, <span class="n">56</span>, <span class="n">0</span>, <span class="n">40</span>, <span class="n">6</span>, <span class="s">"{category}"</span>, [ [:fontsize,<span class="n">9</span>],[:color,<span class="s">"#52606d"</span>],[:rules,aLow] ])
+	txt(oTpl, nDet, <span class="n">96</span>, <span class="n">0</span>, <span class="n">18</span>, <span class="n">6</span>, <span class="s">"{qty}"</span>, [ [:fontsize,<span class="n">9</span>],[:align,<span class="s">"right"</span>],[:rules,aLow] ])
+	txt(oTpl, nDet, <span class="n">114</span>, <span class="n">0</span>, <span class="n">18</span>, <span class="n">6</span>, <span class="s">"{minqty}"</span>, [ [:fontsize,<span class="n">9</span>],[:align,<span class="s">"right"</span>],[:color,<span class="s">"#7b8794"</span>],[:rules,aLow] ])
+	txt(oTpl, nDet, <span class="n">132</span>, <span class="n">0</span>, <span class="n">24</span>, <span class="n">6</span>, <span class="s">"{price}"</span>, [ [:fontsize,<span class="n">9</span>],[:align,<span class="s">"right"</span>],[:format,<span class="s">"#,##0.00"</span>],[:rules,aLow] ])
+	txt(oTpl, nDet, <span class="n">156</span>, <span class="n">0</span>, <span class="n">30</span>, <span class="n">6</span>, <span class="s">"{qty * price}"</span>, [ [:fontsize,<span class="n">9</span>],[:align,<span class="s">"right"</span>],[:format,<span class="s">"#,##0"</span>],[:bold,<span class="n">1</span>],[:rules,aLow] ])
+	lin(oTpl, nFoot, <span class="n">0</span>, <span class="n">0</span>, <span class="n">186</span>, [ [:linecolor,<span class="s">"#9fb3c8"</span>],[:linewidth,<span class="n">0.3</span>] ])
+	txt(oTpl, nFoot, <span class="n">0</span>, <span class="n">2</span>, <span class="n">100</span>, <span class="n">5</span>, <span class="s">"{@company}"</span>, [ [:fontsize,<span class="n">8</span>],[:color,<span class="s">"#607d8b"</span>] ])
+	txt(oTpl, nFoot, <span class="n">100</span>, <span class="n">2</span>, <span class="n">86</span>, <span class="n">5</span>, <span class="s">"Page {#page} of {#pages}"</span>, [ [:fontsize,<span class="n">8</span>],[:align,<span class="s">"right"</span>],[:color,<span class="s">"#607d8b"</span>],[:visible,<span class="s">"#page &gt; 0"</span>] ])
+	<span class="c"># closing summary</span>
+	txt(oTpl, nRF, <span class="n">0</span>, <span class="n">2</span>, <span class="n">186</span>, <span class="n">6</span>, <span class="s">"Quantity per warehouse and category"</span>, [ [:bold,<span class="n">1</span>],[:fontsize,<span class="n">10</span>],[:color,<span class="s">"#102a43"</span>] ])
+	oTpl.<span class="f">addElementTo</span>(nRF, C_EL_CROSSTAB, [ [:x,<span class="n">0</span>],[:y,<span class="n">10</span>],[:w,<span class="n">186</span>],[:h,<span class="n">40</span>],[:rows,<span class="s">"warehouse"</span>],[:cols,<span class="s">"category"</span>],[:value,<span class="s">"qty"</span>],
+		[:cornertext,<span class="s">"Warehouse"</span>],[:format,<span class="s">"#,##0"</span>],[:heat,<span class="n">1</span>],[:heatcolor,<span class="s">"#d84315"</span>],[:labelw,<span class="n">40</span>],[:rowh,<span class="n">7</span>],[:headfill,<span class="s">"#243b53"</span>] ])
+	oTpl.<span class="f">saveFile</span>(<span class="s">"stock.rrpt"</span>)
+
+<span class="c"># Certificate : one page per record, rich text, rotated seal, QR code</span>
+<span class="c">#------------------------------------------------------------------------------</span>
+
+<span class="k">func</span> <span class="f">makeCertificate</span>
+	oTpl = newPage(<span class="s">"Certificate"</span>, <span class="s">"awards"</span>, [ <span class="s">"name"</span>, <span class="s">"course"</span>, <span class="s">"grade"</span>, <span class="s">"date"</span>, <span class="s">"id"</span> ], <span class="s">"landscape"</span>, <span class="n">0</span>)
+	addParam(oTpl, <span class="s">"issuer"</span>, <span class="s">"Ring Academy"</span>)
+	nDet = oTpl.<span class="f">addBand</span>(C_BAND_DETAIL, <span class="n">0</span>, <span class="n">210</span>)
+	oTpl.<span class="f">setBandProp</span>(nDet, <span class="s">"newpage"</span>, <span class="n">1</span>)
+	shp(oTpl, nDet, <span class="n">0</span>, <span class="n">0</span>, <span class="n">297</span>, <span class="n">210</span>, [ [:fill,<span class="s">"#fffdf5"</span>],[:fill2,<span class="s">"#f7efd6"</span>],[:gradient,<span class="s">"vertical"</span>],[:bordercolor,<span class="s">""</span>] ])
+	shp(oTpl, nDet, <span class="n">8</span>, <span class="n">8</span>, <span class="n">281</span>, <span class="n">194</span>, [ [:fill,<span class="s">""</span>],[:bordercolor,<span class="s">"#b8860b"</span>],[:borderwidth,<span class="n">1.4</span>] ])
+	shp(oTpl, nDet, <span class="n">12</span>, <span class="n">12</span>, <span class="n">273</span>, <span class="n">186</span>, [ [:fill,<span class="s">""</span>],[:bordercolor,<span class="s">"#d4af37"</span>],[:borderwidth,<span class="n">0.4</span>] ])
+	<span class="k">for</span> aPos <span class="k">in</span> [ [ <span class="n">4</span>, <span class="n">4</span> ], [ <span class="n">267</span>, <span class="n">4</span> ], [ <span class="n">4</span>, <span class="n">180</span> ], [ <span class="n">267</span>, <span class="n">180</span> ] ] {
+		shp(oTpl, nDet, aPos[<span class="n">1</span>], aPos[<span class="n">2</span>], <span class="n">26</span>, <span class="n">26</span>, [ [:shape,<span class="s">"ellipse"</span>],[:fill,<span class="s">"#d4af37"</span>],[:fill2,<span class="s">"#8a6d1d"</span>],[:gradient,<span class="s">"vertical"</span>],[:bordercolor,<span class="s">"#8a6d1d"</span>],[:borderwidth,<span class="n">0.5</span>],[:opacity,<span class="n">85</span>] ])
+	}
+	txt(oTpl, nDet, <span class="n">0</span>, <span class="n">24</span>, <span class="n">297</span>, <span class="n">22</span>, <span class="s">"CERTIFICATE"</span>, [ [:fontsize,<span class="n">48</span>],[:bold,<span class="n">1</span>],[:align,<span class="s">"center"</span>],[:color,<span class="s">"#8a6d1d"</span>],[:fontname,<span class="s">"Georgia"</span>] ])
+	txt(oTpl, nDet, <span class="n">0</span>, <span class="n">46</span>, <span class="n">297</span>, <span class="n">8</span>, <span class="s">"OF ACHIEVEMENT"</span>, [ [:fontsize,<span class="n">14</span>],[:align,<span class="s">"center"</span>],[:color,<span class="s">"#a0813a"</span>],[:fontname,<span class="s">"Georgia"</span>] ])
+	lin(oTpl, nDet, <span class="n">98</span>, <span class="n">58</span>, <span class="n">100</span>, [ [:linecolor,<span class="s">"#d4af37"</span>],[:linewidth,<span class="n">0.6</span>] ])
+	txt(oTpl, nDet, <span class="n">30</span>, <span class="n">66</span>, <span class="n">237</span>, <span class="n">72</span>,
+		<span class="s">'This is to certify that&lt;br&gt;&lt;font size="34" face="Georgia" color="#1a237e"&gt;&lt;b&gt;&lt;i&gt;{name}&lt;/i&gt;&lt;/b&gt;&lt;/font&gt;&lt;br&gt;'</span> +
+		<span class="s">'has successfully completed the course&lt;br&gt;&lt;font size="20" face="Georgia"&gt;&lt;b&gt;{course}&lt;/b&gt;&lt;/font&gt;&lt;br&gt;'</span> +
+		<span class="s">'with the grade &lt;font size="20" color="#2e7d32"&gt;&lt;b&gt;{grade}&lt;/b&gt;&lt;/font&gt;'</span>,
+		[ [:fontsize,<span class="n">14</span>],[:align,<span class="s">"center"</span>],[:valign,<span class="s">"middle"</span>],[:rich,<span class="n">1</span>],[:color,<span class="s">"#4a4a4a"</span>],[:fontname,<span class="s">"Georgia"</span>] ])
+	<span class="c"># seal</span>
+	shp(oTpl, nDet, <span class="n">124</span>, <span class="n">146</span>, <span class="n">50</span>, <span class="n">50</span>, [ [:shape,<span class="s">"ellipse"</span>],[:fill,<span class="s">"#e6c35c"</span>],[:fill2,<span class="s">"#9c7a1c"</span>],[:gradient,<span class="s">"vertical"</span>],[:bordercolor,<span class="s">"#7a5c10"</span>],[:borderwidth,<span class="n">0.8</span>],[:shadow,<span class="n">1.2</span>] ])
+	shp(oTpl, nDet, <span class="n">129</span>, <span class="n">151</span>, <span class="n">40</span>, <span class="n">40</span>, [ [:shape,<span class="s">"ellipse"</span>],[:fill,<span class="s">""</span>],[:bordercolor,<span class="s">"#fff3c4"</span>],[:borderwidth,<span class="n">0.5</span>] ])
+	txt(oTpl, nDet, <span class="n">124</span>, <span class="n">163</span>, <span class="n">50</span>, <span class="n">12</span>, <span class="s">"OFFICIAL SEAL"</span>, [ [:fontsize,<span class="n">9</span>],[:bold,<span class="n">1</span>],[:align,<span class="s">"center"</span>],[:color,<span class="s">"#5c4408"</span>],[:rotate,-<span class="n">14</span>] ])
+	<span class="c"># QR and signatures</span>
+	oTpl.<span class="f">addElementTo</span>(nDet, C_EL_BARCODE, [ [:x,<span class="n">26</span>],[:y,<span class="n">150</span>],[:w,<span class="n">32</span>],[:h,<span class="n">32</span>],[:kind,<span class="s">"qr"</span>],[:showtext,<span class="n">0</span>],[:data,<span class="s">"https://ring-lang.github.io/verify/{id}"</span>] ])
+	txt(oTpl, nDet, <span class="n">20</span>, <span class="n">183</span>, <span class="n">44</span>, <span class="n">5</span>, <span class="s">"{id}"</span>, [ [:fontsize,<span class="n">8</span>],[:align,<span class="s">"center"</span>],[:color,<span class="s">"#7a6a3a"</span>] ])
+	lin(oTpl, nDet, <span class="n">200</span>, <span class="n">178</span>, <span class="n">70</span>, [ [:linecolor,<span class="s">"#4a4a4a"</span>],[:linewidth,<span class="n">0.3</span>] ])
+	txt(oTpl, nDet, <span class="n">200</span>, <span class="n">180</span>, <span class="n">70</span>, <span class="n">6</span>, <span class="s">"{@issuer}"</span>, [ [:fontsize,<span class="n">10</span>],[:align,<span class="s">"center"</span>],[:color,<span class="s">"#4a4a4a"</span>] ])
+	txt(oTpl, nDet, <span class="n">200</span>, <span class="n">166</span>, <span class="n">70</span>, <span class="n">8</span>, <span class="s">"{date}"</span>, [ [:fontsize,<span class="n">11</span>],[:align,<span class="s">"center"</span>],[:color,<span class="s">"#4a4a4a"</span>] ])
+	oTpl.<span class="f">saveFile</span>(<span class="s">"certificate.rrpt"</span>)</code></pre></div>
+<p>The gradebook colors scores under 50 red and 90 or more green, and the inventory report puts out-of-stock rows on red:</p>
+<figure class="shot"><img src="img/shots/sample-stock_report.png" alt="The inventory sample: rules on low stock" loading="lazy"><figcaption>samples/stock_report.ring</figcaption></figure>
+<h2 id="rich-text">Rich text<a class="anchor" href="#rich-text">#</a></h2>
+<p>Turn on <strong>Rich text</strong> on a text element to mix fonts inside one element. The text is a small HTML subset:</p>
+<div class="tablewrap"><table><thead><tr><th>Markup</th><th>Effect</th></tr></thead><tbody><tr><td><code>&lt;b&gt;..&lt;/b&gt;</code>, <code>&lt;i&gt;..&lt;/i&gt;</code>, <code>&lt;u&gt;..&lt;/u&gt;</code></td><td>bold, italic, underline</td></tr><tr><td><code>&lt;font color="#c62828" size="14" face="Georgia"&gt;..&lt;/font&gt;</code></td><td>color, size (points), font name</td></tr><tr><td><code>&lt;big&gt;..&lt;/big&gt;</code>, <code>&lt;small&gt;..&lt;/small&gt;</code></td><td>2 points bigger or smaller</td></tr><tr><td><code>&lt;br&gt;</code></td><td>a new line</td></tr><tr><td><code>&amp;lt;</code> <code>&amp;gt;</code> <code>&amp;amp;</code></td><td>a literal <code>&lt;</code>, <code>&gt;</code> or <code>&amp;</code></td></tr></tbody></table></div>
+<p>Fields and expressions work as usual: <code>Name: &lt;b&gt;{name}&lt;/b&gt; - &lt;font color="#c62828"&gt;{qty}&lt;/font&gt;</code>. Their values are escaped, so a name like <code>Ann &lt;Admin&gt;</code> prints as it is. Word wrap, alignment, padding, borders, fill, rotation and <code>grow</code> apply to the whole element; the line height follows the biggest font of each line.</p>
+<p>In the designer, the content editor of a rich text element has buttons that wrap the selected text in tags. HTML export keeps the formatting as spans; CSV export gives the plain text.</p>
+<figure class="shot"><img src="img/shots/sample-certificate_report.png" alt="The certificate sample uses rich text, a rotated seal and a QR code" loading="lazy"><figcaption>samples/certificate_report.ring</figcaption></figure>
+<h2 id="rotation">Rotation<a class="anchor" href="#rotation">#</a></h2>
+<p><code>rotate</code> (degrees, clockwise) works on every element: text, line, shape, image, barcode, QR code and chart.</p>
+<ul><li>90 and 270 degrees give vertical labels: the text wraps along the element height.</li><li>Other angles turn the whole element around its center; the fill, border and clipping rotate with it (stamps, watermarks, corner ribbons, tilted photos).</li><li>In the designer drag the round handle above the selected element (<a href="designer.html#the-rotate-handle">The designer</a>), or type the angle in the <code>rotate</code> property.</li></ul>
+<h2 id="fills-shapes-and-images">Fills, shapes and images<a class="anchor" href="#fills-shapes-and-images">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Feature</th><th>Properties</th></tr></thead><tbody><tr><td>gradients</td><td><code>fill</code> + <code>fill2</code> + <code>gradient</code> (<code>vertical</code> or <code>horizontal</code>) on text, shapes and images</td></tr><tr><td>shapes</td><td><code>shape</code>: rect, rounded, pill, ellipse, triangle, diamond, arrow; <code>opacity</code>; <code>shadow</code>; dashed borders</td></tr><tr><td>data bars</td><td>a shape with <code>percent</code> = an expression from 0 to 100, over <code>trackcolor</code></td></tr><tr><td>image fit and clip</td><td><code>fit</code>: keep, stretch, center, cover; <code>clip</code>: rounded, ellipse, pill, diamond</td></tr><tr><td>conditional elements</td><td><code>visible</code> on an element or a band (zebra rows, badges, stamps)</td></tr></tbody></table></div>
+<div class="pager"><a href="layout.html"><small>Previous</small>Bands, groups and pages</a><a class="next" href="crosstabs-subreports.html"><small>Next</small>Cross-tabs and sub-reports</a></div>
+<footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

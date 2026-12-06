@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Report class · Report Designer</title>
+<meta name="description" content="The class that a Ring app uses; everything else in reportlib/ is behind it.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>Report Designer<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="designer.html">The designer</a>
+<a href="tutorial.html">Your first report</a>
+<h4>Guide</h4>
+<a href="data.html">Data</a>
+<a href="elements.html">Elements</a>
+<a href="expressions.html">Expressions</a>
+<a href="layout.html">Bands, groups and pages</a>
+<a href="formatting.html">Conditional formatting, rich text, rotation</a>
+<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>
+<a href="export.html">Preview, print and export</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html" class="cur">The Report class</a>
+<a href="template-format.html">The .rrpt file</a>
+<a href="testing.html">Tests and architecture</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+<main>
+<article>
+<h1>The Report class</h1><p class="lead">The class that a Ring app uses; everything else in reportlib/ is behind it.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"guilib.ring"</span>
+<span class="k">load</span> <span class="s">"reportdesigner/reportlib/reportlib.ring"</span>
+
+<span class="k">new</span> <span class="t">qApp</span> {
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"employees.rrpt"</span>)      <span class="c"># the template file; "" for an empty report</span>
+	oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows, [ <span class="s">"name"</span>, <span class="s">"city"</span>, <span class="s">"salary"</span> ])
+	oReport.<span class="f">setParam</span>(<span class="s">"company"</span>, <span class="s">"Ring Systems"</span>)
+	oReport.<span class="f">preview</span>()
+	exec()
+}</code></pre></div>
+<p><code>new Report("")</code> needs its parameter even when you load the template later.</p>
+<h2 id="template">Template<a class="anchor" href="#template">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Does</th></tr></thead><tbody><tr><td><code>loadFile(cFile)</code></td><td>loads a <code>.rrpt</code> file; relative image and sub-report paths use its folder</td></tr><tr><td><code>loadFromString(cJson)</code></td><td>loads the template from a JSON string</td></tr><tr><td><code>setTemplate(aList)</code></td><td>loads the template from a Ring list (the structure of the <a href="template-format.html">.rrpt file</a>)</td></tr><tr><td><code>setBaseDir(cDir)</code></td><td>the folder for relative paths</td></tr><tr><td><code>title()</code></td><td>the title of the template</td></tr><tr><td><code>lastError()</code></td><td>the text of the last error (a template that did not load)</td></tr></tbody></table></div>
+<h2 id="data">Data<a class="anchor" href="#data">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Does</th></tr></thead><tbody><tr><td><code>setData(cName, aRows, aColumns)</code></td><td>a data set from a 2D list or a list of hash tables (<a href="data.html">Data</a>)</td></tr><tr><td><code>setRecord(cName, aHash)</code></td><td>a data set of one record</td></tr><tr><td><code>setParam(cName, value)</code></td><td>a parameter, <code>{@name}</code> in the report</td></tr><tr><td><code>clearData()</code></td><td>removes all the data sets</td></tr><tr><td><code>findDataSet(cName)</code></td><td>the position of a data set, or 0</td></tr></tbody></table></div>
+<h2 id="pages">Pages<a class="anchor" href="#pages">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Does</th></tr></thead><tbody><tr><td><code>generate()</code></td><td>builds the pages; returns the number of pages</td></tr><tr><td><code>pageCount()</code></td><td>the number of pages (generates when needed)</td></tr><tr><td><code>paperWidth()</code>, <code>paperHeight()</code></td><td>the paper size in mm</td></tr><tr><td><code>drawPage(oPainter, nPage, nScale)</code></td><td>draws a page on a <code>QPainter</code>; <code>nScale</code> is device pixels per layout unit (1/10 mm)</td></tr><tr><td><code>drawAllPages(oPainter, oDevicePrinter)</code></td><td>draws every page on a printer, with page breaks</td></tr></tbody></table></div>
+<h2 id="output">Output<a class="anchor" href="#output">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Does</th></tr></thead><tbody><tr><td><code>preview()</code></td><td>the preview window</td></tr><tr><td><code>printReport()</code></td><td>the print dialog</td></tr><tr><td><code>printDirect()</code></td><td>prints on the default printer</td></tr><tr><td><code>exportPDF(cFile)</code></td><td>a PDF file</td></tr><tr><td><code>exportImages(cPrefix, nDPI)</code></td><td><code>cPrefix1.png</code>, <code>cPrefix2.png</code> ...; returns the number of files</td></tr><tr><td><code>exportHTML(cFile)</code></td><td>one HTML file</td></tr><tr><td><code>exportCSV(cFile)</code></td><td>the table of the report</td></tr><tr><td><code>setOption(cName, value)</code>, <code>option(cName)</code></td><td>the export options (<a href="export.html#options">Export</a>)</td></tr></tbody></table></div>
+<p>A data change (<code>setData</code>, <code>setParam</code>) makes the next call of an output method generate again.</p>
+<h2 id="the-library-behind-it">The library behind it<a class="anchor" href="#the-library-behind-it">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>File</th><th>Role</th></tr></thead><tbody><tr><td><code>template.ring</code></td><td><code>ReportTemplate</code>: the structure of a report, used by the designer and the engine</td></tr><tr><td><code>expression.ring</code>, <code>formatter.ring</code></td><td>the expression parser and the number and date formats</td></tr><tr><td><code>dataset.ring</code></td><td>the data sets and the system variables</td></tr><tr><td><code>generator.ring</code></td><td><code>ReportGenerator</code>: bands, groups, aggregates, page breaks, pages of display items</td></tr><tr><td><code>renderer.ring</code></td><td><code>ReportRenderer</code>: draws the items on a <code>QPainter</code>, for the canvas, the preview, the PDF and PNG</td></tr><tr><td><code>chart.ring</code>, <code>chartpainter.ring</code>, <code>crosstab.ring</code>, <code>crosstabpainter.ring</code>, <code>barcode.ring</code>, <code>richtext.ring</code></td><td>the special elements</td></tr><tr><td><code>htmlexport.ring</code></td><td><code>ReportHtmlExporter</code></td></tr><tr><td><code>previewwindow.ring</code></td><td>the preview window</td></tr></tbody></table></div>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="template-format.html"><small>Next</small>The .rrpt file</a></div>
+<footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

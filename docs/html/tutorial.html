@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first report · Report Designer</title>
+<meta name="description" content="Build a salary report with groups, a subtotal and page numbers, in the designer and then in code.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>Report Designer<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="designer.html">The designer</a>
+<a href="tutorial.html" class="cur">Your first report</a>
+<h4>Guide</h4>
+<a href="data.html">Data</a>
+<a href="elements.html">Elements</a>
+<a href="expressions.html">Expressions</a>
+<a href="layout.html">Bands, groups and pages</a>
+<a href="formatting.html">Conditional formatting, rich text, rotation</a>
+<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>
+<a href="export.html">Preview, print and export</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">The Report class</a>
+<a href="template-format.html">The .rrpt file</a>
+<a href="testing.html">Tests and architecture</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+<main>
+<article>
+<h1>Your first report</h1><p class="lead">Build a salary report with groups, a subtotal and page numbers, in the designer and then in code.</p>
+<p>The report lists people grouped by city. It has a title, column captions, a group header and a subtotal for each city, a grand total and page numbers.</p>
+<figure class="shot"><img src="img/shots/tutorial-build.png" alt="The report that you build" loading="lazy"><figcaption>the result of docs/examples/build_template.ring</figcaption></figure>
+<h2 id="in-the-designer">In the designer<a class="anchor" href="#in-the-designer">#</a></h2>
+<ol><li>Start the designer: <code>ring reportdesigner.ring</code>. The new report has a report header, page header, column header, detail and page footer.</li><li><strong>Report &gt; Data Sets and Parameters...</strong>: add a data set <code>staff</code> with the fields <code>name</code>, <code>city</code> and <code>salary</code>. In <strong>Report &gt; Report Properties</strong> (or the Properties panel with nothing selected) set <em>Main data set</em> to <code>staff</code>.</li><li><strong>Report &gt; Groups...</strong>: add a group with the expression <code>city</code>. The designer adds a Group Header 1 and a Group Footer 1 band.</li><li>In the <strong>Data</strong> panel double click <code>name</code>, then <code>salary</code>: each adds a text element to the active band. Click the Detail band label first so that they go there. Move them side by side, align <code>salary</code> to the right and give it the format <code>#,##0.00</code>.</li><li>Put <code>{city}</code> in the group header. In the group footer put <code>{count()} people</code> and <code>{sum(salary)}</code>.</li><li>In the report footer put <code>{sum(salary)}</code> for the grand total. The page footer already has <code>Page {#page} of {#pages}</code>.</li><li><strong>Conditional formatting</strong>: select the salary element, <strong>Report &gt; Conditional Formatting...</strong>, and add the rule <code>salary &gt;= 5000</code> with the style <code>color=#1b5e20; bold=1</code>.</li><li>Press <strong>F5</strong>. The preview window shows the pages; <strong>File &gt; Load Sample Data</strong> gives the designer rows to show.</li></ol>
+<div class="callout tip"><span class="t">Tip</span><p><strong>Report &gt; Quick Report...</strong> does steps 4 and the column header for you: it lays out a table from the fields of a data set. Then add the group.</p></div>
+<h2 id="in-code">In code<a class="anchor" href="#in-code">#</a></h2>
+<p>The same report as a program. The designer and the engine share the template structure, so a template that you build with <code>ReportTemplate</code> is the same thing as one that you saved from the designer:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/examples/build_template.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A template built in code: title, column headers, a group by city with a subtotal, a grand total and page numbers.</span>
+<span class="c"># The report is then given to Report with setTemplate, no file is needed.</span>
+<span class="k">load</span> <span class="s">"guilib.ring"</span>
+<span class="k">load</span> <span class="s">"../../reportlib/reportlib.ring"</span>
+
+oTpl = <span class="k">new</span> <span class="t">ReportTemplate</span>()
+oTpl.<span class="f">newReport</span>()
+oTpl.<span class="f">setValue</span>(:title, <span class="s">"Salaries by city"</span>)
+oTpl.<span class="f">setValue</span>(:dataset, <span class="s">"staff"</span>)
+oTpl.<span class="f">setDataSetSchema</span>(<span class="s">"staff"</span>, [ <span class="s">"name"</span>, <span class="s">"city"</span>, <span class="s">"salary"</span> ])
+oTpl.<span class="f">setPaper</span>(<span class="s">"A4"</span>, <span class="s">"portrait"</span>)
+oTpl.<span class="f">addGroup</span>(<span class="s">"city"</span>, <span class="s">"city"</span>)
+
+<span class="c"># add all the bands first: the band numbers change when a band is added, so look them up after</span>
+oTpl.<span class="f">addBand</span>(C_BAND_REPORTHEADER, <span class="n">0</span>, <span class="n">16</span>)
+oTpl.<span class="f">addBand</span>(C_BAND_COLUMNHEADER, <span class="n">0</span>, <span class="n">8</span>)
+oTpl.<span class="f">addBand</span>(C_BAND_DETAIL, <span class="n">0</span>, <span class="n">6</span>)
+oTpl.<span class="f">addBand</span>(C_BAND_REPORTFOOTER, <span class="n">0</span>, <span class="n">10</span>)
+oTpl.<span class="f">addBand</span>(C_BAND_PAGEFOOTER, <span class="n">0</span>, <span class="n">8</span>)
+nHead   = oTpl.<span class="f">findBand</span>(C_BAND_REPORTHEADER, <span class="n">0</span>)
+nCols   = oTpl.<span class="f">findBand</span>(C_BAND_COLUMNHEADER, <span class="n">0</span>)
+nGroupH = oTpl.<span class="f">findBand</span>(C_BAND_GROUPHEADER, <span class="n">1</span>)
+nDetail = oTpl.<span class="f">findBand</span>(C_BAND_DETAIL, <span class="n">0</span>)
+nGroupF = oTpl.<span class="f">findBand</span>(C_BAND_GROUPFOOTER, <span class="n">1</span>)
+nTotal  = oTpl.<span class="f">findBand</span>(C_BAND_REPORTFOOTER, <span class="n">0</span>)
+nFoot   = oTpl.<span class="f">findBand</span>(C_BAND_PAGEFOOTER, <span class="n">0</span>)
+
+oTpl.<span class="f">addElementTo</span>(nHead, C_EL_TEXT, [ [:x,<span class="n">0</span>],[:y,<span class="n">2</span>],[:w,<span class="n">180</span>],[:h,<span class="n">10</span>],[:text,<span class="s">"Salaries by city"</span>],[:fontsize,<span class="n">18</span>],[:bold,<span class="n">1</span>] ])
+oTpl.<span class="f">addElementTo</span>(nCols, C_EL_TEXT, [ [:x,<span class="n">0</span>],[:y,<span class="n">0</span>],[:w,<span class="n">90</span>],[:h,<span class="n">7</span>],[:text,<span class="s">"Name"</span>],[:bold,<span class="n">1</span>],[:fill,<span class="s">"#37474f"</span>],[:color,<span class="s">"#ffffff"</span>] ])
+oTpl.<span class="f">addElementTo</span>(nCols, C_EL_TEXT, [ [:x,<span class="n">90</span>],[:y,<span class="n">0</span>],[:w,<span class="n">90</span>],[:h,<span class="n">7</span>],[:text,<span class="s">"Salary"</span>],[:bold,<span class="n">1</span>],[:align,<span class="s">"right"</span>],[:fill,<span class="s">"#37474f"</span>],[:color,<span class="s">"#ffffff"</span>] ])
+oTpl.<span class="f">addElementTo</span>(nGroupH, C_EL_TEXT, [ [:x,<span class="n">0</span>],[:y,<span class="n">1</span>],[:w,<span class="n">180</span>],[:h,<span class="n">6</span>],[:text,<span class="s">"{city}"</span>],[:bold,<span class="n">1</span>],[:fill,<span class="s">"#eceff1"</span>] ])
+oTpl.<span class="f">addElementTo</span>(nDetail, C_EL_TEXT, [ [:x,<span class="n">0</span>],[:y,<span class="n">0</span>],[:w,<span class="n">90</span>],[:h,<span class="n">6</span>],[:text,<span class="s">"{name}"</span>] ])
+oTpl.<span class="f">addElementTo</span>(nDetail, C_EL_TEXT, [ [:x,<span class="n">90</span>],[:y,<span class="n">0</span>],[:w,<span class="n">90</span>],[:h,<span class="n">6</span>],[:text,<span class="s">"{salary}"</span>],[:align,<span class="s">"right"</span>],[:format,<span class="s">"#,##0.00"</span>],
+	[:rules, [ [ [ <span class="s">"when"</span>, <span class="s">"salary &gt;= 5000"</span> ], [ <span class="s">"set"</span>, <span class="s">"color=#1b5e20; bold=1"</span> ] ] ]] ])
+oTpl.<span class="f">addElementTo</span>(nGroupF, C_EL_TEXT, [ [:x,<span class="n">0</span>],[:y,<span class="n">1</span>],[:w,<span class="n">90</span>],[:h,<span class="n">6</span>],[:text,<span class="s">"{city}: {count()} people"</span>],[:italic,<span class="n">1</span>] ])
+oTpl.<span class="f">addElementTo</span>(nGroupF, C_EL_TEXT, [ [:x,<span class="n">90</span>],[:y,<span class="n">1</span>],[:w,<span class="n">90</span>],[:h,<span class="n">6</span>],[:text,<span class="s">"{sum(salary)}"</span>],[:align,<span class="s">"right"</span>],[:bold,<span class="n">1</span>],[:format,<span class="s">"#,##0.00"</span>] ])
+oTpl.<span class="f">addElementTo</span>(nTotal, C_EL_TEXT, [ [:x,<span class="n">0</span>],[:y,<span class="n">2</span>],[:w,<span class="n">90</span>],[:h,<span class="n">6</span>],[:text,<span class="s">"All cities"</span>],[:bold,<span class="n">1</span>] ])
+oTpl.<span class="f">addElementTo</span>(nTotal, C_EL_TEXT, [ [:x,<span class="n">90</span>],[:y,<span class="n">2</span>],[:w,<span class="n">90</span>],[:h,<span class="n">6</span>],[:text,<span class="s">"{sum(salary)}"</span>],[:align,<span class="s">"right"</span>],[:bold,<span class="n">1</span>],[:format,<span class="s">"#,##0.00"</span>] ])
+oTpl.<span class="f">addElementTo</span>(nFoot, C_EL_TEXT, [ [:x,<span class="n">0</span>],[:y,<span class="n">1</span>],[:w,<span class="n">180</span>],[:h,<span class="n">5</span>],[:text,<span class="s">"Page {#page} of {#pages}"</span>],[:align,<span class="s">"right"</span>],[:fontsize,<span class="n">8</span>] ])
+
+aStaff = [
+	[ <span class="s">"Ali"</span>, <span class="s">"Cairo"</span>, <span class="n">4100</span> ], [ <span class="s">"Mona"</span>, <span class="s">"Cairo"</span>, <span class="n">5300</span> ], [ <span class="s">"Omar"</span>, <span class="s">"Giza"</span>, <span class="n">3900</span> ],
+	[ <span class="s">"Hana"</span>, <span class="s">"Giza"</span>, <span class="n">6100</span> ], [ <span class="s">"Sami"</span>, <span class="s">"Luxor"</span>, <span class="n">3500</span> ]
+]
+
+<span class="k">new</span> <span class="t">qApp</span> {
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">""</span>)
+	oReport.<span class="f">setTemplate</span>(oTpl.aData)
+	oReport.<span class="f">setData</span>(<span class="s">"staff"</span>, aStaff, [ <span class="s">"name"</span>, <span class="s">"city"</span>, <span class="s">"salary"</span> ])
+	? <span class="s">"pages : "</span> + oReport.<span class="f">generate</span>()
+	<span class="k">if</span> len(sysargv) &gt;= <span class="n">3</span> <span class="k">and</span> sysargv[<span class="n">3</span>] = <span class="s">"--shot"</span> { oReport.<span class="f">exportImages</span>(sysargv[<span class="n">4</span>], <span class="n">90</span>) }
+	oReport.<span class="f">exportCSV</span>(<span class="s">"build_template.csv"</span>)
+	? read(<span class="s">"build_template.csv"</span>)
+	remove(<span class="s">"build_template.csv"</span>)
+}</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>pages : 1
+Name,Salary
+
+Ali,"4,100.00"
+
+Mona,"5,300.00"
+
+Omar,"3,900.00"
+
+Hana,"6,100.00"
+
+Sami,"3,500.00"</code></pre></div>
+<p>Points to notice:</p>
+<ul><li>All the bands are added first, then looked up with <code>findBand</code>: bands are kept in order, so an index that you kept before adding another band can point to a different band.</li><li><code>addGroup</code> adds the group and its two bands.</li><li>A conditional rule is a list of <code>when</code> and <code>set</code> pairs.</li><li><code>Report("")</code> is created empty and gets the template with <code>setTemplate(oTpl.aData)</code>. You can save the template instead with <code>oTpl.saveFile("salaries.rrpt")</code> and load it with <code>new Report("salaries.rrpt")</code>.</li></ul>
+<h2 id="next">Next<a class="anchor" href="#next">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>To add</th><th>Read</th></tr></thead><tbody><tr><td>a chart, a QR code, an image</td><td><a href="elements.html">Elements</a></td></tr><tr><td>a different number or date format</td><td><a href="expressions.html">Expressions</a></td></tr><tr><td>one group per page, a cover page</td><td><a href="layout.html">Bands, groups and pages</a></td></tr><tr><td>a PDF or an HTML file</td><td><a href="export.html">Preview, print and export</a></td></tr></tbody></table></div>
+<div class="pager"><a href="designer.html"><small>Previous</small>The designer</a><a class="next" href="data.html"><small>Next</small>Data</a></div>
+<footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

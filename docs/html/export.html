@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview, print and export · Report Designer</title>
+<meta name="description" content="The preview window, the printer, PDF, PNG pages, HTML and CSV.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>Report Designer<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="designer.html">The designer</a>
+<a href="tutorial.html">Your first report</a>
+<h4>Guide</h4>
+<a href="data.html">Data</a>
+<a href="elements.html">Elements</a>
+<a href="expressions.html">Expressions</a>
+<a href="layout.html">Bands, groups and pages</a>
+<a href="formatting.html">Conditional formatting, rich text, rotation</a>
+<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>
+<a href="export.html" class="cur">Preview, print and export</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">The Report class</a>
+<a href="template-format.html">The .rrpt file</a>
+<a href="testing.html">Tests and architecture</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+<main>
+<article>
+<h1>Preview, print and export</h1><p class="lead">The preview window, the printer, PDF, PNG pages, HTML and CSV.</p>
+<h2 id="preview-and-print">Preview and print<a class="anchor" href="#preview-and-print">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oReport.<span class="f">preview</span>()          <span class="c"># the preview window: pages, zoom, print, PDF, images, HTML, CSV</span>
+oReport.<span class="f">printReport</span>()      <span class="c"># the print dialog</span>
+oReport.<span class="f">printDirect</span>()      <span class="c"># the default printer, without a dialog</span></code></pre></div>
+<p><code>preview()</code> opens a window; call <code>exec()</code> after it so that the program waits. The designer's <strong>F5</strong> opens the same window.</p>
+<h2 id="files">Files<a class="anchor" href="#files">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oReport.<span class="f">exportPDF</span>(<span class="s">"report.pdf"</span>)
+oReport.<span class="f">exportImages</span>(<span class="s">"page_"</span>, <span class="n">150</span>)      <span class="c"># page_1.png, page_2.png ...; the number of files is returned</span>
+oReport.<span class="f">exportHTML</span>(<span class="s">"report.html"</span>)       <span class="c"># one self contained web page</span>
+oReport.<span class="f">exportCSV</span>(<span class="s">"report.csv"</span>)         <span class="c"># the table of the report</span></code></pre></div>
+<p>The preview window and the designer (File menu) have buttons for the same exports.</p>
+<h3 id="html">HTML<a class="anchor" href="#html">#</a></h3>
+<p>Every page is a <code>&lt;div&gt;</code>. Texts are real, selectable text (fonts, colors, alignment, gradients, borders, rotation and opacity become CSS). Lines and the common shapes are CSS. Images are embedded, reduced to their display size. Cross-tabs are <code>&lt;table&gt;</code>s and sub-reports are nested blocks. Barcodes, QR codes, charts and the special shapes (triangle, arrow ...) are embedded pictures. The page prints with the right paper size from a browser.</p>
+<h3 id="csv">CSV<a class="anchor" href="#csv">#</a></h3>
+<p>The column header texts, then one line per detail record. The cells are the texts of the detail band from left to right <strong>as printed</strong> (formatted numbers, so <code>3,137.50</code> is quoted).</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/examples/hash_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The same kind of data as a list of hash tables, exported as CSV with a semicolon</span>
+<span class="k">load</span> <span class="s">"guilib.ring"</span>
+<span class="k">load</span> <span class="s">"../../reportlib/reportlib.ring"</span>
+
+aRows = [
+	[ [:name, <span class="s">"Ali"</span>],  [:department, <span class="s">"Sales"</span>],   [:age, <span class="n">31</span>], [:salary, <span class="n">4100</span>], [:city, <span class="s">"Cairo"</span>] ],
+	[ [:name, <span class="s">"Mona"</span>], [:department, <span class="s">"Support"</span>], [:age, <span class="n">28</span>], [:salary, <span class="n">3900</span>], [:city, <span class="s">"Cairo"</span>] ],
+	[ [:name, <span class="s">"Omar"</span>], [:department, <span class="s">"Sales"</span>],   [:age, <span class="n">45</span>], [:salary, <span class="n">5200</span>], [:city, <span class="s">"Giza"</span>] ]
+]
+
+<span class="k">new</span> <span class="t">qApp</span> {
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/employees.rrpt"</span>)
+	oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows, [])		<span class="c"># columns are only needed for 2D lists</span>
+	oReport.<span class="f">setOption</span>(<span class="s">"csvseparator"</span>, <span class="s">";"</span>)
+	oReport.<span class="f">exportCSV</span>(<span class="s">"hash_report.csv"</span>)
+	<span class="k">for</span> cLine <span class="k">in</span> str2list(substr(read(<span class="s">"hash_report.csv"</span>), char(<span class="n">13</span>), <span class="s">""</span>)) { ? cLine }
+	remove(<span class="s">"hash_report.csv"</span>)
+}</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Name;Department;Age;Salary
+Ali;Sales;31;4,100.00
+Mona;Support;28;3,900.00
+Omar;Sales;45;5,200.00</code></pre></div>
+<h2 id="options">Options<a class="anchor" href="#options">#</a></h2>
+<p>Set them with <code>oReport.setOption(name, value)</code>:</p>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>csvseparator</code></td><td><code>,</code></td><td>use <code>;</code> for spreadsheets with a comma decimal separator</td></tr><tr><td><code>csvmode</code></td><td><code>detail</code></td><td><code>all</code>: every printed band (report and group headers and footers, totals) with the band name in the first cell</td></tr><tr><td><code>csvbom</code></td><td><code>0</code></td><td><code>1</code> writes a UTF-8 byte order mark, so that Excel opens non-English text correctly</td></tr><tr><td><code>htmlembed</code></td><td><code>1</code></td><td><code>0</code> links the original image files instead of embedding them</td></tr><tr><td><code>htmldpi</code></td><td><code>150</code></td><td>the resolution of the embedded pictures</td></tr></tbody></table></div>
+<h2 id="pages-as-drawn">Pages as drawn<a class="anchor" href="#pages-as-drawn">#</a></h2>
+<p><code>generate()</code> returns the number of pages, <code>pageCount()</code> the same without generating again, and <code>drawPage(painter, n, scale)</code> draws page <em>n</em> on your own <code>QPainter</code> (<code>scale</code> is device pixels per layout unit, 1/10 mm). This is how you put a report page in your own window or widget.</p>
+<div class="pager"><a href="crosstabs-subreports.html"><small>Previous</small>Cross-tabs and sub-reports</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

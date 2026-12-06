@@ -60,6 +60,14 @@ new qApp {
 	oSub.setData("orders", sampleOrders(), [])
 	check("sub-report html", oSub.exportHTML("tmp_sub.html") and substr(read("tmp_sub.html"), "Delta Trading") > 0 and substr(read("tmp_sub.html"), "Keyboard") > 0)
 	remove("tmp_sub.html")
+	# a report with {#pages} runs two passes : the CSV rows must not be doubled
+	oTwo = new Report("../samples/employees.rrpt")
+	oTwo.setData("employees", [ [ "A", "Sales", 30, 100, "Cairo" ], [ "B", "Sales", 31, 200, "Cairo" ] ], [ "name", "department", "age", "salary", "city" ])
+	oTwo.exportCSV("tmp_two.csv")
+	cTwo = read("tmp_two.csv")
+	nPos = substr(cTwo, "A,Sales")
+	check("csv rows once with two passes", nPos > 0 and substr(right(cTwo, len(cTwo) - nPos), "A,Sales") = 0)
+	remove("tmp_two.csv")
 	see nl + "Failures: " + nFail + nl
 }
 

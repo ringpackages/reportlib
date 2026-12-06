@@ -6,6 +6,16 @@ A visual report designer and report engine for the [Ring](https://ring-lang.gith
 * **Engine** - `reportlib/`, a library any Ring app can use to preview, print or export reports
 * **Data** - plain Ring lists: 2D lists, lists of hash tables (lists of `[key,value]` pairs), nested lists for master/detail
 
+## Documentation
+
+The full documentation is in `docs/` (made with ringdoc). Open `docs/html/index.html`. To rebuild it :
+
+```
+cd docs
+ring tools/makeshots.ring                       # the pictures
+ring ......ing	oolsingdocingdoc.ring build --refresh
+```
+
 ## Run the designer
 
 ```

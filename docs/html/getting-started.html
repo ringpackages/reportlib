@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Report Designer</title>
+<meta name="description" content="Run the designer, run a sample, and use a report from your own program.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>Report Designer<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="designer.html">The designer</a>
+<a href="tutorial.html">Your first report</a>
+<h4>Guide</h4>
+<a href="data.html">Data</a>
+<a href="elements.html">Elements</a>
+<a href="expressions.html">Expressions</a>
+<a href="layout.html">Bands, groups and pages</a>
+<a href="formatting.html">Conditional formatting, rich text, rotation</a>
+<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>
+<a href="export.html">Preview, print and export</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">The Report class</a>
+<a href="template-format.html">The .rrpt file</a>
+<a href="testing.html">Tests and architecture</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Run the designer, run a sample, and use a report from your own program.</p>
+<h2 id="run-the-designer">Run the designer<a class="anchor" href="#run-the-designer">#</a></h2>
+<p>Run the scripts from their own folder: the designer finds its files relative to it.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd reportdesigner
+ring reportdesigner.ring
+ring reportdesigner.ring samples/invoice.rrpt      # open a report at startup</code></pre></div>
+<p>A new report has a report header, a page header, a column header, a detail band and a page footer. Use <strong>Report &gt; Data Sets and Parameters</strong> to declare the fields (they appear in the Data panel), then place text elements with <code>{field}</code> expressions in the detail band and press <strong>F5</strong> to preview.</p>
+<div class="callout tip"><span class="t">Tip</span><p><strong>File &gt; Load Sample Data</strong> fills the designer with JSON data so that the preview shows real rows while you design.</p></div>
+<div class="callout tip"><span class="t">Tip</span><p>New to the designer? <a href="tutorial.html">Your first report</a> builds a grouped report step by step, in the designer and in code.</p></div>
+<h2 id="run-a-sample">Run a sample<a class="anchor" href="#run-a-sample">#</a></h2>
+<p>Each sample is a small program with its own file in <code>samples/</code>:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd samples
+ring invoice_report.ring            # the preview window
+ring invoice_report.ring --pdf      # write invoice.pdf instead</code></pre></div>
+<p>The <a href="samples.html">Samples</a> page lists all of them with a picture and the source.</p>
+<h2 id="use-a-report-in-your-program">Use a report in your program<a class="anchor" href="#use-a-report-in-your-program">#</a></h2>
+<p>Load the library, create a <code>Report</code> from a template, give it data and call one of the output methods:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/examples/list_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A report from a 2D Ring list: the pages, the CSV and the PDF are made without a window</span>
+<span class="k">load</span> <span class="s">"guilib.ring"</span>
+<span class="k">load</span> <span class="s">"../../reportlib/reportlib.ring"</span>
+
+aCities = [ <span class="s">"Cairo"</span>, <span class="s">"Alexandria"</span>, <span class="s">"Giza"</span>, <span class="s">"Luxor"</span> ]
+aDepts  = [ <span class="s">"Sales"</span>, <span class="s">"Support"</span>, <span class="s">"Development"</span>, <span class="s">"Finance"</span> ]
+aRows = []
+<span class="k">for</span> i = <span class="n">1</span> <span class="k">to</span> <span class="n">45</span> {
+	aRows + [ <span class="s">"Employee "</span> + i, aDepts[i % <span class="n">4</span> + <span class="n">1</span>], <span class="n">22</span> + (i * <span class="n">7</span>) % <span class="n">30</span>, <span class="n">3000</span> + (i * <span class="n">137</span>) % <span class="n">4000</span> + <span class="n">0.5</span>, aCities[i % <span class="n">4</span> + <span class="n">1</span>] ]
+}
+
+<span class="k">new</span> <span class="t">qApp</span> {
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/employees.rrpt"</span>)
+	oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows, [ <span class="s">"name"</span>, <span class="s">"department"</span>, <span class="s">"age"</span>, <span class="s">"salary"</span>, <span class="s">"city"</span> ])
+	? <span class="s">"pages : "</span> + oReport.<span class="f">generate</span>()
+	oReport.<span class="f">exportCSV</span>(<span class="s">"list_report.csv"</span>)
+	? <span class="s">"csv   : "</span> + len(read(<span class="s">"list_report.csv"</span>)) + <span class="s">" bytes"</span>
+	oReport.<span class="f">exportPDF</span>(<span class="s">"list_report.pdf"</span>)
+	? <span class="s">"pdf   : "</span> + fexists(<span class="s">"list_report.pdf"</span>)
+	remove(<span class="s">"list_report.csv"</span>)
+	remove(<span class="s">"list_report.pdf"</span>)
+}</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>pages : 2
+csv   : 1616 bytes
+pdf   : 1</code></pre></div>
+<p>The data can also be a list of hash tables (a list of <code>[key,value]</code> pairs per row). The columns are only needed for a 2D list:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/examples/hash_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The same kind of data as a list of hash tables, exported as CSV with a semicolon</span>
+<span class="k">load</span> <span class="s">"guilib.ring"</span>
+<span class="k">load</span> <span class="s">"../../reportlib/reportlib.ring"</span>
+
+aRows = [
+	[ [:name, <span class="s">"Ali"</span>],  [:department, <span class="s">"Sales"</span>],   [:age, <span class="n">31</span>], [:salary, <span class="n">4100</span>], [:city, <span class="s">"Cairo"</span>] ],
+	[ [:name, <span class="s">"Mona"</span>], [:department, <span class="s">"Support"</span>], [:age, <span class="n">28</span>], [:salary, <span class="n">3900</span>], [:city, <span class="s">"Cairo"</span>] ],
+	[ [:name, <span class="s">"Omar"</span>], [:department, <span class="s">"Sales"</span>],   [:age, <span class="n">45</span>], [:salary, <span class="n">5200</span>], [:city, <span class="s">"Giza"</span>] ]
+]
+
+<span class="k">new</span> <span class="t">qApp</span> {
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/employees.rrpt"</span>)
+	oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows, [])		<span class="c"># columns are only needed for 2D lists</span>
+	oReport.<span class="f">setOption</span>(<span class="s">"csvseparator"</span>, <span class="s">";"</span>)
+	oReport.<span class="f">exportCSV</span>(<span class="s">"hash_report.csv"</span>)
+	<span class="k">for</span> cLine <span class="k">in</span> str2list(substr(read(<span class="s">"hash_report.csv"</span>), char(<span class="n">13</span>), <span class="s">""</span>)) { ? cLine }
+	remove(<span class="s">"hash_report.csv"</span>)
+}</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Name;Department;Age;Salary
+Ali;Sales;31;4,100.00
+Mona;Support;28;3,900.00
+Omar;Sales;45;5,200.00</code></pre></div>
+<div class="callout note"><span class="t">Note</span><p><code>new qApp {}</code> is needed because the pages are drawn with Qt. A program that only prints or exports does not need <code>exec()</code>; call <code>exec()</code> after <code>preview()</code> to keep the preview window open.</p></div>
+<h2 id="the-folders">The folders<a class="anchor" href="#the-folders">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Folder</th><th>What is in it</th></tr></thead><tbody><tr><td><code>reportdesigner.ring</code></td><td>the program of the designer</td></tr><tr><td><code>reportlib/</code></td><td>the engine: template, expression, generator, renderer, preview window, <code>Report</code> class</td></tr><tr><td><code>designer/</code></td><td>the layers of the designer window</td></tr><tr><td><code>samples/</code></td><td>templates (<code>.rrpt</code>), sample programs, sample data (<code>sampledata.ring</code>) and images</td></tr><tr><td><code>tests/</code></td><td>the tests (see <a href="testing.html">Tests and architecture</a>)</td></tr><tr><td><code>docs/</code></td><td>this documentation</td></tr></tbody></table></div>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="designer.html"><small>Next</small>The designer</a></div>
+<footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

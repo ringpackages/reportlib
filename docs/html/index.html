@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Report Designer</title>
+<meta name="description" content="A band based report designer and a report engine for Ring. Design visually, then preview, print or export from any Ring app.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>Report Designer<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html" class="cur">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="designer.html">The designer</a>
+<a href="tutorial.html">Your first report</a>
+<h4>Guide</h4>
+<a href="data.html">Data</a>
+<a href="elements.html">Elements</a>
+<a href="expressions.html">Expressions</a>
+<a href="layout.html">Bands, groups and pages</a>
+<a href="formatting.html">Conditional formatting, rich text, rotation</a>
+<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>
+<a href="export.html">Preview, print and export</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">The Report class</a>
+<a href="template-format.html">The .rrpt file</a>
+<a href="testing.html">Tests and architecture</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+<main>
+<article>
+
+<h2 id="introduction">Introduction<a class="anchor" href="#introduction">#</a></h2>
+<p>Ring Report Designer has two parts that share one file format (<code>.rrpt</code>, JSON):</p>
+<div class="tablewrap"><table><thead><tr><th>Part</th><th>What it is</th></tr></thead><tbody><tr><td><strong>The designer</strong></td><td><code>reportdesigner.ring</code>, a RingQt window with bands, a canvas, a property grid, a data tree and undo/redo</td></tr><tr><td><strong>The engine</strong></td><td><code>reportlib/</code>, a library: your app loads a template, gives it Ring lists, and previews, prints or exports the result</td></tr></tbody></table></div>
+<figure class="shot"><img src="img/shots/designer-gradebook.png" alt="The designer with the gradebook sample" loading="lazy"><figcaption>reportdesigner.ring samples/gradebook.rrpt</figcaption></figure>
+<h2 id="what-a-report-can-do">What a report can do<a class="anchor" href="#what-a-report-can-do">#</a></h2>
+<ul><li><strong>Data from plain Ring lists</strong>: 2D lists, lists of hash tables, nested lists for master/detail (<a href="data.html">Data</a>).</li><li><strong>Eight element types</strong>: text, line, shape, image, barcode and QR code, chart, cross-tab, sub-report (<a href="elements.html">Elements</a>).</li><li><strong>Expressions</strong> in <code>{braces}</code> with fields, parameters, system variables, aggregates and functions (<a href="expressions.html">Expressions</a>).</li><li><strong>Bands and groups</strong> with page numbering, page-break controls, repeated headers and keep-together (<a href="layout.html">Bands, groups and pages</a>).</li><li><strong>Conditional formatting</strong>, rich text and rotation of every element (<a href="formatting.html">Formatting</a>).</li><li><strong>Pivot tables and sub-reports</strong> (<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>).</li><li><strong>Output</strong>: preview window, printer, PDF, PNG pages, HTML and CSV (<a href="export.html">Export</a>).</li></ul>
+<h2 id="a-report-from-a-ring-app">A report from a Ring app<a class="anchor" href="#a-report-from-a-ring-app">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/examples/list_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A report from a 2D Ring list: the pages, the CSV and the PDF are made without a window</span>
+<span class="k">load</span> <span class="s">"guilib.ring"</span>
+<span class="k">load</span> <span class="s">"../../reportlib/reportlib.ring"</span>
+
+aCities = [ <span class="s">"Cairo"</span>, <span class="s">"Alexandria"</span>, <span class="s">"Giza"</span>, <span class="s">"Luxor"</span> ]
+aDepts  = [ <span class="s">"Sales"</span>, <span class="s">"Support"</span>, <span class="s">"Development"</span>, <span class="s">"Finance"</span> ]
+aRows = []
+<span class="k">for</span> i = <span class="n">1</span> <span class="k">to</span> <span class="n">45</span> {
+	aRows + [ <span class="s">"Employee "</span> + i, aDepts[i % <span class="n">4</span> + <span class="n">1</span>], <span class="n">22</span> + (i * <span class="n">7</span>) % <span class="n">30</span>, <span class="n">3000</span> + (i * <span class="n">137</span>) % <span class="n">4000</span> + <span class="n">0.5</span>, aCities[i % <span class="n">4</span> + <span class="n">1</span>] ]
+}
+
+<span class="k">new</span> <span class="t">qApp</span> {
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/employees.rrpt"</span>)
+	oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows, [ <span class="s">"name"</span>, <span class="s">"department"</span>, <span class="s">"age"</span>, <span class="s">"salary"</span>, <span class="s">"city"</span> ])
+	? <span class="s">"pages : "</span> + oReport.<span class="f">generate</span>()
+	oReport.<span class="f">exportCSV</span>(<span class="s">"list_report.csv"</span>)
+	? <span class="s">"csv   : "</span> + len(read(<span class="s">"list_report.csv"</span>)) + <span class="s">" bytes"</span>
+	oReport.<span class="f">exportPDF</span>(<span class="s">"list_report.pdf"</span>)
+	? <span class="s">"pdf   : "</span> + fexists(<span class="s">"list_report.pdf"</span>)
+	remove(<span class="s">"list_report.csv"</span>)
+	remove(<span class="s">"list_report.pdf"</span>)
+}</code></pre></div>
+<p>Its output:</p>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>pages : 2
+csv   : 1616 bytes
+pdf   : 1</code></pre></div>
+<h2 id="requirements">Requirements<a class="anchor" href="#requirements">#</a></h2>
+<p>Ring 1.29 or later with RingQt (<code>load "guilib.ring"</code>). Windows is the platform that the project is tested on. The QR code and Code 128 encoders are pure Ring libraries (<a href="https://github.com/gaiamap/ringqr">ringqr</a> and <a href="https://github.com/gaiamap/ringbc">ringbc</a>, MIT) that are copied into <code>reportlib/thirdparty</code>.</p>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>If you want to</th><th>Read</th></tr></thead><tbody><tr><td>run the designer or a sample</td><td><a href="getting-started.html">Getting started</a></td></tr><tr><td>build a first report step by step</td><td><a href="tutorial.html">Your first report</a></td></tr><tr><td>learn the window</td><td><a href="designer.html">The designer</a></td></tr><tr><td>feed a report from your program</td><td><a href="data.html">Data</a> and <a href="api.html">The Report class</a></td></tr><tr><td>see finished reports</td><td><a href="samples.html">Samples</a></td></tr><tr><td>fix a problem</td><td><a href="troubleshooting.html">Troubleshooting</a></td></tr></tbody></table></div>
+<div class="pager"><span></span><a class="next" href="getting-started.html"><small>Next</small>Getting started</a></div>
+<footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

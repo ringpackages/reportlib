@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data · Report Designer</title>
+<meta name="description" content="A report reads plain Ring lists: 2D lists, lists of hash tables, and nested lists.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>Report Designer<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="designer.html">The designer</a>
+<a href="tutorial.html">Your first report</a>
+<h4>Guide</h4>
+<a href="data.html" class="cur">Data</a>
+<a href="elements.html">Elements</a>
+<a href="expressions.html">Expressions</a>
+<a href="layout.html">Bands, groups and pages</a>
+<a href="formatting.html">Conditional formatting, rich text, rotation</a>
+<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>
+<a href="export.html">Preview, print and export</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">The Report class</a>
+<a href="template-format.html">The .rrpt file</a>
+<a href="testing.html">Tests and architecture</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+<main>
+<article>
+<h1>Data</h1><p class="lead">A report reads plain Ring lists: 2D lists, lists of hash tables, and nested lists.</p>
+<h2 id="giving-data-to-a-report">Giving data to a report<a class="anchor" href="#giving-data-to-a-report">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oReport.<span class="f">setData</span>(cDataSetName, aRows, aColumns)</code></pre></div>
+<p>The name is the data set that the template declares (the <em>Main data set</em> of the report, or any other data set used by a chart, a cross-tab or a detail band). <code>aColumns</code> is a list of field names and is only needed for 2D lists.</p>
+<h3 id="a-2d-list">A 2D list<a class="anchor" href="#a-2d-list">#</a></h3>
+<p>Each row is a list of values; the columns name them:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>aRows = [ [ <span class="s">"Ali"</span>, <span class="s">"Cairo"</span>, <span class="n">1500</span> ], [ <span class="s">"Mona"</span>, <span class="s">"Giza"</span>, <span class="n">2100</span> ] ]
+oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows, [ <span class="s">"name"</span>, <span class="s">"city"</span>, <span class="s">"salary"</span> ])</code></pre></div>
+<h3 id="a-list-of-hash-tables">A list of hash tables<a class="anchor" href="#a-list-of-hash-tables">#</a></h3>
+<p>Each row is a list of <code>[key,value]</code> pairs, as Ring builds with <code>[ :name = "Ali" ]</code> or <code>[ [:name,"Ali"], [:city,"Cairo"] ]</code>. The columns are read from the keys:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/examples/hash_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The same kind of data as a list of hash tables, exported as CSV with a semicolon</span>
+<span class="k">load</span> <span class="s">"guilib.ring"</span>
+<span class="k">load</span> <span class="s">"../../reportlib/reportlib.ring"</span>
+
+aRows = [
+	[ [:name, <span class="s">"Ali"</span>],  [:department, <span class="s">"Sales"</span>],   [:age, <span class="n">31</span>], [:salary, <span class="n">4100</span>], [:city, <span class="s">"Cairo"</span>] ],
+	[ [:name, <span class="s">"Mona"</span>], [:department, <span class="s">"Support"</span>], [:age, <span class="n">28</span>], [:salary, <span class="n">3900</span>], [:city, <span class="s">"Cairo"</span>] ],
+	[ [:name, <span class="s">"Omar"</span>], [:department, <span class="s">"Sales"</span>],   [:age, <span class="n">45</span>], [:salary, <span class="n">5200</span>], [:city, <span class="s">"Giza"</span>] ]
+]
+
+<span class="k">new</span> <span class="t">qApp</span> {
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"../../samples/employees.rrpt"</span>)
+	oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows, [])		<span class="c"># columns are only needed for 2D lists</span>
+	oReport.<span class="f">setOption</span>(<span class="s">"csvseparator"</span>, <span class="s">";"</span>)
+	oReport.<span class="f">exportCSV</span>(<span class="s">"hash_report.csv"</span>)
+	<span class="k">for</span> cLine <span class="k">in</span> str2list(substr(read(<span class="s">"hash_report.csv"</span>), char(<span class="n">13</span>), <span class="s">""</span>)) { ? cLine }
+	remove(<span class="s">"hash_report.csv"</span>)
+}</code></pre></div>
+<h3 id="nested-lists-masterdetail">Nested lists (master/detail)<a class="anchor" href="#nested-lists-masterdetail">#</a></h3>
+<p>A value of a row can itself be a list of hash tables. A detail band whose <code>source</code> is the name of that field prints the inner rows for every outer row (see <code>samples/orders.rrpt</code> and <code>sampleOrders()</code> in <code>samples/sampledata.ring</code>):</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>aOrders = [
+	[ [:number, <span class="s">"A-100"</span>], [:customer, <span class="s">"Delta Trading"</span>],
+	  [:items, [ [ [:product, <span class="s">"Keyboard"</span>], [:qty, <span class="n">2</span>], [:price, <span class="n">25</span>] ],
+	             [ [:product, <span class="s">"Monitor"</span>],  [:qty, <span class="n">1</span>], [:price, <span class="n">190</span>] ] ]] ]
+]
+oReport.<span class="f">setData</span>(<span class="s">"orders"</span>, aOrders, [])</code></pre></div>
+<p>Inside the detail band the inner fields are used directly (<code>{product}</code>); the outer ones are reached with the data set name: <code>{orders.number}</code>. The child band can have its own aggregates, for example <code>{sum(qty * price)}</code>.</p>
+<h2 id="other-ways-to-give-data">Other ways to give data<a class="anchor" href="#other-ways-to-give-data">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Use</th></tr></thead><tbody><tr><td><code>setRecord(name, hash)</code></td><td>one record, for example the header of an invoice</td></tr><tr><td><code>setParam(name, value)</code></td><td>a parameter, read in the report as <code>{@name}</code></td></tr><tr><td><code>loadFromString(json)</code></td><td>the template from a JSON string instead of a file</td></tr><tr><td><code>setTemplate(list)</code></td><td>the template from a Ring list</td></tr><tr><td><code>setBaseDir(dir)</code></td><td>the folder that relative image and sub-report paths are resolved from</td></tr></tbody></table></div>
+<h2 id="data-sets-and-parameters-in-the-designer">Data sets and parameters in the designer<a class="anchor" href="#data-sets-and-parameters-in-the-designer">#</a></h2>
+<p><strong>Report &gt; Data Sets and Parameters</strong> declares the schema that the designer shows in the Data panel: a name and the field names for each data set, and the name, default value and description for each parameter. A template stores only the schema; the rows always come from your program. For the preview in the designer, <strong>File &gt; Load Sample Data</strong> takes a JSON file with the rows.</p>
+<h2 id="filter-and-sort">Filter and sort<a class="anchor" href="#filter-and-sort">#</a></h2>
+<p>The report properties <strong>Filter</strong> and <strong>Sort by</strong> take expressions that are evaluated for every row of the main data set. A filter such as <code>salary &gt; 3000 and city = 'Cairo'</code> keeps the rows where it is true; the sort orders the records inside the groups (groups sort by their own expressions first).</p>
+<div class="pager"><a href="tutorial.html"><small>Previous</small>Your first report</a><a class="next" href="elements.html"><small>Next</small>Elements</a></div>
+<footer class="site">Ring Report Designer - a visual designer and report engine for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
