@@ -197,13 +197,22 @@ func rptIsHashRow aRow
 	return islist(aFirst) and len(aFirst) = 2 and isstring(aFirst[1])
 
 func rptHasKey aHash, cKey
+	# A string index is a hash table lookup in Ring (a missing key gives ""), the search is only needed for ""
+	if not isstring(cKey) { return find(aHash, cKey, 1) > 0 }
+	xValue = aHash[cKey]
+	if not (isstring(xValue) and xValue = "") { return true }
 	return find(aHash, cKey, 1) > 0
 
 func rptGet aHash, cKey, defaultValue
 	# Read a value from a hash table (list of pairs) with a default value
-	nPos = find(aHash, cKey, 1)
-	if nPos = 0 { return defaultValue }
-	return aHash[nPos][2]
+	if not isstring(cKey) {
+		nPos = find(aHash, cKey, 1)
+		if nPos = 0 { return defaultValue }
+		return aHash[nPos][2]
+	}
+	xValue = aHash[cKey]
+	if isstring(xValue) and xValue = "" and find(aHash, cKey, 1) = 0 { return defaultValue }
+	return xValue
 
 func rptIndexOf aList, value
 	return find(aList, value)
@@ -394,8 +403,8 @@ func rptParseStyle cSet
 
 func rptCsvPrefix cTag, aRow
 	# CSV "all" mode : the band name is the first cell
-	aOut = [ cTag ]
-	for cCell in aRow { aOut + cCell }
+	aOut = aRow
+	insert(aOut, 0, cTag)
 	return aOut
 
 # The report file : a Ring list
@@ -485,8 +494,8 @@ func rptKeyOk cKey
 		if not (isalnum(c) or c = "_") { return false }
 	}
 	if isdigit(cKey[1]) { return false }
-	nPos = find($aRptKeyCache, cKey, 1)
-	if nPos > 0 { return $aRptKeyCache[nPos][2] }
+	lOk = $aRptKeyCache[cKey]
+	if isnumber(lOk) { return lOk }
 	lOk = checkRingCode([ :code = "aReport = [ :" + cKey + " = 1 ]" ]) = 1
 	$aRptKeyCache + [ cKey, lOk ]
 	return lOk

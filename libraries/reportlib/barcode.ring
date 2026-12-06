@@ -55,14 +55,14 @@ func rptCode39 cData
 	cClean = ""
 	nLenData = len(cData)
 	for i = 1 to nLenData {
-		if find($aRptCode39, cData[i], 1) > 0 and cData[i] != "*" { cClean += cData[i] }
+		if $aRptCode39[cData[i]] != "" and cData[i] != "*" { cClean += cData[i] }
 	}
 	cFull = "*" + cClean + "*"
 	aBars = []
 	nPos = 0
 	nLenFull = len(cFull)
 	for i = 1 to nLenFull {
-		cPattern = $aRptCode39[ find($aRptCode39, cFull[i], 1) ][2]
+		cPattern = $aRptCode39[cFull[i]]
 		for j = 1 to 9 {
 			if cPattern[j] = "w" { nWidth = 3 else nWidth = 1 }
 			if j % 2 = 1 { aBars + [ nPos, nWidth ] }	# odd elements are bars

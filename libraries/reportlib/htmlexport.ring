@@ -314,8 +314,7 @@ class ReportHtmlExporter
 		nTargetW = rptMax(floor(nW * nDPI / 254), 1)
 		nTargetH = rptMax(floor(nH * nDPI / 254), 1)
 		cKey = cPath + "|" + nTargetW + "|" + nTargetH
-		nPos = find(aImageCache, cKey, 1)
-		if nPos > 0 { return aImageCache[nPos][2] }
+		if rptHasKey(aImageCache, cKey) { return aImageCache[cKey] }
 		cSrc = ""
 		cMime = rptMimeType(cPath)
 		oPix = new qPixmap(cPath)

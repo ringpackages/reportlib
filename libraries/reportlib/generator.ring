@@ -471,8 +471,7 @@ class ReportGenerator
 		}
 
 	func setSubParam aList, cName, value
-		nPos = find(aList, cName, 1)
-		if nPos > 0 { aList[nPos][2] = value else aList + [ cName, value ] }
+		if rptHasKey(aList, cName) { aList[cName] = value else aList + [ cName, value ] }
 
 	func runSubreport nEl
 		# Generates the sub-report for the current row : [ items, used height, design flag ]

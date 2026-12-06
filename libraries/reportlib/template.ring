@@ -87,8 +87,7 @@ func rptMergeLists aBase, aOverride
 	aOut = aBase
 	for aPair in aOverride {
 		if not islist(aPair) or len(aPair) < 2 { loop }
-		nPos = find(aOut, aPair[1], 1)
-		if nPos > 0 { aOut[nPos][2] = aPair[2] else aOut + aPair }
+		if rptHasKey(aOut, aPair[1]) { aOut[aPair[1]] = aPair[2] else aOut + aPair }
 	}
 	return aOut
 
@@ -279,9 +278,8 @@ class ReportTemplate
 		# Set paper size and orientation (the width/height keys are always the final size)
 		nW = 210
 		nH = 297
-		for aPaper in C_RPT_PAPERS {
-			if aPaper[1] = cName { nW = aPaper[2] nH = aPaper[3] }
-		}
+		aSize = C_RPT_PAPERS[cName]
+		if islist(aSize) { nW = aSize[1] nH = aSize[2] }
 		if cName = "Custom" {
 			nW = aData[:page][:width]
 			nH = aData[:page][:height]
@@ -558,11 +556,13 @@ class ReportTemplate
 
 	func addElementTo nBand, cType, aProps
 		# Add an element, aProps = hash table of non default properties
-		aEl = [ :id = nextID(), :type = cType ]
-		for aPair in aProps { aEl + aPair }
+		aEl = aProps
+		insert(aEl, 0, [ "type", cType ])
+		nID = nextID()
+		insert(aEl, 0, [ "id", nID ])
 		aData[:bands][nBand][:elements] + aEl
 		lModified = true
-		return aEl[1][2]
+		return aEl[:id]
 
 	func addElementNamed nBand, cType, aProps
 		nID = addElementTo(nBand, cType, aProps)
@@ -589,8 +589,7 @@ class ReportTemplate
 		aPos = findElement(nID)
 		if aPos[1] = 0 { return "" }
 		aEl = aData[:bands][aPos[1]][:elements][aPos[2]]
-		nPos = find(aEl, cKey, 1)
-		if nPos > 0 { return aEl[nPos][2] }
+		if rptHasKey(aEl, cKey) { return aEl[cKey] }
 		return rptGet(rptElementDefaults(aEl[:type]), cKey, "")
 
 	func setElementProp nID, cKey, value
@@ -638,11 +637,12 @@ class ReportTemplate
 		return aCopy
 
 	func pasteElement nBand, aCopy
-		aEl = [ :id = nextID() ]
-		for aPair in aCopy { aEl + aPair }
+		aEl = aCopy
+		nID = nextID()
+		insert(aEl, 0, [ "id", nID ])
 		aData[:bands][nBand][:elements] + aEl
 		lModified = true
-		return aEl[1][2]
+		return aEl[:id]
 
 	func bringToFront nID
 		aPos = findElement(nID)

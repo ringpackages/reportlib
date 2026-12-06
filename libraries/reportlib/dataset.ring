@@ -156,9 +156,7 @@ class ReportContext
 			if nIdx > len(aDataSets[nDS][:rows][nRowNumber]) { return "" }
 			return aDataSets[nDS][:rows][nRowNumber][nIdx]
 		}
-		nPos = find(aDataSets[nDS][:rows][nRowNumber], aDataSets[nDS][:fields][nIdx], 1)
-		if nPos = 0 { return "" }
-		return aDataSets[nDS][:rows][nRowNumber][nPos][2]
+		return rptGet(aDataSets[nDS][:rows][nRowNumber], aDataSets[nDS][:fields][nIdx], "")
 
 	func fieldValue cName
 		cKey = lower(cName)
@@ -195,9 +193,7 @@ class ReportContext
 		return ""
 
 	func paramValue cName
-		nPos = find(aParams, cName, 1)
-		if nPos = 0 { return "" }
-		return aParams[nPos][2]
+		return rptGet(aParams, cName, "")
 
 	func sysValue cName
 		switch cName {
