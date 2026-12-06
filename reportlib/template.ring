@@ -319,7 +319,8 @@ class ReportTemplate
 		return len(aData[:groups])
 
 	func addGroup cName, cExpr
-		aData[:groups] + [ [ :name, cName ], [ :expr, cExpr ], [ :newpage, 0 ], [ :restart, 0 ], [ :keep, 0 ], [ :minrows, 1 ] ]
+		aData[:groups] + [ [ :name, cName ], [ :expr, cExpr ], [ :newpage, 0 ], [ :restart, 0 ], [ :keep, 0 ], [ :minrows, 1 ],
+			 [ :desc, 0 ], [ :repeat, 0 ], [ :summary, 0 ] ]
 		nLevel = len(aData[:groups])
 		addBand(C_BAND_GROUPHEADER, nLevel, 8)
 		addBand(C_BAND_GROUPFOOTER, nLevel, 8)
@@ -342,6 +343,28 @@ class ReportTemplate
 		}
 		sortBands()
 		lModified = true
+
+	func moveGroup nLevel, nDir
+		# Swap a group with the previous (nDir = -1) or the next one (nDir = 1) : its bands follow
+		nOther = nLevel + nDir
+		if nOther < 1 or nOther > len(aData[:groups]) { return false }
+		aTemp = aData[:groups][nLevel]
+		aData[:groups][nLevel] = aData[:groups][nOther]
+		aData[:groups][nOther] = aTemp
+		for b = 1 to len(aData[:bands]) {
+			cType = aData[:bands][b][:type]
+			if cType = C_BAND_GROUPHEADER or cType = C_BAND_GROUPFOOTER {
+				nBandLevel = aData[:bands][b][:level]
+				if nBandLevel = nLevel {
+					aData[:bands][b][:level] = nOther
+				elseif nBandLevel = nOther
+					aData[:bands][b][:level] = nLevel
+				}
+			}
+		}
+		sortBands()
+		lModified = true
+		return true
 
 	# Bands
 	#--------------------------------------------------------------------------

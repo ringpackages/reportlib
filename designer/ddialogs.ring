@@ -138,6 +138,14 @@ class DesignerDialogs from DesignerActions
 			setText("Remove")
 			setClickEvent(this.Method(:groupRemove))
 		}
+		oUpBtn = new qPushButton(NULL) {
+			setText("Move up")
+			setClickEvent(this.Method(:groupUp))
+		}
+		oDownBtn = new qPushButton(NULL) {
+			setText("Move down")
+			setClickEvent(this.Method(:groupDown))
+		}
 		oClose = new qPushButton(NULL) {
 			setText("Close")
 			setClickEvent(this.Method(:dialogOK))
@@ -146,6 +154,8 @@ class DesignerDialogs from DesignerActions
 			addWidget(oAdd)
 			addWidget(oEditBtn)
 			addWidget(oRemove)
+			addWidget(oUpBtn)
+			addWidget(oDownBtn)
 			addStretch(1)
 			addWidget(oClose)
 		}
@@ -175,6 +185,9 @@ class DesignerDialogs from DesignerActions
 			if aGroup[:newpage] { cText += "   (new page)" }
 			if rptGet(aGroup, "restart", 0) { cText += "   (restart page numbers)" }
 			if rptGet(aGroup, "keep", 0) { cText += "   (keep together)" }
+			if rptGet(aGroup, "desc", 0) { cText += "   (descending)" }
+			if rptGet(aGroup, "repeat", 0) { cText += "   (repeat header)" }
+			if rptGet(aGroup, "summary", 0) { cText += "   (summary only)" }
 			oDlgList.addItem(cText)
 		}
 
@@ -192,7 +205,7 @@ class DesignerDialogs from DesignerActions
 		oGroupDlg = oDlg
 		oEdit = new qDialog(NULL) {
 			setWindowTitle("Group " + nRow)
-			resize(460, 280)
+			resize(520, 360)
 		}
 		oDlg = oEdit
 		oExpr = new qLineEdit(NULL) { setText(aGroup[:expr]) }
@@ -208,6 +221,18 @@ class DesignerDialogs from DesignerActions
 			setText("Keep the group on one page when it fits on a page (moves to the next page otherwise)")
 			setChecked(rptGet(aGroup, "keep", 0) != 0)
 		}
+		oDesc = new qCheckBox(NULL) {
+			setText("Sort the groups in descending order")
+			setChecked(rptGet(aGroup, "desc", 0) != 0)
+		}
+		oRepeat = new qCheckBox(NULL) {
+			setText("Repeat the group header at the top of every page the group continues on")
+			setChecked(rptGet(aGroup, "repeat", 0) != 0)
+		}
+		oSummary = new qCheckBox(NULL) {
+			setText("Summary only : hide the detail rows (totals and group bands are kept)")
+			setChecked(rptGet(aGroup, "summary", 0) != 0)
+		}
 		oMinRows = new qLineEdit(NULL) { setText("" + rptGet(aGroup, "minrows", 1)) }
 		oLayout = new qVBoxLayout() {
 			addWidget(new qLabel(NULL) { setText("Group expression :") })
@@ -215,6 +240,9 @@ class DesignerDialogs from DesignerActions
 			addWidget(this.oNewPage)
 			addWidget(this.oRestart)
 			addWidget(this.oKeep)
+			addWidget(this.oDesc)
+			addWidget(this.oRepeat)
+			addWidget(this.oSummary)
 			addWidget(new qLabel(NULL) { setText("Minimum detail rows kept with the group header (widow control) :") })
 			addWidget(this.oMinRows)
 			addStretch(1)
@@ -231,6 +259,9 @@ class DesignerDialogs from DesignerActions
 		oTpl.aData[:groups][nRow][:newpage] = groupFlag(oNewPage.isChecked())
 		oTpl.aData[:groups][nRow][:restart] = groupFlag(oRestart.isChecked())
 		oTpl.aData[:groups][nRow][:keep] = groupFlag(oKeep.isChecked())
+		oTpl.aData[:groups][nRow][:desc] = groupFlag(oDesc.isChecked())
+		oTpl.aData[:groups][nRow][:repeat] = groupFlag(oRepeat.isChecked())
+		oTpl.aData[:groups][nRow][:summary] = groupFlag(oSummary.isChecked())
 		nMin = floor(0 + trim(oMinRows.text()))
 		if nMin < 1 { nMin = 1 }
 		oTpl.aData[:groups][nRow][:minrows] = nMin
@@ -240,6 +271,22 @@ class DesignerDialogs from DesignerActions
 	func groupFlag lValue
 		if lValue { return 1 }
 		return 0
+
+	func groupUp
+		groupMove(-1)
+
+	func groupDown
+		groupMove(1)
+
+	func groupMove nDir
+		nRow = oDlgList.currentRow() + 1
+		if nRow < 1 { return }
+		pushUndo()
+		if oTpl.moveGroup(nRow, nDir) {
+			fillGroupsList()
+			oDlgList.setCurrentRow(nRow + nDir - 1)
+			redraw()
+		}
 
 	func groupRemove
 		nRow = oDlgList.currentRow() + 1

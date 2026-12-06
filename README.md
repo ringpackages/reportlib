@@ -77,6 +77,18 @@ Select one element: a round **rotate handle** with a stem appears above it (it f
 * a rotated element shows a grey outline of its turned box next to the normal selection box
 * you can also type the angle in the `rotate` property
 
+### Grouping
+
+Report > Groups adds a group (group expression + Group Header and Group Footer bands). Groups nest in the order of the list, and the records are sorted by the group expressions. Group aggregates (`{sum(price)}` in a group band) and `{#grouprow}` work per group. In Edit :
+
+* **Sort descending** : the groups come out Z..A / newest first
+* **Repeat the group header** on every page the group continues on
+* **Summary only** : hide the detail rows, keep the group header, footer and totals (a drill-up summary of the same report)
+* the page options (new page, keep together, restart page numbers, widow rows)
+* **Move up / Move down** change the nesting order, the group bands follow
+
+Tests : `tests/test_grouping.ring`.
+
 ### Page break controls
 
 Band properties (Properties panel) :

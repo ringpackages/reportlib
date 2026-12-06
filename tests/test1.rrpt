@@ -25,7 +25,10 @@
 			"newpage": 0,
 			"restart": 0,
 			"keep": 0,
-			"minrows": 1
+			"minrows": 1,
+			"desc": 0,
+			"repeat": 0,
+			"summary": 0
 		}
 	],
 	"bands": [

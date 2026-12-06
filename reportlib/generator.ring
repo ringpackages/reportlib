@@ -76,6 +76,7 @@ class ReportGenerator
 	nSection    = 1		# page numbering section (restarts at groups)
 	nSecFirst   = 1		# physical page where the section starts
 	lNewSection = false
+	aOpenGroups = []		# groups whose header is printed and footer not yet
 	lBreakNext  = false		# a band asked for a page break after itself
 	aSecLen     = []		# pages per section (previous pass)
 	aSecCount   = []		# pages per section (current pass)
@@ -508,7 +509,7 @@ class ReportGenerator
 			for i = 1 to len(aOrder) { aPos + i }
 			for k = nKeys to 1 step -1 {
 				lDesc = false
-				if k > nGroups { lDesc = aSortDesc[k - nGroups] }
+				if k > nGroups { lDesc = aSortDesc[k - nGroups] else lDesc = ( rptGet(aTpl[:groups][k], "desc", 0) != 0 ) }
 				aPos = rptMergeSort(aKeyLists[k], aPos, lDesc)
 			}
 			aNewOrder = []
@@ -563,6 +564,8 @@ class ReportGenerator
 		lNewSection = false
 		lBreakNext = false
 		aSecCount = []
+		aOpenGroups = []
+		for g = 1 to nGroups { aOpenGroups + false }
 		beginPage(true)
 		nRecords = len(aOrder)
 		aPrevKeys = []
@@ -598,7 +601,7 @@ class ReportGenerator
 			aPrevKeys = aKeys
 			oAggs.accumulate(oCtx, C_SCOPE_REPORT, false)
 			oAggs.accumulate(oCtx, C_SCOPE_GROUP, false)
-			printDetail()
+			if not summaryOnly() { printDetail() }
 			if lPageAggs { oAggs.accumulate(oCtx, C_SCOPE_PAGE, false) }
 		}
 		if nRecords > 0 {
@@ -654,6 +657,12 @@ class ReportGenerator
 		}
 		printSimpleBand(C_BAND_PAGEHEADER)
 		printSimpleBand(C_BAND_COLUMNHEADER)
+		# Group headers marked "repeat" are printed again when their group continues on a new page
+		if not lFirst {
+			for g = 1 to nGroups {
+				if aOpenGroups[g] and rptGet(aTpl[:groups][g], "repeat", 0) { printRepeatedHeader(g) }
+			}
+		}
 		nBodyStart = nY
 
 	func finishPage
@@ -670,6 +679,15 @@ class ReportGenerator
 	func pageBreak
 		finishPage()
 		beginPage(false)
+
+	func printRepeatedHeader nLevel
+		nIdx = findBandIndex(C_BAND_GROUPHEADER, nLevel)
+		if nIdx = 0 { return }
+		oCtx.lGrand = true
+		aEval = evalBand(aBands[nIdx])
+		oCtx.lGrand = false
+		placeBand(aEval, nY)
+		nY += aEval[1]
 
 	func ensureSpace nHeight
 		# Start a new page if the height does not fit. Returns true if a new page started
@@ -733,6 +751,7 @@ class ReportGenerator
 		nIdx = findBandIndex(cType, nLevel)
 		if nIdx = 0 { return }
 		aB = aBands[nIdx]
+		if cType = C_BAND_GROUPFOOTER and nLevel <= len(aOpenGroups) { aOpenGroups[nLevel] = false }
 		if cType = C_BAND_GROUPHEADER {
 			oCtx.lGrand = true
 			if nLevel <= len(aTpl[:groups]) and not lFirstRecord {
@@ -777,7 +796,15 @@ class ReportGenerator
 		}
 		placeBand(aEval, nY)
 		nY += aEval[1]
+		if cType = C_BAND_GROUPHEADER and nLevel <= len(aOpenGroups) { aOpenGroups[nLevel] = true }
 		if aB[:breakafter] { lBreakNext = true }
+
+	func summaryOnly
+		# True when a group is marked "summary only" : the detail rows are hidden
+		for g = 1 to nGroups {
+			if rptGet(aTpl[:groups][g], "summary", 0) { return true }
+		}
+		return false
 
 	func printDetail
 		nIdx = findBandIndex(C_BAND_DETAIL, 0)
