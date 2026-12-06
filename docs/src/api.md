@@ -29,6 +29,32 @@ new qApp {
 | `title()` | the title of the template |
 | `lastError()` | the text of the last error (a template that did not load) |
 
+## A report in the code, without the designer
+
+{{file:docs/examples/code_report.ring}}
+
+It opens the same preview window as the report file in [A report file, used from Ring code](index.html#a-report-file-used-from-ring-code) (see the picture there), because the list in the code is the same one that the file holds.
+
+What the list contains:
+
+* a **report header** with a rounded gradient shape (`:fill`, `:fill2`, `:gradient`), the title in Georgia, and the total of the report in `{sum(qty * price)}`
+* a **column header** with captions on a dark fill
+* a **detail band** that prints once for each of the 10 records. Its `:rules` give the zebra rows (`#row % 2 = 0`) and mark a quantity under 20 in red
+* a **report footer** with a line and the totals, and a **page footer** with `Page {#page} of {#pages}`
+
+The complete example, with groups, totals and page numbers, is `samples/inline_report.ring` ([A template without a file](#a-template-without-a-file) below).
+
+The list is the same one that the designer saves, so the two ways mix. To keep a report that you wrote in code as a file that the designer can open:
+
+```ring
+oTpl = new ReportTemplate()
+oTpl.aData = aReport
+oTpl.normalize()                 # fills in what the list leaves out
+oTpl.saveFile("pricelist.rrpt")
+```
+
+And a report that you drew in the designer can be loaded with `new Report("pricelist.rrpt")`, or the text of the file can be pasted into your program: it is already `aReport = [ ... ]`.
+
 ## A template without a file
 
 A template is a Ring list, so a program can define the report itself and give it to `setTemplate`: no `.rrpt` file is read or written. The list has the structure of the [.rrpt file](template-format.html) (`:page`, `:datasets`, `:groups`, `:bands` with their `:elements`), and what you leave out takes its default: element ids, the page margins you do not set and so on.
