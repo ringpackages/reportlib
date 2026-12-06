@@ -19,6 +19,7 @@ func rptPropSchema cType
 		case C_EL_TEXT
 			aRows + [ "", "Text", "sec", "" ]
 			aRows + [ "text", "Text", "memo", "" ]
+			aRows + [ "rich", "Rich text (<b> <i> <u> <font color= size=> <br>)", "bool", "" ]
 			aRows + [ "format", "Format", "combo-edit", [ "", "#,##0.00", "#,##0", "0.00", "0%", "$ #,##0.00",
 					"dd/MM/yyyy", "yyyy-MM-dd", "dd MMM yyyy", "HH:mm:ss", "upper", "lower", "title" ] ]
 			aRows + [ "", "Font", "sec", "" ]

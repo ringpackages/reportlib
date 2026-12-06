@@ -195,9 +195,25 @@ class ReportHtmlExporter
 			 fontCss(aDef) + fillCss(aDef) + bordersCss(aDef) + opacityCss(aDef) + rotateCss(aDef)
 		aLines = aItem[C_I_DATA]
 		cText = ""
-		for i = 1 to len(aLines) {
-			if i > 1 { cText += "<br>" }
-			cText += rptHtmlEscape(aLines[i])
+		if aDef[:rich] {
+			# every line is a block of spans, one per font / color change
+			for aLine in aLines {
+				cText += "<div style='height:" + rptMM(aLine[3]) + ";line-height:" + rptMM(aLine[3]) + "'>"
+				for aSeg in aLine[1] {
+					aInfo = aSeg[4]
+					cSpan = "font-family:'" + aInfo[1] + "',sans-serif;font-size:" + aInfo[2] + "pt;color:" + aSeg[3] + ";"
+					if aInfo[3] { cSpan += "font-weight:bold;" else cSpan += "font-weight:normal;" }
+					if aInfo[4] { cSpan += "font-style:italic;" else cSpan += "font-style:normal;" }
+					if aInfo[5] { cSpan += "text-decoration:underline;" else cSpan += "text-decoration:none;" }
+					cText += "<span style=" + '"' + cSpan + '"' + ">" + rptHtmlEscape(aSeg[1]) + "</span>"
+				}
+				cText += "</div>"
+			}
+		else
+			for i = 1 to len(aLines) {
+				if i > 1 { cText += "<br>" }
+				cText += rptHtmlEscape(aLines[i])
+			}
 		}
 		emit('<div style="' + cStyle + '"><div>' + cText + "</div></div>")
 

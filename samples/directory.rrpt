@@ -13,7 +13,8 @@
 		"ml": 0,
 		"mt": 0,
 		"mr": 0,
-		"mb": 0
+		"mb": 0,
+		"startpage": 1
 	},
 	"datasets": [
 		{
@@ -38,6 +39,8 @@
 			"height": 62,
 			"visible": "",
 			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
 			"source": "",
 			"filter": "",
 			"elements": [
@@ -163,6 +166,8 @@
 			"height": 4,
 			"visible": "",
 			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
 			"source": "",
 			"filter": "",
 			"elements": []
@@ -173,6 +178,8 @@
 			"height": 33,
 			"visible": "",
 			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
 			"source": "",
 			"filter": "",
 			"elements": [
@@ -400,6 +407,8 @@
 			"height": 12,
 			"visible": "",
 			"newpage": 0,
+			"breakafter": 0,
+			"breakwhen": "",
 			"source": "",
 			"filter": "",
 			"elements": [

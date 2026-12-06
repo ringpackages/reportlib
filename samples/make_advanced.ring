@@ -123,7 +123,7 @@ func makeInvoice
 		[:bold,1],[:color,"#ffffff"],[:fontsize,15]])
 	# notes
 	txt(oTpl, nFoot, 15, 6, 90, 6, "NOTES", [[:fontsize,8],[:bold,1],[:color,"#7b8da0"]])
-	txt(oTpl, nFoot, 15, 12, 90, 22, "Thank you for your business. Payment is due within 30 days. Bank transfer details are listed on the back of this page. Late payments may incur a 1.5% monthly fee.", [[:fontsize,9],[:color,"#52606d"],[:valign,"top"]])
+	txt(oTpl, nFoot, 15, 12, 90, 22, 'Thank you for your business. Payment is due <b>within 30 days</b>. Bank transfer details are listed on the <i>back of this page</i>. Late payments may incur a <font color="#c62828"><b>1.5% monthly fee</b></font>.', [[:fontsize,9],[:color,"#52606d"],[:valign,"top"],[:rich,1]])
 	oTpl.addElementTo(nFoot, C_EL_BARCODE, [[:x,15],[:y,36],[:w,28],[:h,28],[:kind,"qr"],[:qrlevel,"M"],[:showtext,0],
 		[:data,"https://pay.example.com/invoice/{@invoiceno}"],[:color,"#1d2b36"],[:quiet,1]])
 	txt(oTpl, nFoot, 15, 64, 30, 4, "Scan to pay online", [[:fontsize,6.5],[:color,"#7b8da0"],[:align,"center"]])

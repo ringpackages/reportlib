@@ -123,9 +123,14 @@ class ReportGenerator
 		for aItem in aEval[2] {
 			if aItem[C_I_TYPE] != C_IT_TEXT { loop }
 			cText = ""
-			for cLine in aItem[C_I_DATA] {
+			lRich = aElDefs[aItem[C_I_EL]][:rich]
+			for xLine in aItem[C_I_DATA] {
 				if cText != "" { cText += " " }
-				cText += cLine
+				if lRich {
+					for aSeg in xLine[1] { cText += aSeg[1] }
+				else
+					cText += xLine
+				}
 			}
 			aTexts + cText
 		}
@@ -1129,6 +1134,24 @@ class ReportGenerator
 		}
 		return cOut
 
+	func evalRichParts aParts, cFormat
+		# Like evalParts for rich text : the values of the expressions are escaped, the literal text is markup
+		nParts = len(aParts)
+		if nParts = 1 and aParts[1][1] = 1 {
+			value = rptEval(aParts[1][2], oCtx)
+			if cFormat != "" { return rptRichEscape(rptFormat(value, cFormat)) }
+			return rptRichEscape(rptStr(value))
+		}
+		cOut = ""
+		for aPart in aParts {
+			if aPart[1] = 0 {
+				cOut += aPart[2]
+			else
+				cOut += rptRichEscape(rptStr(rptEval(aPart[2], oCtx)))
+			}
+		}
+		return cOut
+
 	func evalElement nEl
 		# Returns the display item or [] when the element is not visible
 		cType = aElDefs[nEl][:type]
@@ -1151,6 +1174,8 @@ class ReportGenerator
 			case C_EL_TEXT
 				if lDesignMode {
 					cText = aElDefs[nEl][:text]
+				elseif aElDefs[nEl][:rich]
+					cText = evalRichParts(aElDefs[nEl][:parts], aElDefs[nEl][:format])
 				else
 					cText = evalParts(aElDefs[nEl][:parts], aElDefs[nEl][:format])
 					if aElDefs[nEl][:hidedup] {
@@ -1163,9 +1188,16 @@ class ReportGenerator
 				nInner = nFrame - 2 * nPad
 				if substr(aElDefs[nEl][:border], "L") > 0 { nInner -= aElDefs[nEl][:bwu] }
 				if substr(aElDefs[nEl][:border], "R") > 0 { nInner -= aElDefs[nEl][:bwu] }
-				aLines = oFonts.wrap(aElDefs[nEl][:font], cText, rptMax(nInner, 1), aElDefs[nEl][:wrap])
+				if aElDefs[nEl][:rich] {
+					aLines = rptRichLayout(oFonts, cText, aElDefs[nEl], rptMax(nInner, 1))
+					nTextH = 0
+					for aRichLine in aLines { nTextH += aRichLine[3] }
+				else
+					aLines = oFonts.wrap(aElDefs[nEl][:font], cText, rptMax(nInner, 1), aElDefs[nEl][:wrap])
+					nTextH = len(aLines) * oFonts.lineHeight(aElDefs[nEl][:font])
+				}
 				if aElDefs[nEl][:grow] and aElDefs[nEl][:rotdeg] = 0 and not lDesignMode {
-					nNeed = len(aLines) * oFonts.lineHeight(aElDefs[nEl][:font]) + 2 * nPad
+					nNeed = nTextH + 2 * nPad
 					if nNeed > nH { nH = nNeed }
 				}
 				return [ C_IT_TEXT, nX, nYpos, nW, nH, nEl, aLines ]

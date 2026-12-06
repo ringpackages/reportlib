@@ -91,8 +91,29 @@ class DesignerDialogs from DesignerActions
 			addWidget(this.oDlgCombo)
 			addWidget(oInsert)
 		}
+		# Rich text : buttons that wrap the selection in tags
+		oRichBar = new qHBoxLayout()
+		lRich = false
+		if len(aSel) = 1 {
+			if oTpl.elementType(aSel[1]) = C_EL_TEXT and rptNum(oTpl.elementProp(aSel[1], "rich")) != 0 { lRich = true }
+		}
+		if lRich {
+			for aBtn in [ [ "B", "richBold" ], [ "I", "richItalic" ], [ "U", "richUnderline" ], [ "Color...", "richColor" ],
+				      [ "Size...", "richSize" ], [ "Line break", "richBreak" ] ] {
+				oRichBar.addWidget(new qPushButton(NULL) {
+					setText(aBtn[1])
+					setClickEvent(this.Method(aBtn[2]))
+				})
+			}
+			oRichBar.addStretch(1)
+			oHelp.setTextFormat(0)
+			oHelp.setText("Rich text : select a part of the text and use the buttons, or type tags : <b>bold</b> <i>italic</i> <u>underline</u> " +
+				'<font color="#c62828" size="14">colored</font> <br>. Write &lt; for a literal <. ' +
+				"Fields : {field}, {@parameter}, {#page}")
+		}
 		oLayout = new qVBoxLayout() {
 			addLayout(oTop)
+			addLayout(oRichBar)
 			addWidget(this.oDlgEdit)
 			addWidget(oHelp)
 			addLayout(this.okCancelButtons())
@@ -100,6 +121,33 @@ class DesignerDialogs from DesignerActions
 		oDlg.setLayout(oLayout)
 		lOK = ( oDlg.exec() = 1 )
 		return [ lOK, oDlgEdit.toPlainText() ]
+
+	func richWrap cOpen, cClose
+		cSelected = oDlgEdit.textCursor().selectedText()
+		oDlgEdit.insertPlainText(cOpen + cSelected + cClose)
+		oDlgEdit.setFocus(0)
+
+	func richBold
+		richWrap("<b>", "</b>")
+
+	func richItalic
+		richWrap("<i>", "</i>")
+
+	func richUnderline
+		richWrap("<u>", "</u>")
+
+	func richBreak
+		oDlgEdit.insertPlainText("<br>")
+		oDlgEdit.setFocus(0)
+
+	func richColor
+		cColor = rptPickColor("#c62828")
+		richWrap('<font color="' + cColor + '">', "</font>")
+
+	func richSize
+		cSize = InputBox("Font size", "Size in points:")
+		if isnull(cSize) or trim(cSize) = "" { return }
+		richWrap('<font size="' + trim(cSize) + '">', "</font>")
 
 	func memoInsert
 		oDlgEdit.insertPlainText(oDlgCombo.currentText())

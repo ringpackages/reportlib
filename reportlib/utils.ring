@@ -254,7 +254,25 @@ func rptWriteText cFile, cText
 	write(cFile, cText)
 
 func rptListToJson aList
-	return list2json(aList)
+	# list2json does not escape the strings : do it here (quotes, backslashes, new lines)
+	return list2json(rptJsonSafe(aList))
+
+func rptJsonSafe xValue
+	if isstring(xValue) {
+		cBack = char(92)
+		xValue = substr(xValue, cBack, cBack + cBack)
+		xValue = substr(xValue, '"', cBack + '"')
+		xValue = substr(xValue, char(13), "")
+		xValue = substr(xValue, char(10), cBack + "n")
+		xValue = substr(xValue, char(9), cBack + "t")
+		return xValue
+	}
+	if islist(xValue) {
+		aOut = []
+		for xItem in xValue { aOut + rptJsonSafe(xItem) }
+		return aOut
+	}
+	return xValue
 
 func rptJsonToList cJson
 	return json2list(cJson)

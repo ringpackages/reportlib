@@ -249,7 +249,9 @@ class ReportRenderer from ReportCrosstabPainter
 		fillElem(oPainter, x, y, w, h, aDefs[nEl])
 		aLines = aItem[C_I_DATA]
 		nFont = aDefs[nEl][:font]
-		if len(aLines) > 0 and not ( len(aLines) = 1 and aLines[1] = "" ) {
+		if aDefs[nEl][:rich] {
+			drawRichBody(oPainter, aItem, x, y, w, h)
+		elseif len(aLines) > 0 and not ( len(aLines) = 1 and aLines[1] = "" )
 			nPad = aDefs[nEl][:padu]
 			nLeft = x + nPad
 			nRight = x + w - nPad
@@ -291,6 +293,49 @@ class ReportRenderer from ReportCrosstabPainter
 		drawBorders(oPainter, x, y, w, h, aDefs[nEl][:border], aDefs[nEl][:bordercolor], aDefs[nEl][:bwu])
 		if nRot != 0 { oPainter.restore() }
 		if lFade { oPainter.restore() }
+
+	func drawRichBody oPainter, aItem, x, y, w, h
+		# Rich text : every line holds segments with their own font and color
+		nEl = aItem[C_I_EL]
+		aDef = aDefs[nEl]
+		aLines = aItem[C_I_DATA]
+		if len(aLines) = 0 { return }
+		nPad = aDef[:padu]
+		nLeft = x + nPad
+		nRight = x + w - nPad
+		nTop = y + nPad
+		nBottom = y + h - nPad
+		cBorder = aDef[:border]
+		nBW = aDef[:bwu]
+		if substr(cBorder, "L") > 0 { nLeft += nBW }
+		if substr(cBorder, "R") > 0 { nRight -= nBW }
+		if substr(cBorder, "T") > 0 { nTop += nBW }
+		if substr(cBorder, "B") > 0 { nBottom -= nBW }
+		nTextH = 0
+		for aLine in aLines { nTextH += aLine[3] }
+		switch aDef[:valign] {
+			case "middle"	nTextY = nTop + floor( (nBottom - nTop - nTextH) / 2 )
+			case "bottom"	nTextY = nBottom - nTextH
+			else		nTextY = nTop
+		}
+		oPainter.save()
+		oPainter.setClipRect(x, y, w, h, 1)
+		for aLine in aLines {
+			switch aDef[:align] {
+				case "center"	nTextX = nLeft + floor( (nRight - nLeft - aLine[2]) / 2 )
+				case "right"	nTextX = nRight - aLine[2]
+				else		nTextX = nLeft
+			}
+			nBase = nTextY + aLine[4]
+			for aSeg in aLine[1] {
+				oPainter.setFont(oFonts.qfont(aSeg[2]))
+				oPainter.setPen(pen(aSeg[3], 1, 1))
+				oPainter.drawText(nTextX, nBase, aSeg[1])
+				nTextX += oFonts.textWidth(aSeg[2], aSeg[1])
+			}
+			nTextY += aLine[3]
+		}
+		oPainter.restore()
 
 	func drawLine oPainter, aItem
 		nEl = aItem[C_I_EL]

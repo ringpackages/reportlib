@@ -115,6 +115,20 @@ Each element can have `rules`: the first rule whose condition is true formats th
 * file format : `"rules": [ { "when": "salary < 3000", "set": "color=#b71c1c; fill=#ffebee" } ]`
 * the employees sample highlights high and low salaries; tests : `tests/test_rules.ring`
 
+## Rich text
+
+Turn on **Rich text** on a text element to mix fonts inside one element. The text is a small HTML subset :
+
+| Markup | Effect |
+|---|---|
+| `<b>..</b>`, `<i>..</i>`, `<u>..</u>` | bold, italic, underline |
+| `<font color="#c62828" size="14" face="Georgia">..</font>` | color, size (points), font name |
+| `<big>..</big>`, `<small>..</small>` | 2 points bigger / smaller |
+| `<br>` | new line |
+| `&lt;` `&gt;` `&amp;` | a literal `<` `>` `&` |
+
+Fields and expressions work as usual (`Name: <b>{name}</b> - <font color="#c62828">{qty}</font>`) and their values are escaped, so a name like `Ann <Admin>` prints as is. Word wrap, alignment, vertical alignment, padding, borders, fill, rotation and `grow` apply to the whole element, and the line height follows the biggest font of each line. In the designer, **Edit content** (double click) shows buttons that wrap the selected text in tags. HTML export keeps the formatting as spans, CSV export gives the plain text. The invoice sample uses it in the notes. Tests : `tests/test_richtext.ring`.
+
 ## Charts
 
 A **Chart** element draws `bar`, `hbar`, `line`, `area`, `pie` or `donut` charts from any data set (or a nested list):
@@ -233,6 +247,7 @@ reportlib/   engine (template, expression, generator, renderer, preview, Report 
 designer/    designer UI layers
 samples/     templates + sample apps (employees: 2D list + groups, orders: hash lists + master/detail)
 tests/       test_engine.ring, test_designer.ring, test_preview.ring, try_rotate.ring (simulated rotate-handle drag + screenshot); run from tests/
+             test_mouse.ring (canvas mouse + keyboard interaction through the real handlers)
 ```
 
 Run scripts from their own folder. Regenerate the sample templates with `ring make_templates.ring` in `samples/`.
