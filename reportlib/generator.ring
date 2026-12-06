@@ -76,6 +76,7 @@ class ReportGenerator
 	nSection    = 1		# page numbering section (restarts at groups)
 	nSecFirst   = 1		# physical page where the section starts
 	lNewSection = false
+	lBreakNext  = false		# a band asked for a page break after itself
 	aSecLen     = []		# pages per section (previous pass)
 	aSecCount   = []		# pages per section (current pass)
 	nFooterH    = 0
@@ -187,10 +188,15 @@ class ReportGenerator
 		for aEl in aBand[:elements] {
 			aEls + compileElement(aEl, nScope, nScopeLevel)
 		}
+		cBreak = trim(rptGet(aBand, "breakwhen", ""))
+		aBreak = []
+		if cBreak != "" and not lDesignMode { aBreak = oParser.parse(cBreak, nScope, nScopeLevel) }
 		return [
 			[ :type, cType ], [ :level, nLevel ],
 			[ :h, rptU(aBand[:height]) ],
 			[ :newpage, rptGet(aBand, "newpage", 0) ],
+			[ :breakafter, rptGet(aBand, "breakafter", 0) ],
+			[ :breakwhen, aBreak ],
 			[ :visible, aVisible ], [ :source, cSource ], [ :sourceast, aSource ],
 			[ :filter, aFilter ], [ :els, aEls ]
 		]
@@ -555,6 +561,7 @@ class ReportGenerator
 		nSection = 1
 		nSecFirst = 1
 		lNewSection = false
+		lBreakNext = false
 		aSecCount = []
 		beginPage(true)
 		nRecords = len(aOrder)
@@ -579,6 +586,7 @@ class ReportGenerator
 				for g = nGroups to nChange step -1 { printGroupBand(C_BAND_GROUPFOOTER, g, false) }
 				oCtx.setRow(nRow)
 			}
+			if nChange > 0 { keepGroupTogether(k, nChange, aKeys) }
 			if nChange > 0 {
 				for g = nChange to nGroups {
 					oAggs.reset(C_SCOPE_GROUP, g)
@@ -615,6 +623,7 @@ class ReportGenerator
 
 	func beginPage lFirst
 		nPageNo++
+		lBreakNext = false
 		if lNewSection {
 			nSection++
 			nSecFirst = nPageNo
@@ -633,7 +642,16 @@ class ReportGenerator
 		nY = 0
 		nBottom = nContentH - nFooterH
 		oAggs.reset(C_SCOPE_PAGE, 0)
-		if lFirst { printSimpleBand(C_BAND_REPORTHEADER) }
+		if lFirst {
+			printSimpleBand(C_BAND_REPORTHEADER)
+			nRH = findBandIndex(C_BAND_REPORTHEADER, 0)
+			if nRH > 0 and nY > 0 and aBands[nRH][:breakafter] {
+				# Cover page : the report header alone, the report continues on the next page
+				finishPage()
+				beginPage(false)
+				return
+			}
+		}
 		printSimpleBand(C_BAND_PAGEHEADER)
 		printSimpleBand(C_BAND_COLUMNHEADER)
 		nBodyStart = nY
@@ -658,6 +676,43 @@ class ReportGenerator
 		if nY + nHeight <= nBottom or nY <= nBodyStart { return false }
 		pageBreak()
 		return true
+
+	func keepGroupTogether k, nChange, aKeys
+		# A group with the option "keep together" moves to a new page when it does not fit
+		# in the rest of the page but would fit on a page of its own (height is an estimate :
+		# header + footer + detail rows, growing texts are not measured)
+		nDetail = findBandIndex(C_BAND_DETAIL, 0)
+		nRowH = 0
+		if nDetail > 0 { nRowH = aBands[nDetail][:h] }
+		for g = nChange to nGroups {
+			if not rptGet(aTpl[:groups][g], "keep", 0) { loop }
+			nRows = 1
+			for j = k + 1 to len(aOrder) {
+				oCtx.setRow(aOrder[j])
+				lSame = true
+				for h = 1 to g {
+					if rptCompare(rptEval(aGroupAST[h], oCtx), aKeys[h]) != 0 { lSame = false exit }
+				}
+				if not lSame { exit }
+				nRows++
+			}
+			oCtx.setRow(aOrder[k])
+			nNeed = nRows * nRowH
+			for cBandType in [ C_BAND_GROUPHEADER, C_BAND_GROUPFOOTER ] {
+				nIdx = findBandIndex(cBandType, g)
+				if nIdx > 0 { nNeed += aBands[nIdx][:h] }
+			}
+			if nNeed <= nBottom - nBodyStart and nY + nNeed > nBottom and nY > nBodyStart {
+				pageBreak()
+				return
+			}
+		}
+
+	func wantBreak aB
+		# Page break before a band : its own flag, its expression, or a break asked by the previous band
+		if lBreakNext or aB[:newpage] { return true }
+		if len(aB[:breakwhen]) > 0 and rptBool(rptEval(aB[:breakwhen], oCtx)) { return true }
+		return false
 
 	func placeBand aEval, nTop
 		for aItem in aEval[2] {
@@ -704,17 +759,25 @@ class ReportGenerator
 		if aEval[1] = 0 { return }
 		nNeed = aEval[1]
 		if cType = C_BAND_GROUPHEADER {
-			# Keep the group header together with its first detail
+			# Keep the group header together with its first detail rows
 			nDetail = findBandIndex(C_BAND_DETAIL, 0)
-			if nDetail > 0 { nNeed += aBands[nDetail][:h] }
+			nMin = 1
+			if nLevel <= len(aTpl[:groups]) { nMin = rptMax(1, floor(rptNum(rptGet(aTpl[:groups][nLevel], "minrows", 1)))) }
+			if nDetail > 0 { nNeed += aBands[nDetail][:h] * nMin }
 		}
-		if ensureSpace(nNeed) {
+		if wantBreak(aB) and nY > nBodyStart {
+			pageBreak()
+			oCtx.lGrand = ( cType = C_BAND_GROUPHEADER )
+			aEval = evalBand(aB)
+			oCtx.lGrand = false
+		elseif ensureSpace(nNeed)
 			oCtx.lGrand = ( cType = C_BAND_GROUPHEADER )
 			aEval = evalBand(aB)
 			oCtx.lGrand = false
 		}
 		placeBand(aEval, nY)
 		nY += aEval[1]
+		if aB[:breakafter] { lBreakNext = true }
 
 	func printDetail
 		nIdx = findBandIndex(C_BAND_DETAIL, 0)
@@ -727,7 +790,7 @@ class ReportGenerator
 	func printBodyBand aB
 		aEval = evalBand(aB)
 		if aEval[1] = 0 { return }
-		if aB[:newpage] and nY > nBodyStart {
+		if wantBreak(aB) and nY > nBodyStart {
 			pageBreak()
 			aEval = evalBand(aB)
 		elseif ensureSpace(aEval[1])
@@ -735,6 +798,7 @@ class ReportGenerator
 		}
 		placeBand(aEval, nY)
 		nY += aEval[1]
+		if aB[:breakafter] { lBreakNext = true }
 
 	func printChildBand aB
 		nDS = oCtx.dataSetIndex(aB[:source])
@@ -764,7 +828,7 @@ class ReportGenerator
 		aB = aBands[nIdx]
 		aEval = evalBand(aB)
 		if aEval[1] = 0 { return }
-		if aB[:newpage] and nY > nBodyStart {
+		if wantBreak(aB) and nY > nBodyStart {
 			pageBreak()
 			aEval = evalBand(aB)
 		elseif ensureSpace(aEval[1])

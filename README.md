@@ -77,6 +77,23 @@ Select one element: a round **rotate handle** with a stem appears above it (it f
 * a rotated element shows a grey outline of its turned box next to the normal selection box
 * you can also type the angle in the `rotate` property
 
+### Page break controls
+
+Band properties (Properties panel) :
+
+* **Page break before** : the band starts a new page (detail bands : every row)
+* **Page break before when** : an expression, the band starts a new page when it is true, for example `#row > 1 and (#row - 1) % 25 = 0` for 25 rows per page
+* **Page break after** : the next band starts a new page. On a **Report Header** this makes a cover page (set *First page number* to 0 if the cover should not be counted). On a group footer it gives one group per page without leaving an empty last page.
+
+Group options (Report > Groups > Edit) :
+
+* **Start every group on a new page**
+* **Keep the group on one page** : when the group does not fit in the rest of the page but would fit on a page of its own, it moves to the next page. The height is an estimate (header + footer + detail rows, growing texts are not measured)
+* **Minimum detail rows kept with the group header** (widow control, default 1)
+* **Restart page numbers** (see Page numbering)
+
+Tests : `tests/test_pagebreak.ring`.
+
 ### Conditional formatting
 
 Each element can have `rules`: the first rule whose condition is true formats the element. In the designer select an element and use **Report > Conditional Formatting...** (or right click > Conditional formatting...).

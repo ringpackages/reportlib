@@ -319,7 +319,7 @@ class ReportTemplate
 		return len(aData[:groups])
 
 	func addGroup cName, cExpr
-		aData[:groups] + [ [ :name, cName ], [ :expr, cExpr ], [ :newpage, 0 ], [ :restart, 0 ] ]
+		aData[:groups] + [ [ :name, cName ], [ :expr, cExpr ], [ :newpage, 0 ], [ :restart, 0 ], [ :keep, 0 ], [ :minrows, 1 ] ]
 		nLevel = len(aData[:groups])
 		addBand(C_BAND_GROUPHEADER, nLevel, 8)
 		addBand(C_BAND_GROUPFOOTER, nLevel, 8)
@@ -387,7 +387,7 @@ class ReportTemplate
 		# Returns the band index
 		aBand = [
 			[ :type, cType ], [ :level, nLevel ], [ :height, nHeight ],
-			[ :visible, "" ], [ :newpage, 0 ], [ :source, "" ], [ :filter, "" ],
+			[ :visible, "" ], [ :newpage, 0 ], [ :breakafter, 0 ], [ :breakwhen, "" ], [ :source, "" ], [ :filter, "" ],
 			[ :elements, [] ]
 		]
 		aData[:bands] + aBand

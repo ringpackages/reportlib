@@ -174,6 +174,7 @@ class DesignerDialogs from DesignerActions
 			cText = "" + i + " : " + aGroup[:expr]
 			if aGroup[:newpage] { cText += "   (new page)" }
 			if rptGet(aGroup, "restart", 0) { cText += "   (restart page numbers)" }
+			if rptGet(aGroup, "keep", 0) { cText += "   (keep together)" }
 			oDlgList.addItem(cText)
 		}
 
@@ -187,17 +188,58 @@ class DesignerDialogs from DesignerActions
 	func groupEdit
 		nRow = oDlgList.currentRow() + 1
 		if nRow < 1 { return }
-		cOld = oTpl.aData[:groups][nRow][:expr]
-		cExpr = InputBox("Edit group", "Group expression (current : " + cOld + "):")
-		if isnull(cExpr) or trim(cExpr) = "" { return }
+		aGroup = oTpl.aData[:groups][nRow]
+		oGroupDlg = oDlg
+		oEdit = new qDialog(NULL) {
+			setWindowTitle("Group " + nRow)
+			resize(460, 280)
+		}
+		oDlg = oEdit
+		oExpr = new qLineEdit(NULL) { setText(aGroup[:expr]) }
+		oNewPage = new qCheckBox(NULL) {
+			setText("Start every group on a new page")
+			setChecked(rptGet(aGroup, "newpage", 0) != 0)
+		}
+		oRestart = new qCheckBox(NULL) {
+			setText("Restart page numbers at every group (#page, #pages count inside the group)")
+			setChecked(rptGet(aGroup, "restart", 0) != 0)
+		}
+		oKeep = new qCheckBox(NULL) {
+			setText("Keep the group on one page when it fits on a page (moves to the next page otherwise)")
+			setChecked(rptGet(aGroup, "keep", 0) != 0)
+		}
+		oMinRows = new qLineEdit(NULL) { setText("" + rptGet(aGroup, "minrows", 1)) }
+		oLayout = new qVBoxLayout() {
+			addWidget(new qLabel(NULL) { setText("Group expression :") })
+			addWidget(this.oExpr)
+			addWidget(this.oNewPage)
+			addWidget(this.oRestart)
+			addWidget(this.oKeep)
+			addWidget(new qLabel(NULL) { setText("Minimum detail rows kept with the group header (widow control) :") })
+			addWidget(this.oMinRows)
+			addStretch(1)
+			addLayout(this.okCancelButtons())
+		}
+		oEdit.setLayout(oLayout)
+		lOK = ( oEdit.exec() = 1 )
+		oDlg = oGroupDlg
+		if not lOK { return }
+		cExpr = trim(oExpr.text())
+		if cExpr = "" { return }
 		pushUndo()
-		oTpl.aData[:groups][nRow][:expr] = trim(cExpr)
-		lNewPage = ( confirmMsg("Group " + nRow, "Start every group on a new page ?") = 1 )
-		if lNewPage { oTpl.aData[:groups][nRow][:newpage] = 1 else oTpl.aData[:groups][nRow][:newpage] = 0 }
-		lRestart = ( confirmMsg("Group " + nRow, "Restart page numbering at every group (#page, #pages count inside the group) ?") = 1 )
-		if lRestart { oTpl.aData[:groups][nRow][:restart] = 1 else oTpl.aData[:groups][nRow][:restart] = 0 }
+		oTpl.aData[:groups][nRow][:expr] = cExpr
+		oTpl.aData[:groups][nRow][:newpage] = groupFlag(oNewPage.isChecked())
+		oTpl.aData[:groups][nRow][:restart] = groupFlag(oRestart.isChecked())
+		oTpl.aData[:groups][nRow][:keep] = groupFlag(oKeep.isChecked())
+		nMin = floor(0 + trim(oMinRows.text()))
+		if nMin < 1 { nMin = 1 }
+		oTpl.aData[:groups][nRow][:minrows] = nMin
 		oTpl.lModified = true
 		fillGroupsList()
+
+	func groupFlag lValue
+		if lValue { return 1 }
+		return 0
 
 	func groupRemove
 		nRow = oDlgList.currentRow() + 1

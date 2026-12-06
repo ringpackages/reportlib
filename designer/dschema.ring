@@ -131,7 +131,9 @@ func rptBandSchema cBandType
 	aRows + [ "", "Band", "sec", "" ]
 	aRows + [ "height", "Height (mm)", "num", "" ]
 	aRows + [ "visible", "Print when", "expr", "" ]
-	aRows + [ "newpage", "Start on a new page", "bool", "" ]
+	aRows + [ "newpage", "Page break before", "bool", "" ]
+	aRows + [ "breakwhen", "Page break before when", "expr", "" ]
+	aRows + [ "breakafter", "Page break after", "bool", "" ]
 	if cBandType = C_BAND_DETAIL {
 		aRows + [ "", "Master / Detail", "sec", "" ]
 		aRows + [ "source", "Child data set / list", "expr", "" ]
