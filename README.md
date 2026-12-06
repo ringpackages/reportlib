@@ -1,6 +1,6 @@
-# Ring Report Designer
+# ReportLib
 
-A visual report designer and report engine for the [Ring](https://ring-lang.github.io) language, built with RingQt.
+ReportLib is a report engine and a visual report designer for the [Ring](https://ring-lang.github.io) language, built with RingQt.
 
 * **Designer** - band based visual editor (`tools/reportdesigner/reportdesigner.ring`), optional: it draws the report and saves it as a `.rrpt` file
 * **Engine** - `libraries/reportlib/`, a library any Ring app can use to preview, print or export reports
@@ -21,7 +21,7 @@ The package is one zip file (`package/reportlib.zip`) that `setup.ring` extracts
 | `libraries/reportlib/` | the report engine |
 | `bin/load/reportlib.ring` | the loader: any program uses the engine with `load "reportlib.ring"` |
 | `samples/UsingReportLib/` | the samples (run them from that folder) |
-| `tools/reportdesigner/` | the designer, its tests and the documentation (`docs/html/index.html`) |
+| `tools/reportdesigner/` | the designer, its tests and the documentation (`tools/reportdesigner/docs/html/index.html` after the install, `docs/html/index.html` in the project) |
 
 ```ring
 load "reportlib.ring"

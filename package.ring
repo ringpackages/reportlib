@@ -1,5 +1,5 @@
 aPackageInfo = [
-	:name = "Ring Report Designer",
+	:name = "ReportLib",
 	:description = "A visual report designer and a report engine for Ring (RingQt): groups, cross-tabs, charts, barcodes, Arabic and right-to-left reports, preview, print, PDF/HTML/CSV export",
 	:folder = "reportlib",
 	:developer = "",

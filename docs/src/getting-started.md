@@ -3,6 +3,25 @@ title: Getting started
 lead: Run the designer, run a sample, and use a report from your own program.
 ---
 
+## Install
+
+With RingPM:
+
+```
+ringpm install reportlib
+```
+
+The package is one zip file that `setup.ring` extracts into the Ring folder:
+
+| Folder | What is in it |
+|---|---|
+| `libraries/reportlib/` | the report engine |
+| `bin/load/reportlib.ring` | the loader: a program uses the engine with `load "reportlib.ring"` |
+| `samples/UsingReportLib/` | the samples (run them from that folder) |
+| `tools/reportdesigner/` | the designer, its tests and this documentation (`docs/html/index.html`) |
+
+The project folder has the same layout, so copying its folders into the Ring folder is an installation too. After a change in the project, rebuild the zip with `ring tools/makepackage.ring`.
+
 ## Run the designer
 
 Run the scripts from their own folder: the designer finds its files relative to it.

@@ -5,7 +5,7 @@ lead: A report engine for Ring, with an optional visual designer. A report is a 
 
 ## Introduction
 
-Welcome to the **Report Designer and Report Library for the Ring programming language**.
+Welcome to **ReportLib**, a report engine and a visual report designer for the Ring programming language.
 
 If your Ring program has data (a list of customers, orders, products, scores) and you need to show it as a good-looking document, this is what you use. You describe the report once: a title banner, column captions, one line for each record, totals, page numbers. Then the library fills it with your data and gives you a preview window, a printout, a PDF, PNG pages, an HTML page or a CSV file. Reports can group the records, count and sum them, color a value by a rule, and carry charts, pivot tables, barcodes, QR codes and images. Everything is plain Ring: the data is Ring lists and the report itself is a Ring list too.
 
