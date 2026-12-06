@@ -27,7 +27,7 @@ aPackageInfo = [
 		"uninstall.ring"
 	],
 	:ringfolderfiles = 	[
-		"extensions/reportlib.zip"
+		"package/reportlib.zip"
 	],
 	:windowsfiles = 	[
 

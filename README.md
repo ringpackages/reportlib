@@ -14,7 +14,7 @@ ringpm install reportlib
 ringpm run reportlib            # starts the designer
 ```
 
-The package is one zip file (`extensions/reportlib.zip`) that `setup.ring` extracts into the Ring folder, like the other packages:
+The package is one zip file (`package/reportlib.zip`) that `setup.ring` extracts into the Ring folder, like the other packages:
 
 | Folder | What is in it |
 |---|---|
@@ -298,7 +298,7 @@ bin/load/reportlib.ring         the loader: load "reportlib.ring"
 tools/reportdesigner/           reportdesigner.ring + designer/ (UI layers) + tests/
 samples/UsingReportLib/         templates + sample apps (employees: 2D list + groups, orders: hash lists + master/detail)
 docs/                           the documentation (ringdoc)
-tools/makepackage.ring          builds extensions/reportlib.zip
+tools/makepackage.ring          builds package/reportlib.zip
 
 tests (in tools/reportdesigner/tests/, run from that folder): test_engine.ring, test_designer.ring, test_preview.ring,
 try_rotate.ring (simulated rotate-handle drag + screenshot), test_mouse.ring (canvas mouse + keyboard interaction through the real handlers)

@@ -1,4 +1,4 @@
-# Builds extensions/reportlib.zip : the files of the package with the paths they have inside the Ring folder.
+# Builds package/reportlib.zip : the files of the package with the paths they have inside the Ring folder.
 #
 # The project is laid out like the Ring folder (libraries/, samples/, tools/, bin/), so the zip keeps the paths of the repository :
 #	libraries/reportlib/		the report engine
@@ -6,7 +6,7 @@
 #	tools/reportdesigner/		the designer and its tests
 #	bin/load/reportlib.ring		the loader : load "reportlib.ring"
 # and the documentation (docs/) goes to tools/reportdesigner/docs/.
-# RingPM copies this one zip into ring/extensions (one file instead of hundreds) and setup.ring extracts it into the Ring folder.
+# RingPM copies this one zip into ring/package (one file instead of hundreds) and setup.ring extracts it into the Ring folder.
 # Run it again whenever the library, the designer, the samples or the documentation change :
 #     ring tools/makepackage.ring
 #
@@ -35,10 +35,10 @@ func main
 		? "No files : run this program inside the git repository of the project"
 		return
 	ok
-	if not direxists("extensions")
-		systemSilent("mkdir extensions")
+	if not direxists("package")
+		systemSilent("mkdir package")
 	ok
-	cTarget = "extensions/reportlib.zip"
+	cTarget = "package/reportlib.zip"
 	if fexists(cTarget)
 		remove(cTarget)
 	ok
