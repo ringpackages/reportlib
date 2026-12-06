@@ -38,7 +38,7 @@ aReport = [
 A report file is code, so it is checked before it is run, the way the Ring Form Designer checks its form files: `checkRingCode` of the `tokenslib` library reads the tokens of the text and refuses it when it has a keyword (`load`, `new`, `see`, `for` ...) or one of the operators `? ( ) { } .`. What is left is literals, names, lists, `=`, `+` and `,`: a file cannot call a function, load a library or open a window. A file that does not pass is not loaded and `rptLastError()` says so.
 
 ```ring
-oReport = new Report("")
+oReport = new Report
 if not oReport.loadFromString(cText) { ? oReport.lastError() }
 ```
 

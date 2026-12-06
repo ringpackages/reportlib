@@ -42,7 +42,7 @@ aProducts = [
 ]
 
 new qApp {
-	oReport = new Report("")
+	oReport = new Report
 	oReport.setTemplate(aReport)
 	oReport.setData("products", aProducts, [ "name", "category", "price" ])
 	if len(sysargv) >= 3 and sysargv[3] = "--pdf" {

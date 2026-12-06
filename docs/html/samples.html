@@ -194,7 +194,7 @@ aProducts = [
 ]
 
 <span class="k">new</span> <span class="t">qApp</span> {
-	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">""</span>)
+	oReport = <span class="k">new</span> <span class="t">Report</span>
 	oReport.<span class="f">setTemplate</span>(aReport)
 	oReport.<span class="f">setData</span>(<span class="s">"products"</span>, aProducts, [ <span class="s">"name"</span>, <span class="s">"category"</span>, <span class="s">"price"</span> ])
 	<span class="k">if</span> len(sysargv) &gt;= <span class="n">3</span> <span class="k">and</span> sysargv[<span class="n">3</span>] = <span class="s">"--pdf"</span> {

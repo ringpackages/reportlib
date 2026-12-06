@@ -100,7 +100,7 @@ aStaff = [
 ]
 
 <span class="k">new</span> <span class="t">qApp</span> {
-	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">""</span>)
+	oReport = <span class="k">new</span> <span class="t">Report</span>
 	oReport.<span class="f">setTemplate</span>(oTpl.aData)
 	oReport.<span class="f">setData</span>(<span class="s">"staff"</span>, aStaff, [ <span class="s">"name"</span>, <span class="s">"city"</span>, <span class="s">"salary"</span> ])
 	? <span class="s">"pages : "</span> + oReport.<span class="f">generate</span>()
@@ -122,7 +122,7 @@ Hana,"6,100.00"
 
 Sami,"3,500.00"</code></pre></div>
 <p>Points to notice:</p>
-<ul><li>All the bands are added first, then looked up with <code>findBand</code>: bands are kept in order, so an index that you kept before adding another band can point to a different band.</li><li><code>addGroup</code> adds the group and its two bands.</li><li>A conditional rule is a list of <code>when</code> and <code>set</code> pairs.</li><li><code>Report("")</code> is created empty and gets the template with <code>setTemplate(oTpl.aData)</code>. You can save the template instead with <code>oTpl.saveFile("salaries.rrpt")</code> and load it with <code>new Report("salaries.rrpt")</code>.</li></ul>
+<ul><li>All the bands are added first, then looked up with <code>findBand</code>: bands are kept in order, so an index that you kept before adding another band can point to a different band.</li><li><code>addGroup</code> adds the group and its two bands.</li><li>A conditional rule is a list of <code>when</code> and <code>set</code> pairs.</li><li><code>new Report</code> is created empty and gets the template with <code>setTemplate(oTpl.aData)</code>. You can save the template instead with <code>oTpl.saveFile("salaries.rrpt")</code> and load it with <code>new Report("salaries.rrpt")</code>.</li></ul>
 <h2 id="next">Next<a class="anchor" href="#next">#</a></h2>
 <div class="tablewrap"><table><thead><tr><th>To add</th><th>Read</th></tr></thead><tbody><tr><td>a chart, a QR code, an image</td><td><a href="elements.html">Elements</a></td></tr><tr><td>a different number or date format</td><td><a href="expressions.html">Expressions</a></td></tr><tr><td>one group per page, a cover page</td><td><a href="layout.html">Bands, groups and pages</a></td></tr><tr><td>a PDF or an HTML file</td><td><a href="export.html">Preview, print and export</a></td></tr></tbody></table></div>
 <div class="pager"><a href="designer.html"><small>Previous</small>The designer</a><a class="next" href="data.html"><small>Next</small>Data</a></div>

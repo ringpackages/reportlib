@@ -44,7 +44,7 @@ aStaff = [
 ]
 
 new qApp {
-	oReport = new Report("")
+	oReport = new Report
 	oReport.setTemplate(oTpl.aData)
 	oReport.setData("staff", aStaff, [ "name", "city", "salary" ])
 	? "pages : " + oReport.generate()

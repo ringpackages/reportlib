@@ -51,13 +51,13 @@
 <span class="k">load</span> <span class="s">"reportdesigner/reportlib/reportlib.ring"</span>
 
 <span class="k">new</span> <span class="t">qApp</span> {
-	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"employees.rrpt"</span>)      <span class="c"># the template file; "" for an empty report</span>
+	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">"employees.rrpt"</span>)      <span class="c"># the template file; use "new Report" for an empty one</span>
 	oReport.<span class="f">setData</span>(<span class="s">"employees"</span>, aRows, [ <span class="s">"name"</span>, <span class="s">"city"</span>, <span class="s">"salary"</span> ])
 	oReport.<span class="f">setParam</span>(<span class="s">"company"</span>, <span class="s">"Ring Systems"</span>)
 	oReport.<span class="f">preview</span>()
 	exec()
 }</code></pre></div>
-<p><code>new Report("")</code> needs its parameter even when you load the template later.</p>
+<p><code>new Report</code> (no parentheses) makes an empty report, and <code>new Report("file.rrpt")</code> loads a file. Do not write <code>new Report()</code> with empty parentheses: Ring then calls <code>init</code> without its parameter, which is an error.</p>
 <h2 id="template">Template<a class="anchor" href="#template">#</a></h2>
 <div class="tablewrap"><table><thead><tr><th>Method</th><th>Does</th></tr></thead><tbody><tr><td><code>loadFile(cFile)</code></td><td>loads a <code>.rrpt</code> file; relative image and sub-report paths use its folder</td></tr><tr><td><code>loadFromString(cText)</code></td><td>loads the template from the text of a report file (a Ring list, or JSON of older versions)</td></tr><tr><td><code>setTemplate(aList)</code></td><td>loads the template from a Ring list (the structure of the <a href="template-format.html">.rrpt file</a>)</td></tr><tr><td><code>setBaseDir(cDir)</code></td><td>the folder for relative paths</td></tr><tr><td><code>title()</code></td><td>the title of the template</td></tr><tr><td><code>lastError()</code></td><td>the text of the last error (a template that did not load)</td></tr></tbody></table></div>
 <h2 id="a-template-without-a-file">A template without a file<a class="anchor" href="#a-template-without-a-file">#</a></h2>
@@ -106,7 +106,7 @@ aProducts = [
 ]
 
 <span class="k">new</span> <span class="t">qApp</span> {
-	oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">""</span>)
+	oReport = <span class="k">new</span> <span class="t">Report</span>
 	oReport.<span class="f">setTemplate</span>(aReport)
 	oReport.<span class="f">setData</span>(<span class="s">"products"</span>, aProducts, [ <span class="s">"name"</span>, <span class="s">"category"</span>, <span class="s">"price"</span> ])
 	<span class="k">if</span> len(sysargv) &gt;= <span class="n">3</span> <span class="k">and</span> sysargv[<span class="n">3</span>] = <span class="s">"--pdf"</span> {

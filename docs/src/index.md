@@ -29,7 +29,7 @@ aReport = [
 	]
 ]
 
-oReport = new Report("")
+oReport = new Report
 oReport.setTemplate(aReport)                       # no .rrpt file, no designer
 oReport.setData("products", [ [ "Mouse", 14 ], [ "Keyboard", 25 ] ], [ "name", "price" ])
 oReport.preview()

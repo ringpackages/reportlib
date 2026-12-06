@@ -33,7 +33,7 @@ Points to notice:
 * All the bands are added first, then looked up with `findBand`: bands are kept in order, so an index that you kept before adding another band can point to a different band.
 * `addGroup` adds the group and its two bands.
 * A conditional rule is a list of `when` and `set` pairs.
-* `Report("")` is created empty and gets the template with `setTemplate(oTpl.aData)`. You can save the template instead with `oTpl.saveFile("salaries.rrpt")` and load it with `new Report("salaries.rrpt")`.
+* `new Report` is created empty and gets the template with `setTemplate(oTpl.aData)`. You can save the template instead with `oTpl.saveFile("salaries.rrpt")` and load it with `new Report("salaries.rrpt")`.
 
 ## Next
 

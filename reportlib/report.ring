@@ -15,9 +15,8 @@
 */
 
 class Report
-
-	oTemplate  = NULL		# ReportTemplate
-	oFonts     = NULL
+	oTemplate  = new ReportTemplate()		# created with the object, so "new Report" works without a file
+	oFonts     = new ReportFonts
 	oGen       = NULL
 	oRenderer  = NULL
 	aDataSets  = []
@@ -30,8 +29,6 @@ class Report
 	aOptions   = [ [ "htmlembed", 1 ], [ "htmldpi", 150 ], [ "csvseparator", "," ], [ "csvmode", "detail" ], [ "csvbom", 0 ] ]
 
 	func init cFile
-		oTemplate = new ReportTemplate()
-		oFonts = new ReportFonts
 		if isstring(cFile) and cFile != "" { loadFile(cFile) }
 
 	# Template

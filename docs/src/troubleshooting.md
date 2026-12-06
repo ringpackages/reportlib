@@ -7,7 +7,7 @@ lead: The problems that come up most, and what to check.
 
 | Symptom | Cause and fix |
 |---|---|
-| `Error ... Wrong number of parameters` when creating a report | `new Report(cFile)` needs its parameter. Use `new Report("")` for an empty report |
+| `Error ... Wrong number of parameters` when creating a report | `new Report()` with empty parentheses calls `init` without its parameter. Write `new Report` for an empty report, or `new Report("file.rrpt")` |
 | the library cannot find a file or an image | run the script from its own folder (`cd samples`), or give `setBaseDir()` the folder of the templates and images |
 | a global variable is empty inside a function | Ring names are not case sensitive: `oR` and `or`, `cAll` and the keyword `call` are the same. Also, a global that you set after a function started in the file is not set: statements go first, then functions, then classes |
 | a global named like an attribute of a class is not found | inside `new qApp { ... }` the name is looked up in the object first. Rename the variable |

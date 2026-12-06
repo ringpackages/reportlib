@@ -53,7 +53,7 @@ ring test_engine.ring
 
 * Each file has its statements first, then its functions, then its classes. A global that is set after a function starts is ignored.
 * Ring names are case insensitive: `oR` and `or` are the same name. A global with the name of an attribute of a class is looked up in the object scope.
-* `new Report("")` needs its parameter; objects are copied on assignment, so pass `ref(obj)` to share one.
+* `new Report` without parentheses makes an empty report, but `new Report()` is an error (the parameter of `init` is missing); objects are copied on assignment, so pass `ref(obj)` to share one.
 
 ## The documentation
 

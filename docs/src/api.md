@@ -8,7 +8,7 @@ load "guilib.ring"
 load "reportdesigner/reportlib/reportlib.ring"
 
 new qApp {
-	oReport = new Report("employees.rrpt")      # the template file; "" for an empty report
+	oReport = new Report("employees.rrpt")      # the template file; use "new Report" for an empty one
 	oReport.setData("employees", aRows, [ "name", "city", "salary" ])
 	oReport.setParam("company", "Ring Systems")
 	oReport.preview()
@@ -16,7 +16,7 @@ new qApp {
 }
 ```
 
-`new Report("")` needs its parameter even when you load the template later.
+`new Report` (no parentheses) makes an empty report, and `new Report("file.rrpt")` loads a file. Do not write `new Report()` with empty parentheses: Ring then calls `init` without its parameter, which is an error.
 
 ## Template
 
