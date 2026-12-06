@@ -9,8 +9,15 @@ ReportLib is a report engine and a visual report designer for the [Ring](https:/
 
 ## Install with RingPM
 
+ReportLib is published in ringpackages, the package registry of RingPM, the Ring package manager. Install it from there with one command :
+
 ```
-ringpm install reportlib
+ringpm install reportlib from ringpackages
+```
+
+RingPM finds `reportlib` in ringpackages, downloads the package, and runs its `setup.ring`. Then :
+
+```
 ringpm run reportlib            # starts the designer
 ```
 
