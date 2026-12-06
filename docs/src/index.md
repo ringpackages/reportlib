@@ -22,6 +22,13 @@ The program opens the preview window:
 
 ![The preview window of the report that is defined in the code](img/shots/code-preview.png "docs/examples/code_report.ring")
 
+What the list contains:
+
+* a **report header** with a rounded gradient shape (`:fill`, `:fill2`, `:gradient`), the title in Georgia, and the total of the report in `{sum(qty * price)}`
+* a **column header** with captions on a dark fill
+* a **detail band** that prints once for each of the 10 records. Its `:rules` give the zebra rows (`#row % 2 = 0`) and mark a quantity under 20 in red
+* a **report footer** with a line and the totals, and a **page footer** with `Page {#page} of {#pages}`
+
 The complete example, with groups, totals and page numbers, is `samples/inline_report.ring` ([A template without a file](api.html#a-template-without-a-file)).
 
 The list is the same one that the designer saves, so the two ways mix. To keep a report that you wrote in code as a file that the designer can open:
