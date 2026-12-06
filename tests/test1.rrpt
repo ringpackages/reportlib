@@ -1,241 +1,243 @@
-{
-	"version": 1,
-	"title": "People Report",
-	"dataset": "people",
-	"filter": "",
-	"sort": "",
-	"sampledata": "",
-	"page": {
-		"size": "A4",
-		"orientation": "portrait",
-		"width": 210,
-		"height": 297,
-		"ml": 15,
-		"mt": 15,
-		"mr": 15,
-		"mb": 15,
-		"startpage": 1
-	},
-	"datasets": [],
-	"params": [],
-	"groups": [
-		{
-			"name": "g1",
-			"expr": "city",
-			"newpage": 0,
-			"restart": 0,
-			"keep": 0,
-			"minrows": 1,
-			"desc": 0,
-			"repeat": 0,
-			"summary": 0
-		}
+# Ring Report Designer File
+aReport = [
+	:version = 1,
+	:title = "People Report",
+	:dataset = "people",
+	:filter = "",
+	:sort = "",
+	:sampledata = "",
+	:page = [
+		:size = "A4",
+		:orientation = "portrait",
+		:width = 210,
+		:height = 297,
+		:ml = 15,
+		:mt = 15,
+		:mr = 15,
+		:mb = 15,
+		:startpage = 1
 	],
-	"bands": [
-		{
-			"type": "reportheader",
-			"level": 0,
-			"height": 18,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 1,
-					"type": "text",
-					"x": 0,
-					"y": 2,
-					"w": 180,
-					"h": 12,
-					"text": "Report Title",
-					"fontsize": 20,
-					"bold": 1,
-					"align": "center"
-				}
-			]
-		},
-		{
-			"type": "pageheader",
-			"level": 0,
-			"height": 8,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": []
-		},
-		{
-			"type": "columnheader",
-			"level": 0,
-			"height": 8,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": []
-		},
-		{
-			"type": "groupheader",
-			"level": 1,
-			"height": 8,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 8,
-					"type": "text",
-					"x": 0,
-					"y": 0,
-					"w": 100,
-					"h": 7,
-					"text": "City : {city}",
-					"bold": 1,
-					"fill": "#dde6f0"
-				}
-			]
-		},
-		{
-			"type": "detail",
-			"level": 0,
-			"height": 7,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 5,
-					"type": "text",
-					"x": 0,
-					"y": 0,
-					"w": 60,
-					"h": 7,
-					"text": "{name}"
-				},
-				{
-					"id": 6,
-					"type": "text",
-					"x": 60,
-					"y": 0,
-					"w": 30,
-					"h": 7,
-					"text": "{age}",
-					"align": "right"
-				},
-				{
-					"id": 7,
-					"type": "text",
-					"x": 95,
-					"y": 0,
-					"w": 40,
-					"h": 7,
-					"text": "{salary}",
-					"format": "#,##0.00",
-					"align": "right"
-				}
-			]
-		},
-		{
-			"type": "groupfooter",
-			"level": 1,
-			"height": 8,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 9,
-					"type": "text",
-					"x": 0,
-					"y": 0,
-					"w": 100,
-					"h": 7,
-					"text": "Total {city} : {sum(salary)} count={count()}",
-					"italic": 1
-				}
-			]
-		},
-		{
-			"type": "reportfooter",
-			"level": 0,
-			"height": 10,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 10,
-					"type": "text",
-					"x": 0,
-					"y": 2,
-					"w": 150,
-					"h": 7,
-					"text": "Grand total {sum(salary)} avg={round(avg(age),1)}",
-					"bold": 1
-				}
-			]
-		},
-		{
-			"type": "pagefooter",
-			"level": 0,
-			"height": 10,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 2,
-					"type": "line",
-					"x": 0,
-					"y": 0,
-					"w": 180,
-					"h": 0
-				},
-				{
-					"id": 3,
-					"type": "text",
-					"x": 0,
-					"y": 2,
-					"w": 60,
-					"h": 6,
-					"text": "{#date}",
-					"fontsize": 8
-				},
-				{
-					"id": 4,
-					"type": "text",
-					"x": 120,
-					"y": 2,
-					"w": 60,
-					"h": 6,
-					"text": "Page {#page} of {#pages}",
-					"fontsize": 8,
-					"align": "right"
-				}
-			]
-		}
+	:datasets = [],
+	:params = [],
+	:groups = [
+		[
+			:name = "g1",
+			:expr = "city",
+			:newpage = 0,
+			:restart = 0,
+			:keep = 0,
+			:minrows = 1,
+			:desc = 0,
+			:repeat = 0,
+			:summary = 0
+		]
 	],
-	"nextid": 11
-}
+	:bands = [
+		[
+			:type = "reportheader",
+			:level = 0,
+			:height = 18,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 1,
+					:type = "text",
+					:x = 0,
+					:y = 2,
+					:w = 180,
+					:h = 12,
+					:text = "Report Title",
+					:fontsize = 20,
+					:bold = 1,
+					:align = "center"
+				]
+			]
+		],
+		[
+			:type = "pageheader",
+			:level = 0,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = []
+		],
+		[
+			:type = "columnheader",
+			:level = 0,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = []
+		],
+		[
+			:type = "groupheader",
+			:level = 1,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 8,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 100,
+					:h = 7,
+					:text = "City : {city}",
+					:bold = 1,
+					:fill = "#dde6f0"
+				]
+			]
+		],
+		[
+			:type = "detail",
+			:level = 0,
+			:height = 7,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 5,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 60,
+					:h = 7,
+					:text = "{name}"
+				],
+				[
+					:id = 6,
+					:type = "text",
+					:x = 60,
+					:y = 0,
+					:w = 30,
+					:h = 7,
+					:text = "{age}",
+					:align = "right"
+				],
+				[
+					:id = 7,
+					:type = "text",
+					:x = 95,
+					:y = 0,
+					:w = 40,
+					:h = 7,
+					:text = "{salary}",
+					:format = "#,##0.00",
+					:align = "right"
+				]
+			]
+		],
+		[
+			:type = "groupfooter",
+			:level = 1,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 9,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 100,
+					:h = 7,
+					:text = "Total {city} : {sum(salary)} count={count()}",
+					:italic = 1
+				]
+			]
+		],
+		[
+			:type = "reportfooter",
+			:level = 0,
+			:height = 10,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 10,
+					:type = "text",
+					:x = 0,
+					:y = 2,
+					:w = 150,
+					:h = 7,
+					:text = "Grand total {sum(salary)} avg={round(avg(age),1)}",
+					:bold = 1
+				]
+			]
+		],
+		[
+			:type = "pagefooter",
+			:level = 0,
+			:height = 10,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 2,
+					:type = "line",
+					:x = 0,
+					:y = 0,
+					:w = 180,
+					:h = 0
+				],
+				[
+					:id = 3,
+					:type = "text",
+					:x = 0,
+					:y = 2,
+					:w = 60,
+					:h = 6,
+					:text = "{#date}",
+					:fontsize = 8
+				],
+				[
+					:id = 4,
+					:type = "text",
+					:x = 120,
+					:y = 2,
+					:w = 60,
+					:h = 6,
+					:text = "Page {#page} of {#pages}",
+					:fontsize = 8,
+					:align = "right"
+				]
+			]
+		]
+	],
+	:nextid = 11
+]
+# End of Ring Report Designer File

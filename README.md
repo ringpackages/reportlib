@@ -46,7 +46,7 @@ new qApp {
 }
 ```
 
-Other methods: `setRecord(name, hash)`, `loadFromString(json)`, `setTemplate(list)`, `setBaseDir(dir)`, `generate()` (returns page count), `pageCount()`, `drawPage(painter, n)`.
+Other methods: `setRecord(name, hash)`, `loadFromString(text)`, `setTemplate(list)`, `setBaseDir(dir)`, `generate()` (returns page count), `pageCount()`, `drawPage(painter, n)`.
 
 Nested lists work as child data sets: a detail band with `source` set to the field holding the list (see `samples/orders.rrpt`).
 
@@ -252,7 +252,7 @@ Formats: numbers `#,##0.00`, `0%`; dates `dd/MM/yyyy`, `dd MMM yyyy`. `{#pages}`
 
 ## File format
 
-`.rrpt` is JSON (sizes in mm): `title`, `dataset`, `filter`, `sort`, `page`, `datasets`, `params`, `groups`, `bands[]` (each with `elements[]`). See `samples/*.rrpt`.
+`.rrpt` is a Ring list in a text file (like the forms of the Ring Form Designer, sizes in mm) : `:title`, `:dataset`, `:filter`, `:sort`, `:page`, `:datasets`, `:params`, `:groups`, `:bands` (each with `:elements`). The file is Ring code that sets `aReport = [ ... ]`; it is checked with `checkRingCode` (tokenslib) before it is evaluated, so a file cannot call functions, load libraries or open windows. JSON files of the older versions are still read; `samples/convert_rrpt.ring` converts them. See `samples/*.rrpt`. Tests : `tests/test_ringlist.ring`.
 
 ## Layout
 

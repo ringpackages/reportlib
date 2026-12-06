@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The .rrpt file · Report Designer</title>
-<meta name="description" content="A report template is a JSON file; sizes are in millimeters.">
+<meta name="description" content="A report template is a Ring list in a text file, like the forms of the Ring Form Designer; sizes are in millimeters.">
 <link rel="stylesheet" href="assets/style.css">
 <script>window.SITE_ROOT="";</script>
 <script src="assets/search-index.js"></script>
@@ -46,8 +46,35 @@
 </nav>
 <main>
 <article>
-<h1>The .rrpt file</h1><p class="lead">A report template is a JSON file; sizes are in millimeters.</p>
+<h1>The .rrpt file</h1><p class="lead">A report template is a Ring list in a text file, like the forms of the Ring Form Designer; sizes are in millimeters.</p>
 <p>The designer saves it and <code>Report</code> reads it. You can also write it by hand or build it in code (see <code>samples/make_more.ring</code>).</p>
+<h2 id="the-format">The format<a class="anchor" href="#the-format">#</a></h2>
+<p>The file is Ring code that sets one list, <code>aReport</code>. Pairs are written as <code>:key = value</code>, lists as <code>[ ... ]</code>:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Ring Report Designer File</span>
+aReport = [
+	:version = <span class="n">1</span>,
+	:title = <span class="s">"Employees by City"</span>,
+	:page = [
+		:size = <span class="s">"A4"</span>,
+		:orientation = <span class="s">"portrait"</span>,
+		:ml = <span class="n">15</span>
+	],
+	:datasets = [
+		[
+			:name = <span class="s">"employees"</span>,
+			:fields = [ <span class="s">"name"</span>, <span class="s">"department"</span>, <span class="s">"city"</span> ]
+		]
+	]
+]
+<span class="c"># End of Ring Report Designer File</span></code></pre></div>
+<ul><li>A string has no escape characters in Ring. The writer picks the quote that is not in the text (<code>"</code>, <code>'</code> or a backtick) and joins pieces with <code>+</code> when a text has all three. New lines and tabs are written as they are.</li><li>A key that is a Ring keyword (<code>:if</code>, <code>:for</code>, <code>:load</code> ...) is written as a string pair, <code>[ "if", 1 ]</code>: the same list, and the security check accepts it.</li><li>Files that are JSON (<code>{ ... }</code>) of the older versions are still read. Saving writes the Ring list.</li></ul>
+<h3 id="reading-is-checked">Reading is checked<a class="anchor" href="#reading-is-checked">#</a></h3>
+<p>A report file is code, so it is checked before it is run, the way the Ring Form Designer checks its form files: <code>checkRingCode</code> of the <code>tokenslib</code> library reads the tokens of the text and refuses it when it has a keyword (<code>load</code>, <code>new</code>, <code>see</code>, <code>for</code> ...) or one of the operators <code>? ( ) { } .</code>. What is left is literals, names, lists, <code>=</code>, <code>+</code> and <code>,</code>: a file cannot call a function, load a library or open a window. A file that does not pass is not loaded and <code>rptLastError()</code> says so.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oReport = <span class="k">new</span> <span class="t">Report</span>(<span class="s">""</span>)
+<span class="k">if</span> <span class="k">not</span> oReport.<span class="f">loadFromString</span>(cText) { ? oReport.<span class="f">lastError</span>() }</code></pre></div>
+<p>Convert old JSON files with <code>samples/convert_rrpt.ring</code>:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd samples
+ring convert_rrpt.ring old1.rrpt old2.rrpt</code></pre></div>
 <h2 id="the-top-level">The top level<a class="anchor" href="#the-top-level">#</a></h2>
 <div class="tablewrap"><table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><code>version</code></td><td>the format version, <code>1</code></td></tr><tr><td><code>title</code></td><td>the title of the report (<code>{#title}</code>)</td></tr><tr><td><code>dataset</code></td><td>the name of the main data set</td></tr><tr><td><code>filter</code>, <code>sort</code></td><td>expressions for the main data set</td></tr><tr><td><code>sampledata</code></td><td>a JSON file with rows, used only by the designer preview</td></tr><tr><td><code>page</code></td><td><code>size</code>, <code>orientation</code>, <code>width</code>, <code>height</code>, margins <code>ml mt mr mb</code>, <code>startpage</code></td></tr><tr><td><code>datasets</code></td><td><code>[ { "name": "...", "fields": [ "a", "b" ] } ]</code>: the schema</td></tr><tr><td><code>params</code></td><td><code>[ { "name": "...", "default": "...", "description": "..." } ]</code></td></tr><tr><td><code>groups</code></td><td><code>[ { "name", "expr", "newpage", "restart", "keep", "minrows", "desc", "repeat", "summary" } ]</code></td></tr><tr><td><code>bands</code></td><td>the bands, each with its <code>elements</code></td></tr></tbody></table></div>
 <h2 id="a-band">A band<a class="anchor" href="#a-band">#</a></h2>
@@ -56,354 +83,350 @@
 <p>Every element has <code>id</code>, <code>type</code> (<code>text</code>, <code>line</code>, <code>shape</code>, <code>image</code>, <code>barcode</code>, <code>chart</code>, <code>crosstab</code>, <code>subreport</code>), <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>, and the properties of its type (<a href="elements.html">Elements</a>). Unknown or missing properties take their defaults.</p>
 <h2 id="an-example">An example<a class="anchor" href="#an-example">#</a></h2>
 <p>The employees sample, folded:</p>
-<details class="src"><summary>samples/employees.rrpt</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/employees.rrpt</span><button class="copy" type="button">Copy</button></div><pre><code>{
-	"version": 1,
-	"title": "Employees by City",
-	"dataset": "employees",
-	"filter": "",
-	"sort": "",
-	"sampledata": "",
-	"page": {
-		"size": "A4",
-		"orientation": "portrait",
-		"width": 210,
-		"height": 297,
-		"ml": 15,
-		"mt": 15,
-		"mr": 15,
-		"mb": 15,
-		"startpage": 1
-	},
-	"datasets": [
-		{
-			"name": "employees",
-			"fields": [
-				"name",
-				"department",
-				"age",
-				"salary",
-				"city"
-			]
-		}
+<details class="src"><summary>samples/employees.rrpt</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/employees.rrpt</span><button class="copy" type="button">Copy</button></div><pre><code># Ring Report Designer File
+aReport = [
+	:version = 1,
+	:title = "Employees by City",
+	:dataset = "employees",
+	:filter = "",
+	:sort = "",
+	:sampledata = "",
+	:page = [
+		:size = "A4",
+		:orientation = "portrait",
+		:width = 210,
+		:height = 297,
+		:ml = 15,
+		:mt = 15,
+		:mr = 15,
+		:mb = 15,
+		:startpage = 1
 	],
-	"params": [],
-	"groups": [
-		{
-			"name": "city",
-			"expr": "city",
-			"newpage": 0,
-			"restart": 0
-		}
+	:datasets = [
+		[
+			:name = "employees",
+			:fields = [ "name", "department", "age", "salary", "city" ]
+		]
 	],
-	"bands": [
-		{
-			"type": "reportheader",
-			"level": 0,
-			"height": 22,
-			"visible": "",
-			"newpage": 0,
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 1,
-					"type": "text",
-					"x": 0,
-					"y": 2,
-					"w": 180,
-					"h": 12,
-					"text": "Employees by City",
-					"fontsize": 20,
-					"bold": 1,
-					"align": "center"
-				},
-				{
-					"id": 5,
-					"type": "text",
-					"x": 0,
-					"y": 12,
-					"w": 180,
-					"h": 6,
-					"text": "Printed on {#date} - {#recordcount} employees",
-					"align": "center",
-					"color": "#607d8b"
-				}
+	:params = [],
+	:groups = [
+		[
+			:name = "city",
+			:expr = "city",
+			:newpage = 0,
+			:restart = 0
+		]
+	],
+	:bands = [
+		[
+			:type = "reportheader",
+			:level = 0,
+			:height = 22,
+			:visible = "",
+			:newpage = 0,
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 1,
+					:type = "text",
+					:x = 0,
+					:y = 2,
+					:w = 180,
+					:h = 12,
+					:text = "Employees by City",
+					:fontsize = 20,
+					:bold = 1,
+					:align = "center"
+				],
+				[
+					:id = 5,
+					:type = "text",
+					:x = 0,
+					:y = 12,
+					:w = 180,
+					:h = 6,
+					:text = "Printed on {#date} - {#recordcount} employees",
+					:align = "center",
+					:color = "#607d8b"
+				]
 			]
-		},
-		{
-			"type": "pageheader",
-			"level": 0,
-			"height": 8,
-			"visible": "",
-			"newpage": 0,
-			"source": "",
-			"filter": "",
-			"elements": []
-		},
-		{
-			"type": "columnheader",
-			"level": 0,
-			"height": 8,
-			"visible": "",
-			"newpage": 0,
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 6,
-					"type": "text",
-					"x": 0,
-					"y": 0,
-					"w": 60,
-					"h": 7,
-					"text": "Name",
-					"bold": 1,
-					"align": "left",
-					"fill": "#37474f",
-					"color": "#ffffff"
-				},
-				{
-					"id": 7,
-					"type": "text",
-					"x": 60,
-					"y": 0,
-					"w": 45,
-					"h": 7,
-					"text": "Department",
-					"bold": 1,
-					"align": "left",
-					"fill": "#37474f",
-					"color": "#ffffff"
-				},
-				{
-					"id": 8,
-					"type": "text",
-					"x": 105,
-					"y": 0,
-					"w": 20,
-					"h": 7,
-					"text": "Age",
-					"bold": 1,
-					"align": "right",
-					"fill": "#37474f",
-					"color": "#ffffff"
-				},
-				{
-					"id": 9,
-					"type": "text",
-					"x": 125,
-					"y": 0,
-					"w": 45,
-					"h": 7,
-					"text": "Salary",
-					"bold": 1,
-					"align": "right",
-					"fill": "#37474f",
-					"color": "#ffffff"
-				}
+		],
+		[
+			:type = "pageheader",
+			:level = 0,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:source = "",
+			:filter = "",
+			:elements = []
+		],
+		[
+			:type = "columnheader",
+			:level = 0,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 6,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 60,
+					:h = 7,
+					:text = "Name",
+					:bold = 1,
+					:align = "left",
+					:fill = "#37474f",
+					:color = "#ffffff"
+				],
+				[
+					:id = 7,
+					:type = "text",
+					:x = 60,
+					:y = 0,
+					:w = 45,
+					:h = 7,
+					:text = "Department",
+					:bold = 1,
+					:align = "left",
+					:fill = "#37474f",
+					:color = "#ffffff"
+				],
+				[
+					:id = 8,
+					:type = "text",
+					:x = 105,
+					:y = 0,
+					:w = 20,
+					:h = 7,
+					:text = "Age",
+					:bold = 1,
+					:align = "right",
+					:fill = "#37474f",
+					:color = "#ffffff"
+				],
+				[
+					:id = 9,
+					:type = "text",
+					:x = 125,
+					:y = 0,
+					:w = 45,
+					:h = 7,
+					:text = "Salary",
+					:bold = 1,
+					:align = "right",
+					:fill = "#37474f",
+					:color = "#ffffff"
+				]
 			]
-		},
-		{
-			"type": "groupheader",
-			"level": 1,
-			"height": 8,
-			"visible": "",
-			"newpage": 0,
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 10,
-					"type": "text",
-					"x": 0,
-					"y": 1,
-					"w": 170,
-					"h": 7,
-					"text": "City : {city}",
-					"bold": 1,
-					"fill": "#dde6f0"
-				}
+		],
+		[
+			:type = "groupheader",
+			:level = 1,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 10,
+					:type = "text",
+					:x = 0,
+					:y = 1,
+					:w = 170,
+					:h = 7,
+					:text = "City : {city}",
+					:bold = 1,
+					:fill = "#dde6f0"
+				]
 			]
-		},
-		{
-			"type": "detail",
-			"level": 0,
-			"height": 7,
-			"visible": "",
-			"newpage": 0,
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 11,
-					"type": "text",
-					"x": 0,
-					"y": 0,
-					"w": 60,
-					"h": 6,
-					"text": "{name}"
-				},
-				{
-					"id": 12,
-					"type": "text",
-					"x": 60,
-					"y": 0,
-					"w": 45,
-					"h": 6,
-					"text": "{department}"
-				},
-				{
-					"id": 13,
-					"type": "text",
-					"x": 105,
-					"y": 0,
-					"w": 20,
-					"h": 6,
-					"text": "{age}",
-					"align": "right"
-				},
-				{
-					"id": 14,
-					"type": "text",
-					"x": 125,
-					"y": 0,
-					"w": 45,
-					"h": 6,
-					"text": "{salary}",
-					"format": "#,##0.00",
-					"align": "right",
-					"rules": [
-						{
-							"when": "salary &gt;= 5000",
-							"set": "color=#1b5e20; bold=1; fill=#e8f5e9"
-						},
-						{
-							"when": "salary &lt; 3000",
-							"set": "color=#b71c1c; fill=#ffebee"
-						}
+		],
+		[
+			:type = "detail",
+			:level = 0,
+			:height = 7,
+			:visible = "",
+			:newpage = 0,
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 11,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 60,
+					:h = 6,
+					:text = "{name}"
+				],
+				[
+					:id = 12,
+					:type = "text",
+					:x = 60,
+					:y = 0,
+					:w = 45,
+					:h = 6,
+					:text = "{department}"
+				],
+				[
+					:id = 13,
+					:type = "text",
+					:x = 105,
+					:y = 0,
+					:w = 20,
+					:h = 6,
+					:text = "{age}",
+					:align = "right"
+				],
+				[
+					:id = 14,
+					:type = "text",
+					:x = 125,
+					:y = 0,
+					:w = 45,
+					:h = 6,
+					:text = "{salary}",
+					:format = "#,##0.00",
+					:align = "right",
+					:rules = [
+						[
+							:when = "salary &gt;= 5000",
+							:set = "color=#1b5e20; bold=1; fill=#e8f5e9"
+						],
+						[
+							:when = "salary &lt; 3000",
+							:set = "color=#b71c1c; fill=#ffebee"
+						]
 					]
-				}
+				]
 			]
-		},
-		{
-			"type": "groupfooter",
-			"level": 1,
-			"height": 8,
-			"visible": "",
-			"newpage": 0,
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 15,
-					"type": "line",
-					"x": 60,
-					"y": 0,
-					"w": 110,
-					"h": 0
-				},
-				{
-					"id": 16,
-					"type": "text",
-					"x": 0,
-					"y": 1,
-					"w": 125,
-					"h": 6,
-					"text": "{city} : {count()} employees, average age {round(avg(age),1)}",
-					"italic": 1
-				},
-				{
-					"id": 17,
-					"type": "text",
-					"x": 125,
-					"y": 1,
-					"w": 45,
-					"h": 6,
-					"text": "{sum(salary)}",
-					"format": "#,##0.00",
-					"align": "right",
-					"bold": 1
-				}
+		],
+		[
+			:type = "groupfooter",
+			:level = 1,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 15,
+					:type = "line",
+					:x = 60,
+					:y = 0,
+					:w = 110,
+					:h = 0
+				],
+				[
+					:id = 16,
+					:type = "text",
+					:x = 0,
+					:y = 1,
+					:w = 125,
+					:h = 6,
+					:text = "{city} : {count()} employees, average age {round(avg(age),1)}",
+					:italic = 1
+				],
+				[
+					:id = 17,
+					:type = "text",
+					:x = 125,
+					:y = 1,
+					:w = 45,
+					:h = 6,
+					:text = "{sum(salary)}",
+					:format = "#,##0.00",
+					:align = "right",
+					:bold = 1
+				]
 			]
-		},
-		{
-			"type": "reportfooter",
-			"level": 0,
-			"height": 12,
-			"visible": "",
-			"newpage": 0,
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 18,
-					"type": "text",
-					"x": 0,
-					"y": 3,
-					"w": 125,
-					"h": 7,
-					"text": "Grand total",
-					"bold": 1,
-					"size": 12
-				},
-				{
-					"id": 19,
-					"type": "text",
-					"x": 125,
-					"y": 3,
-					"w": 45,
-					"h": 7,
-					"text": "{sum(salary)}",
-					"format": "#,##0.00",
-					"align": "right",
-					"bold": 1,
-					"size": 12
-				}
+		],
+		[
+			:type = "reportfooter",
+			:level = 0,
+			:height = 12,
+			:visible = "",
+			:newpage = 0,
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 18,
+					:type = "text",
+					:x = 0,
+					:y = 3,
+					:w = 125,
+					:h = 7,
+					:text = "Grand total",
+					:bold = 1,
+					:size = 12
+				],
+				[
+					:id = 19,
+					:type = "text",
+					:x = 125,
+					:y = 3,
+					:w = 45,
+					:h = 7,
+					:text = "{sum(salary)}",
+					:format = "#,##0.00",
+					:align = "right",
+					:bold = 1,
+					:size = 12
+				]
 			]
-		},
-		{
-			"type": "pagefooter",
-			"level": 0,
-			"height": 10,
-			"visible": "",
-			"newpage": 0,
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 2,
-					"type": "line",
-					"x": 0,
-					"y": 0,
-					"w": 180,
-					"h": 0
-				},
-				{
-					"id": 3,
-					"type": "text",
-					"x": 0,
-					"y": 2,
-					"w": 60,
-					"h": 6,
-					"text": "{#date}",
-					"fontsize": 8
-				},
-				{
-					"id": 4,
-					"type": "text",
-					"x": 120,
-					"y": 2,
-					"w": 60,
-					"h": 6,
-					"text": "Page {#page} of {#pages}",
-					"fontsize": 8,
-					"align": "right"
-				}
+		],
+		[
+			:type = "pagefooter",
+			:level = 0,
+			:height = 10,
+			:visible = "",
+			:newpage = 0,
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 2,
+					:type = "line",
+					:x = 0,
+					:y = 0,
+					:w = 180,
+					:h = 0
+				],
+				[
+					:id = 3,
+					:type = "text",
+					:x = 0,
+					:y = 2,
+					:w = 60,
+					:h = 6,
+					:text = "{#date}",
+					:fontsize = 8
+				],
+				[
+					:id = 4,
+					:type = "text",
+					:x = 120,
+					:y = 2,
+					:w = 60,
+					:h = 6,
+					:text = "Page {#page} of {#pages}",
+					:fontsize = 8,
+					:align = "right"
+				]
 			]
-		}
+		]
 	],
-	"nextid": 20
-}</code></pre></div></details>
+	:nextid = 20
+]
+# End of Ring Report Designer File</code></pre></div></details>
 <h2 id="building-a-template-in-code">Building a template in code<a class="anchor" href="#building-a-template-in-code">#</a></h2>
 <p><code>ReportTemplate</code> is the class that the designer edits. A template that needs a lot of similar elements is easier to write as a program: the sample generators use <code>addBand</code>, <code>addElementTo</code>, <code>addGroup</code> and <code>saveFile</code>. Bands are kept sorted, so a band index can change when another band is added: look the band up again with <code>findBand(type, level)</code> after the bands are added.</p>
 <div class="pager"><a href="api.html"><small>Previous</small>The Report class</a><a class="next" href="testing.html"><small>Next</small>Tests and architecture</a></div>

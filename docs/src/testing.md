@@ -40,11 +40,14 @@ ring test_engine.ring
 | `test_crosstab.ring` | cross-tab tables |
 | `test_subreport.ring` | sub-reports |
 | `test_richtext.ring` | rich text |
+| `test_ringlist.ring` | the report file as a Ring list: round trips of every kind of text, the security check, old JSON files, undo snapshots |
 | `test_export.ring` | HTML and CSV export, including reports with {#pages} (two passes) |
 
 `try_rotate.ring` simulates a drag of the rotate handle and saves a screenshot.
 
 > [!NOTE] The mouse tests call the handlers of the canvas with the same arguments as the event filter. Real operating system input (the right-click menu, modal dialogs, double-click) is not part of the automated tests.
+
+> [!NOTE] `test_ringlist.ring` tries nine files that attempt to run code (a call, `load`, `new`, `see`, a loop ...); none may load or run.
 
 ## Rules for the Ring code
 

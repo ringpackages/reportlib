@@ -23,7 +23,7 @@ new qApp {
 | Method | Does |
 |---|---|
 | `loadFile(cFile)` | loads a `.rrpt` file; relative image and sub-report paths use its folder |
-| `loadFromString(cJson)` | loads the template from a JSON string |
+| `loadFromString(cText)` | loads the template from the text of a report file (a Ring list, or JSON of older versions) |
 | `setTemplate(aList)` | loads the template from a Ring list (the structure of the [.rrpt file](template-format.html)) |
 | `setBaseDir(cDir)` | the folder for relative paths |
 | `title()` | the title of the template |

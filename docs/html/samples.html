@@ -80,6 +80,18 @@
 		oReport.<span class="f">preview</span>()		<span class="c"># preview window with print / PDF / image export</span>
 		exec()
 	}
+}</code></pre></div></details></div></div><div class="item" id="convert-rrpt"><div class="pic"><div class="pill">no screenshot</div></div><div class="info"><h3>Convert rrpt</h3><p>Converts report files (.rrpt) to the Ring list format. JSON files of the older versions are read too. Run from the folder of the files :  ring convert_rrpt.ring file1.rrpt file2.rrpt ...</p><div class="run"><code>cd samples  then  ring convert_rrpt.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Converts report files (.rrpt) to the Ring list format. JSON files of the older versions are read too.</span>
+<span class="c"># Run from the folder of the files :  ring convert_rrpt.ring file1.rrpt file2.rrpt ...</span>
+<span class="k">load</span> <span class="s">"guilib.ring"</span>
+<span class="k">load</span> <span class="s">"../reportlib/reportlib.ring"</span>
+
+<span class="k">for</span> i = <span class="n">3</span> <span class="k">to</span> len(sysargv) {
+	oTpl = <span class="k">new</span> <span class="t">ReportTemplate</span>()
+	<span class="k">if</span> oTpl.<span class="f">loadFile</span>(sysargv[i]) <span class="k">and</span> oTpl.<span class="f">saveFile</span>(sysargv[i]) {
+		<span class="k">see</span> sysargv[i] + <span class="s">" : converted"</span> + nl
+	<span class="k">else</span>
+		<span class="k">see</span> sysargv[i] + <span class="s">" : "</span> + rptLastError() + nl
+	}
 }</code></pre></div></details></div></div><div class="item" id="dashboard-report"><div class="pic"><img src="img/shots/sample-dashboard_report.png" alt="Dashboard report" loading="lazy"></div><div class="info"><h3>Dashboard report</h3><p>Sample app : dashboard (KPI tiles and six chart types) Run from this folder :  ring dashboard_report.ring [--pdf]</p><div class="run"><code>cd samples  then  ring dashboard_report.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sample app : dashboard (KPI tiles and six chart types)</span>
 <span class="c"># Run from this folder :  ring dashboard_report.ring [--pdf]</span>
 <span class="k">load</span> <span class="s">"guilib.ring"</span>

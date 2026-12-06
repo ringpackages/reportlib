@@ -1,545 +1,540 @@
-{
-	"version": 1,
-	"title": "Gradebook",
-	"dataset": "grades",
-	"filter": "",
-	"sort": "",
-	"sampledata": "",
-	"page": {
-		"size": "A4",
-		"orientation": "portrait",
-		"width": 210,
-		"height": 297,
-		"ml": 12,
-		"mt": 12,
-		"mr": 12,
-		"mb": 12,
-		"startpage": 1
-	},
-	"datasets": [
-		{
-			"name": "grades",
-			"fields": [
-				"class",
-				"student",
-				"math",
-				"science",
-				"english",
-				"history"
-			]
-		}
+# Ring Report Designer File
+aReport = [
+	:version = 1,
+	:title = "Gradebook",
+	:dataset = "grades",
+	:filter = "",
+	:sort = "",
+	:sampledata = "",
+	:page = [
+		:size = "A4",
+		:orientation = "portrait",
+		:width = 210,
+		:height = 297,
+		:ml = 12,
+		:mt = 12,
+		:mr = 12,
+		:mb = 12,
+		:startpage = 1
 	],
-	"params": [],
-	"groups": [
-		{
-			"name": "class",
-			"expr": "class",
-			"newpage": 0,
-			"restart": 1,
-			"keep": 1,
-			"minrows": 1,
-			"desc": 0,
-			"repeat": 1,
-			"summary": 0
-		}
+	:datasets = [
+		[
+			:name = "grades",
+			:fields = [ "class", "student", "math", "science", "english", "history" ]
+		]
 	],
-	"bands": [
-		{
-			"type": "reportheader",
-			"level": 0,
-			"height": 24,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 1,
-					"type": "shape",
-					"x": 0,
-					"y": 0,
-					"w": 186,
-					"h": 20,
-					"fill": "#4a148c",
-					"fill2": "#7b1fa2",
-					"gradient": "horizontal",
-					"bordercolor": "",
-					"shape": "rounded",
-					"radius": 2
-				},
-				{
-					"id": 2,
-					"type": "text",
-					"x": 5,
-					"y": 2.50,
-					"w": 140,
-					"h": 9,
-					"text": "Annual Gradebook",
-					"fontsize": 18,
-					"bold": 1,
-					"color": "#ffffff"
-				},
-				{
-					"id": 3,
-					"type": "text",
-					"x": 5,
-					"y": 12,
-					"w": 150,
-					"h": 6,
-					"text": "Scores below <b>50</b> are marked <font color=\"#ffcdd2\"><b>red</b></font>, above <b>90</b> <font color=\"#c8e6c9\"><b>green</b></font>",
-					"fontsize": 9,
-					"color": "#e1bee7",
-					"rich": 1
-				},
-				{
-					"id": 4,
-					"type": "text",
-					"x": 145,
-					"y": 5,
-					"w": 36,
-					"h": 8,
-					"text": "{count()} students",
-					"align": "right",
-					"color": "#ffffff",
-					"bold": 1
-				}
-			]
-		},
-		{
-			"type": "columnheader",
-			"level": 0,
-			"height": 8,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 5,
-					"type": "text",
-					"x": 0,
-					"y": 0,
-					"w": 50,
-					"h": 8,
-					"text": "Student",
-					"bold": 1,
-					"align": "left",
-					"fill": "#37474f",
-					"color": "#ffffff",
-					"fontsize": 9
-				},
-				{
-					"id": 6,
-					"type": "text",
-					"x": 52,
-					"y": 0,
-					"w": 16,
-					"h": 8,
-					"text": "Math",
-					"bold": 1,
-					"align": "right",
-					"fill": "#37474f",
-					"color": "#ffffff",
-					"fontsize": 9
-				},
-				{
-					"id": 7,
-					"type": "text",
-					"x": 68,
-					"y": 0,
-					"w": 16,
-					"h": 8,
-					"text": "Science",
-					"bold": 1,
-					"align": "right",
-					"fill": "#37474f",
-					"color": "#ffffff",
-					"fontsize": 9
-				},
-				{
-					"id": 8,
-					"type": "text",
-					"x": 84,
-					"y": 0,
-					"w": 16,
-					"h": 8,
-					"text": "English",
-					"bold": 1,
-					"align": "right",
-					"fill": "#37474f",
-					"color": "#ffffff",
-					"fontsize": 9
-				},
-				{
-					"id": 9,
-					"type": "text",
-					"x": 100,
-					"y": 0,
-					"w": 16,
-					"h": 8,
-					"text": "History",
-					"bold": 1,
-					"align": "right",
-					"fill": "#37474f",
-					"color": "#ffffff",
-					"fontsize": 9
-				},
-				{
-					"id": 10,
-					"type": "text",
-					"x": 118,
-					"y": 0,
-					"w": 18,
-					"h": 8,
-					"text": "Average",
-					"bold": 1,
-					"align": "right",
-					"fill": "#37474f",
-					"color": "#ffffff",
-					"fontsize": 9
-				},
-				{
-					"id": 11,
-					"type": "text",
-					"x": 138,
-					"y": 0,
-					"w": 48,
-					"h": 8,
-					"text": "Progress",
-					"bold": 1,
-					"fill": "#37474f",
-					"color": "#ffffff",
-					"fontsize": 9,
-					"align": "center"
-				}
-			]
-		},
-		{
-			"type": "groupheader",
-			"level": 1,
-			"height": 10,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 12,
-					"type": "text",
-					"x": 0,
-					"y": 1,
-					"w": 186,
-					"h": 8,
-					"text": "{class}",
-					"bold": 1,
-					"fontsize": 12,
-					"fill": "#ede7f6",
-					"color": "#311b92",
-					"padding": 2
-				}
-			]
-		},
-		{
-			"type": "detail",
-			"level": 0,
-			"height": 6.50,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 16,
-					"type": "text",
-					"x": 0,
-					"y": 0,
-					"w": 50,
-					"h": 6.50,
-					"text": "{student}",
-					"fontsize": 9,
-					"rules": [
-						{
-							"when": "#grouprow % 2 = 0",
-							"set": "fill=#f6f3fa"
-						}
-					]
-				},
-				{
-					"id": 17,
-					"type": "text",
-					"x": 52,
-					"y": 0,
-					"w": 16,
-					"h": 6.50,
-					"text": "{math}",
-					"align": "right",
-					"fontsize": 9,
-					"rules": [
-						{
-							"when": "math < 50",
-							"set": "color=#b71c1c; bold=1; fill=#ffebee"
-						},
-						{
-							"when": "math >= 90",
-							"set": "color=#1b5e20; bold=1; fill=#e8f5e9"
-						},
-						{
-							"when": "#grouprow % 2 = 0",
-							"set": "fill=#f6f3fa"
-						}
-					]
-				},
-				{
-					"id": 18,
-					"type": "text",
-					"x": 68,
-					"y": 0,
-					"w": 16,
-					"h": 6.50,
-					"text": "{science}",
-					"align": "right",
-					"fontsize": 9,
-					"rules": [
-						{
-							"when": "science < 50",
-							"set": "color=#b71c1c; bold=1; fill=#ffebee"
-						},
-						{
-							"when": "science >= 90",
-							"set": "color=#1b5e20; bold=1; fill=#e8f5e9"
-						},
-						{
-							"when": "#grouprow % 2 = 0",
-							"set": "fill=#f6f3fa"
-						}
-					]
-				},
-				{
-					"id": 19,
-					"type": "text",
-					"x": 84,
-					"y": 0,
-					"w": 16,
-					"h": 6.50,
-					"text": "{english}",
-					"align": "right",
-					"fontsize": 9,
-					"rules": [
-						{
-							"when": "english < 50",
-							"set": "color=#b71c1c; bold=1; fill=#ffebee"
-						},
-						{
-							"when": "english >= 90",
-							"set": "color=#1b5e20; bold=1; fill=#e8f5e9"
-						},
-						{
-							"when": "#grouprow % 2 = 0",
-							"set": "fill=#f6f3fa"
-						}
-					]
-				},
-				{
-					"id": 20,
-					"type": "text",
-					"x": 100,
-					"y": 0,
-					"w": 16,
-					"h": 6.50,
-					"text": "{history}",
-					"align": "right",
-					"fontsize": 9,
-					"rules": [
-						{
-							"when": "history < 50",
-							"set": "color=#b71c1c; bold=1; fill=#ffebee"
-						},
-						{
-							"when": "history >= 90",
-							"set": "color=#1b5e20; bold=1; fill=#e8f5e9"
-						},
-						{
-							"when": "#grouprow % 2 = 0",
-							"set": "fill=#f6f3fa"
-						}
-					]
-				},
-				{
-					"id": 21,
-					"type": "text",
-					"x": 118,
-					"y": 0,
-					"w": 18,
-					"h": 6.50,
-					"text": "{round((math + science + english + history) / 4, 1)}",
-					"align": "right",
-					"bold": 1,
-					"fontsize": 9,
-					"rules": [
-						{
-							"when": "(math + science + english + history) / 4 < 50",
-							"set": "color=#b71c1c"
-						},
-						{
-							"when": "(math + science + english + history) / 4 >= 85",
-							"set": "color=#1b5e20"
-						}
-					]
-				},
-				{
-					"id": 22,
-					"type": "shape",
-					"x": 140,
-					"y": 1.60,
-					"w": 44,
-					"h": 3.40,
-					"shape": "pill",
-					"fill": "#7b1fa2",
-					"fill2": "#ba68c8",
-					"gradient": "horizontal",
-					"bordercolor": "",
-					"trackcolor": "#ede7f6",
-					"percent": "(math + science + english + history) / 4"
-				}
-			]
-		},
-		{
-			"type": "groupfooter",
-			"level": 1,
-			"height": 11,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 13,
-					"type": "text",
-					"x": 0,
-					"y": 2,
-					"w": 118,
-					"h": 7,
-					"text": "{class} : {count()} students, class average {round(avg((math + science + english + history) / 4), 1)}",
-					"italic": 1,
-					"fontsize": 9
-				},
-				{
-					"id": 14,
-					"type": "text",
-					"x": 118,
-					"y": 2,
-					"w": 18,
-					"h": 7,
-					"text": "{round(avg((math + science + english + history) / 4), 1)}",
-					"bold": 1,
-					"align": "right",
-					"fill": "#ede7f6"
-				},
-				{
-					"id": 15,
-					"type": "line",
-					"x": 0,
-					"y": 0.50,
-					"w": 186,
-					"h": 0,
-					"linecolor": "#b39ddb",
-					"linewidth": 0.30
-				}
-			]
-		},
-		{
-			"type": "reportfooter",
-			"level": 0,
-			"height": 14,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 26,
-					"type": "text",
-					"x": 0,
-					"y": 3,
-					"w": 118,
-					"h": 8,
-					"text": "All classes : {count()} students",
-					"bold": 1,
-					"fontsize": 10
-				},
-				{
-					"id": 27,
-					"type": "text",
-					"x": 118,
-					"y": 3,
-					"w": 18,
-					"h": 8,
-					"text": "{round(avg((math + science + english + history) / 4), 1)}",
-					"bold": 1,
-					"align": "right",
-					"fill": "#4a148c",
-					"color": "#ffffff"
-				}
-			]
-		},
-		{
-			"type": "pagefooter",
-			"level": 0,
-			"height": 9,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 23,
-					"type": "line",
-					"x": 0,
-					"y": 0,
-					"w": 186,
-					"h": 0,
-					"linecolor": "#b39ddb",
-					"linewidth": 0.30
-				},
-				{
-					"id": 24,
-					"type": "text",
-					"x": 0,
-					"y": 2,
-					"w": 120,
-					"h": 5,
-					"text": "{class}",
-					"fontsize": 8,
-					"color": "#607d8b"
-				},
-				{
-					"id": 25,
-					"type": "text",
-					"x": 120,
-					"y": 2,
-					"w": 66,
-					"h": 5,
-					"text": "Page {#page} of {#pages}   (sheet {#sheet}/{#sheets})",
-					"fontsize": 8,
-					"align": "right",
-					"color": "#607d8b"
-				}
-			]
-		}
+	:params = [],
+	:groups = [
+		[
+			:name = "class",
+			:expr = "class",
+			:newpage = 0,
+			:restart = 1,
+			:keep = 1,
+			:minrows = 1,
+			:desc = 0,
+			:repeat = 1,
+			:summary = 0
+		]
 	],
-	"nextid": 28
-}
+	:bands = [
+		[
+			:type = "reportheader",
+			:level = 0,
+			:height = 24,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 1,
+					:type = "shape",
+					:x = 0,
+					:y = 0,
+					:w = 186,
+					:h = 20,
+					:fill = "#4a148c",
+					:fill2 = "#7b1fa2",
+					:gradient = "horizontal",
+					:bordercolor = "",
+					:shape = "rounded",
+					:radius = 2
+				],
+				[
+					:id = 2,
+					:type = "text",
+					:x = 5,
+					:y = 2.50,
+					:w = 140,
+					:h = 9,
+					:text = "Annual Gradebook",
+					:fontsize = 18,
+					:bold = 1,
+					:color = "#ffffff"
+				],
+				[
+					:id = 3,
+					:type = "text",
+					:x = 5,
+					:y = 12,
+					:w = 150,
+					:h = 6,
+					:text = 'Scores below <b>50</b> are marked <font color="#ffcdd2"><b>red</b></font>, above <b>90</b> <font color="#c8e6c9"><b>green</b></font>',
+					:fontsize = 9,
+					:color = "#e1bee7",
+					:rich = 1
+				],
+				[
+					:id = 4,
+					:type = "text",
+					:x = 145,
+					:y = 5,
+					:w = 36,
+					:h = 8,
+					:text = "{count()} students",
+					:align = "right",
+					:color = "#ffffff",
+					:bold = 1
+				]
+			]
+		],
+		[
+			:type = "columnheader",
+			:level = 0,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 5,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 50,
+					:h = 8,
+					:text = "Student",
+					:bold = 1,
+					:align = "left",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 6,
+					:type = "text",
+					:x = 52,
+					:y = 0,
+					:w = 16,
+					:h = 8,
+					:text = "Math",
+					:bold = 1,
+					:align = "right",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 7,
+					:type = "text",
+					:x = 68,
+					:y = 0,
+					:w = 16,
+					:h = 8,
+					:text = "Science",
+					:bold = 1,
+					:align = "right",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 8,
+					:type = "text",
+					:x = 84,
+					:y = 0,
+					:w = 16,
+					:h = 8,
+					:text = "English",
+					:bold = 1,
+					:align = "right",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 9,
+					:type = "text",
+					:x = 100,
+					:y = 0,
+					:w = 16,
+					:h = 8,
+					:text = "History",
+					:bold = 1,
+					:align = "right",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 10,
+					:type = "text",
+					:x = 118,
+					:y = 0,
+					:w = 18,
+					:h = 8,
+					:text = "Average",
+					:bold = 1,
+					:align = "right",
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9
+				],
+				[
+					:id = 11,
+					:type = "text",
+					:x = 138,
+					:y = 0,
+					:w = 48,
+					:h = 8,
+					:text = "Progress",
+					:bold = 1,
+					:fill = "#37474f",
+					:color = "#ffffff",
+					:fontsize = 9,
+					:align = "center"
+				]
+			]
+		],
+		[
+			:type = "groupheader",
+			:level = 1,
+			:height = 10,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 12,
+					:type = "text",
+					:x = 0,
+					:y = 1,
+					:w = 186,
+					:h = 8,
+					:text = "{class}",
+					:bold = 1,
+					:fontsize = 12,
+					:fill = "#ede7f6",
+					:color = "#311b92",
+					:padding = 2
+				]
+			]
+		],
+		[
+			:type = "detail",
+			:level = 0,
+			:height = 6.50,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 16,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 50,
+					:h = 6.50,
+					:text = "{student}",
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#f6f3fa"
+						]
+					]
+				],
+				[
+					:id = 17,
+					:type = "text",
+					:x = 52,
+					:y = 0,
+					:w = 16,
+					:h = 6.50,
+					:text = "{math}",
+					:align = "right",
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "math < 50",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "math >= 90",
+							:set = "color=#1b5e20; bold=1; fill=#e8f5e9"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#f6f3fa"
+						]
+					]
+				],
+				[
+					:id = 18,
+					:type = "text",
+					:x = 68,
+					:y = 0,
+					:w = 16,
+					:h = 6.50,
+					:text = "{science}",
+					:align = "right",
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "science < 50",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "science >= 90",
+							:set = "color=#1b5e20; bold=1; fill=#e8f5e9"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#f6f3fa"
+						]
+					]
+				],
+				[
+					:id = 19,
+					:type = "text",
+					:x = 84,
+					:y = 0,
+					:w = 16,
+					:h = 6.50,
+					:text = "{english}",
+					:align = "right",
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "english < 50",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "english >= 90",
+							:set = "color=#1b5e20; bold=1; fill=#e8f5e9"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#f6f3fa"
+						]
+					]
+				],
+				[
+					:id = 20,
+					:type = "text",
+					:x = 100,
+					:y = 0,
+					:w = 16,
+					:h = 6.50,
+					:text = "{history}",
+					:align = "right",
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "history < 50",
+							:set = "color=#b71c1c; bold=1; fill=#ffebee"
+						],
+						[
+							:when = "history >= 90",
+							:set = "color=#1b5e20; bold=1; fill=#e8f5e9"
+						],
+						[
+							:when = "#grouprow % 2 = 0",
+							:set = "fill=#f6f3fa"
+						]
+					]
+				],
+				[
+					:id = 21,
+					:type = "text",
+					:x = 118,
+					:y = 0,
+					:w = 18,
+					:h = 6.50,
+					:text = "{round((math + science + english + history) / 4, 1)}",
+					:align = "right",
+					:bold = 1,
+					:fontsize = 9,
+					:rules = [
+						[
+							:when = "(math + science + english + history) / 4 < 50",
+							:set = "color=#b71c1c"
+						],
+						[
+							:when = "(math + science + english + history) / 4 >= 85",
+							:set = "color=#1b5e20"
+						]
+					]
+				],
+				[
+					:id = 22,
+					:type = "shape",
+					:x = 140,
+					:y = 1.60,
+					:w = 44,
+					:h = 3.40,
+					:shape = "pill",
+					:fill = "#7b1fa2",
+					:fill2 = "#ba68c8",
+					:gradient = "horizontal",
+					:bordercolor = "",
+					:trackcolor = "#ede7f6",
+					:percent = "(math + science + english + history) / 4"
+				]
+			]
+		],
+		[
+			:type = "groupfooter",
+			:level = 1,
+			:height = 11,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 13,
+					:type = "text",
+					:x = 0,
+					:y = 2,
+					:w = 118,
+					:h = 7,
+					:text = "{class} : {count()} students, class average {round(avg((math + science + english + history) / 4), 1)}",
+					:italic = 1,
+					:fontsize = 9
+				],
+				[
+					:id = 14,
+					:type = "text",
+					:x = 118,
+					:y = 2,
+					:w = 18,
+					:h = 7,
+					:text = "{round(avg((math + science + english + history) / 4), 1)}",
+					:bold = 1,
+					:align = "right",
+					:fill = "#ede7f6"
+				],
+				[
+					:id = 15,
+					:type = "line",
+					:x = 0,
+					:y = 0.50,
+					:w = 186,
+					:h = 0,
+					:linecolor = "#b39ddb",
+					:linewidth = 0.30
+				]
+			]
+		],
+		[
+			:type = "reportfooter",
+			:level = 0,
+			:height = 14,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 26,
+					:type = "text",
+					:x = 0,
+					:y = 3,
+					:w = 118,
+					:h = 8,
+					:text = "All classes : {count()} students",
+					:bold = 1,
+					:fontsize = 10
+				],
+				[
+					:id = 27,
+					:type = "text",
+					:x = 118,
+					:y = 3,
+					:w = 18,
+					:h = 8,
+					:text = "{round(avg((math + science + english + history) / 4), 1)}",
+					:bold = 1,
+					:align = "right",
+					:fill = "#4a148c",
+					:color = "#ffffff"
+				]
+			]
+		],
+		[
+			:type = "pagefooter",
+			:level = 0,
+			:height = 9,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 23,
+					:type = "line",
+					:x = 0,
+					:y = 0,
+					:w = 186,
+					:h = 0,
+					:linecolor = "#b39ddb",
+					:linewidth = 0.30
+				],
+				[
+					:id = 24,
+					:type = "text",
+					:x = 0,
+					:y = 2,
+					:w = 120,
+					:h = 5,
+					:text = "{class}",
+					:fontsize = 8,
+					:color = "#607d8b"
+				],
+				[
+					:id = 25,
+					:type = "text",
+					:x = 120,
+					:y = 2,
+					:w = 66,
+					:h = 5,
+					:text = "Page {#page} of {#pages}   (sheet {#sheet}/{#sheets})",
+					:fontsize = 8,
+					:align = "right",
+					:color = "#607d8b"
+				]
+			]
+		]
+	],
+	:nextid = 28
+]
+# End of Ring Report Designer File

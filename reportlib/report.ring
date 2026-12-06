@@ -51,9 +51,9 @@ class Report
 		}
 		return true
 
-	func loadFromString cJson
+	func loadFromString cText
 		lGenerated = false
-		if not oTemplate.fromJson(cJson) {
+		if not oTemplate.fromCode(cText) {
 			cError = rptLastError()
 			return false
 		}

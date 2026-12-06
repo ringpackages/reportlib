@@ -173,6 +173,30 @@ class ReportTemplate
 			[:text,"Page {#page} of {#pages}"],[:fontsize,8],[:align,"right"] ])
 		lModified = false
 
+	func toCode
+		# The text of the report file : a Ring list
+		return rptListToCode(aData)
+
+	func fromCode cText
+		# A report file : a Ring list that passes the security check (or JSON of the older versions)
+		rptSetError("")
+		aNew = rptCodeToList(cText)
+		if not islist(aNew) or not rptHasKey(aNew, "bands") {
+			if rptLastError() = "" { return rptSetError("Invalid report file") }
+			return false
+		}
+		aData = aNew
+		normalize()
+		return true
+
+	func snapshot
+		# For undo / redo : a copy of the data
+		return aData
+
+	func restoreSnapshot aSnapshot
+		aData = aSnapshot
+		normalize()
+
 	func toJson
 		return rptListToJson(aData)
 
@@ -187,7 +211,7 @@ class ReportTemplate
 
 	func loadFile cFile
 		if not fexists(cFile) { return rptSetError("File not found : " + cFile) }
-		if not fromJson(rptReadText(cFile)) { return false }
+		if not fromCode(rptReadText(cFile)) { return false }
 		cFileName = cFile
 		lModified = false
 		return true
@@ -195,7 +219,7 @@ class ReportTemplate
 	func saveFile cFile
 		if cFile = "" { cFile = cFileName }
 		if cFile = "" { return rptSetError("No file name") }
-		rptWriteText(cFile, toJson())
+		rptWriteText(cFile, toCode())
 		cFileName = cFile
 		lModified = false
 		return true

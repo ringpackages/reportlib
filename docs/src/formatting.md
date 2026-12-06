@@ -12,8 +12,8 @@ Each element can have `rules`. The first rule whose condition is true formats th
 
 In the file:
 
-```json
-"rules": [ { "when": "salary < 3000", "set": "color=#b71c1c; fill=#ffebee" } ]
+```ring
+:rules = [ [ :when = "salary < 3000", :set = "color=#b71c1c; fill=#ffebee" ] ]
 ```
 
 In code (see `samples/make_more.ring`), a rule is a pair `when`, `set`:

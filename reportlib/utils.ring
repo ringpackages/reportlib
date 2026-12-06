@@ -5,6 +5,9 @@
 */
 
 load "jsonlib.ring"
+load "tokenslib.ring"			# checkRingCode : the security check of the report files (a report file is Ring code, a list)
+
+$aRptKeyCache = []			# [ key, true if :key can be written in a file ] (keywords of Ring must be written as strings)
 
 # Numbers and Strings
 #-----------------------------------------------------------------------------
@@ -350,3 +353,117 @@ func rptCsvPrefix cTag, aRow
 	aOut = [ cTag ]
 	for cCell in aRow { aOut + cCell }
 	return aOut
+
+# The report file : a Ring list
+#-----------------------------------------------------------------------------
+# The file is Ring code that sets one list, like the forms of the Ring Form Designer :
+#
+#	# Ring Report Designer File
+#	aReport = [ :version = 1, :title = "Sales", :bands = [ [ :type = "detail", ... ] ] ]
+#
+# Writing : rptListToCode(aList). Reading : rptCodeToList(cText), the text is checked with
+# checkRingCode (tokenslib) before it is evaluated : the code can have only literals, names,
+# lists, + and = (no keywords, no calls, no braces), so a report file cannot run a program.
+
+func rptListToCode aList
+	cText = "# Ring Report Designer File" + nl + "aReport = " + rptCodeValue(aList, 0) + nl + "# End of Ring Report Designer File" + nl
+	return cText
+
+func rptCodeValue xValue, nTabs
+	if isstring(xValue) { return rptStringLiteral(xValue) }
+	if isnumber(xValue) { return rptNumberLiteral(xValue) }
+	if not islist(xValue) { return '""' }
+	nCount = len(xValue)
+	if nCount = 0 { return "[]" }
+	lFlat = true
+	for xItem in xValue {
+		if islist(xItem) { lFlat = false }
+	}
+	if lFlat {
+		cLine = "[ "
+		for i = 1 to nCount {
+			if i > 1 { cLine += ", " }
+			cLine += rptCodeValue(xValue[i], 0)
+		}
+		return cLine + " ]"
+	}
+	cTabs = copy(char(9), nTabs + 1)
+	cOut = "[" + nl
+	for i = 1 to nCount {
+		if islist(xValue[i]) and len(xValue[i]) = 2 and isstring(xValue[i][1]) and rptKeyOk(xValue[i][1]) {
+			cOut += cTabs + ":" + xValue[i][1] + " = " + rptCodeValue(xValue[i][2], nTabs + 1)
+		else
+			cOut += cTabs + rptCodeValue(xValue[i], nTabs + 1)
+		}
+		if i < nCount { cOut += "," }
+		cOut += nl
+	}
+	return cOut + copy(char(9), nTabs) + "]"
+
+func rptNumberLiteral nValue
+	if nValue = floor(nValue) and nValue > -1000000000000 and nValue < 1000000000000 { return "" + floor(nValue) }
+	return "" + nValue
+
+func rptStringLiteral cText
+	# A Ring string has no escape characters : use a quote that is not in the text, or join pieces
+	if substr(cText, '"') = 0 { return '"' + cText + '"' }
+	if substr(cText, "'") = 0 { return "'" + cText + "'" }
+	if substr(cText, "`") = 0 { return "`" + cText + "`" }
+	cOut = ""
+	cPiece = ""
+	for i = 1 to len(cText) {
+		c = cText[i]
+		if c = '"' {
+			if cPiece != "" {
+				if cOut != "" { cOut += " + " }
+				cOut += '"' + cPiece + '"'
+				cPiece = ""
+			}
+			if cOut != "" { cOut += " + " }
+			cOut += "'" + '"' + "'"
+		else
+			cPiece += c
+		}
+	}
+	if cPiece != "" {
+		if cOut != "" { cOut += " + " }
+		cOut += '"' + cPiece + '"'
+	}
+	return cOut
+
+func rptKeyOk cKey
+	# Can :key be written ? (a name, that is not a keyword of Ring: the security check refuses the keywords)
+	if cKey = "" { return false }
+	for i = 1 to len(cKey) {
+		c = cKey[i]
+		if not (isalnum(c) or c = "_") { return false }
+	}
+	if isdigit(cKey[1]) { return false }
+	nPos = find($aRptKeyCache, cKey, 1)
+	if nPos > 0 { return $aRptKeyCache[nPos][2] }
+	lOk = checkRingCode([ :code = "aReport = [ :" + cKey + " = 1 ]" ]) = 1
+	$aRptKeyCache + [ cKey, lOk ]
+	return lOk
+
+func rptCodeToList cText
+	# The list of a report file. A file that is JSON ({ ... }) is read too (reports of older versions).
+	# Returns [] and sets the error when the text is not safe or is not a list
+	cTrim = trim(cText)
+	if left(cTrim, 3) = char(239) + char(187) + char(191) { cTrim = trim(substr(cTrim, 4, len(cTrim))) }
+	if left(cTrim, 1) = "{" { return rptJsonToList(cTrim) }
+	if not checkRingCode([ :code = cTrim ]) {
+		rptSetError("The report file did not pass the security check")
+		return []
+	}
+	aReport = []
+	try {
+		eval(cTrim)
+	catch
+		rptSetError("The report file is not valid")
+		return []
+	}
+	if not islist(aReport) {
+		rptSetError("The report file is not valid")
+		return []
+	}
+	return aReport

@@ -5,7 +5,7 @@ lead: A band based report designer and a report engine for Ring. Design visually
 
 ## Introduction
 
-Ring Report Designer has two parts that share one file format (`.rrpt`, JSON):
+Ring Report Designer has two parts that share one file format (`.rrpt`, a Ring list):
 
 | Part | What it is |
 |---|---|

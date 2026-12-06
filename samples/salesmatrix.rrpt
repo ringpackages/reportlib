@@ -1,238 +1,233 @@
-{
-	"version": 1,
-	"title": "Sales Matrix",
-	"dataset": "sales",
-	"filter": "",
-	"sort": "",
-	"sampledata": "",
-	"page": {
-		"size": "A4",
-		"orientation": "landscape",
-		"width": 297,
-		"height": 210,
-		"ml": 12,
-		"mt": 12,
-		"mr": 12,
-		"mb": 12,
-		"startpage": 1
-	},
-	"datasets": [
-		{
-			"name": "sales",
-			"fields": [
-				"month",
-				"region",
-				"category",
-				"product",
-				"sales",
-				"cost"
-			]
-		}
+# Ring Report Designer File
+aReport = [
+	:version = 1,
+	:title = "Sales Matrix",
+	:dataset = "sales",
+	:filter = "",
+	:sort = "",
+	:sampledata = "",
+	:page = [
+		:size = "A4",
+		:orientation = "landscape",
+		:width = 297,
+		:height = 210,
+		:ml = 12,
+		:mt = 12,
+		:mr = 12,
+		:mb = 12,
+		:startpage = 1
 	],
-	"params": [],
-	"groups": [],
-	"bands": [
-		{
-			"type": "reportheader",
-			"level": 0,
-			"height": 160,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 1,
-					"type": "shape",
-					"x": 0,
-					"y": 0,
-					"w": 273,
-					"h": 20,
-					"fill": "#0d47a1",
-					"fill2": "#1976d2",
-					"gradient": "horizontal",
-					"bordercolor": "",
-					"radius": 2,
-					"shape": "rounded"
-				},
-				{
-					"id": 2,
-					"type": "text",
-					"x": 6,
-					"y": 2.50,
-					"w": 200,
-					"h": 10,
-					"text": "Sales Matrix 2026",
-					"fontsize": 20,
-					"bold": 1,
-					"color": "#ffffff"
-				},
-				{
-					"id": 3,
-					"type": "text",
-					"x": 6,
-					"y": 12,
-					"w": 200,
-					"h": 6,
-					"text": "Region, category and product pivots - every cell adds the sales of its records",
-					"fontsize": 9,
-					"color": "#bbdefb"
-				},
-				{
-					"id": 4,
-					"type": "text",
-					"x": 213,
-					"y": 6,
-					"w": 54,
-					"h": 8,
-					"text": "{count()} records",
-					"align": "right",
-					"color": "#ffffff",
-					"fontsize": 10,
-					"bold": 1
-				},
-				{
-					"id": 5,
-					"type": "text",
-					"x": 0,
-					"y": 24,
-					"w": 132,
-					"h": 5,
-					"text": "Sales by region and category",
-					"bold": 1,
-					"fontsize": 9,
-					"color": "#37474f"
-				},
-				{
-					"id": 6,
-					"type": "crosstab",
-					"x": 0,
-					"y": 30,
-					"w": 132,
-					"h": 30,
-					"rows": "region",
-					"cols": "category",
-					"value": "sales",
-					"cornertext": "Region",
-					"format": "#,##0",
-					"heat": 1,
-					"heatcolor": "#1976d2",
-					"rowsort": "totaldesc",
-					"labelw": 26,
-					"rowh": 7,
-					"headfill": "#0d47a1"
-				},
-				{
-					"id": 7,
-					"type": "text",
-					"x": 140,
-					"y": 24,
-					"w": 133,
-					"h": 5,
-					"text": "Share of every category",
-					"bold": 1,
-					"fontsize": 9,
-					"color": "#37474f"
-				},
-				{
-					"id": 8,
-					"type": "chart",
-					"x": 140,
-					"y": 30,
-					"w": 133,
-					"h": 58,
-					"kind": "donut",
-					"title": "Sales by category",
-					"label": "category",
-					"values": "sales",
-					"aggregate": "sum",
-					"format": "#,##0",
-					"legend": "right",
-					"showvalues": 0
-				},
-				{
-					"id": 9,
-					"type": "text",
-					"x": 0,
-					"y": 92,
-					"w": 273,
-					"h": 5,
-					"text": "Units sold per product and month",
-					"bold": 1,
-					"fontsize": 9,
-					"color": "#37474f"
-				},
-				{
-					"id": 10,
-					"type": "crosstab",
-					"x": 0,
-					"y": 98,
-					"w": 273,
-					"h": 56,
-					"rows": "product",
-					"cols": "month",
-					"value": "sales",
-					"cornertext": "Product",
-					"format": "#,##0",
-					"heat": 1,
-					"heatcolor": "#2e7d32",
-					"rowsort": "totaldesc",
-					"colsort": "none",
-					"labelw": 38,
-					"rowh": 7,
-					"headfill": "#1b5e20",
-					"fontsize": 7.50
-				}
-			]
-		},
-		{
-			"type": "pagefooter",
-			"level": 0,
-			"height": 10,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 11,
-					"type": "line",
-					"x": 0,
-					"y": 0,
-					"w": 273,
-					"h": 0,
-					"linecolor": "#90a4ae",
-					"linewidth": 0.30
-				},
-				{
-					"id": 12,
-					"type": "text",
-					"x": 0,
-					"y": 2.50,
-					"w": 100,
-					"h": 5,
-					"text": "{#date}",
-					"fontsize": 8,
-					"color": "#607d8b"
-				},
-				{
-					"id": 13,
-					"type": "text",
-					"x": 173,
-					"y": 2.50,
-					"w": 100,
-					"h": 5,
-					"text": "Page {#page} of {#pages}",
-					"fontsize": 8,
-					"align": "right",
-					"color": "#607d8b"
-				}
-			]
-		}
+	:datasets = [
+		[
+			:name = "sales",
+			:fields = [ "month", "region", "category", "product", "sales", "cost" ]
+		]
 	],
-	"nextid": 14
-}
+	:params = [],
+	:groups = [],
+	:bands = [
+		[
+			:type = "reportheader",
+			:level = 0,
+			:height = 160,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 1,
+					:type = "shape",
+					:x = 0,
+					:y = 0,
+					:w = 273,
+					:h = 20,
+					:fill = "#0d47a1",
+					:fill2 = "#1976d2",
+					:gradient = "horizontal",
+					:bordercolor = "",
+					:radius = 2,
+					:shape = "rounded"
+				],
+				[
+					:id = 2,
+					:type = "text",
+					:x = 6,
+					:y = 2.50,
+					:w = 200,
+					:h = 10,
+					:text = "Sales Matrix 2026",
+					:fontsize = 20,
+					:bold = 1,
+					:color = "#ffffff"
+				],
+				[
+					:id = 3,
+					:type = "text",
+					:x = 6,
+					:y = 12,
+					:w = 200,
+					:h = 6,
+					:text = "Region, category and product pivots - every cell adds the sales of its records",
+					:fontsize = 9,
+					:color = "#bbdefb"
+				],
+				[
+					:id = 4,
+					:type = "text",
+					:x = 213,
+					:y = 6,
+					:w = 54,
+					:h = 8,
+					:text = "{count()} records",
+					:align = "right",
+					:color = "#ffffff",
+					:fontsize = 10,
+					:bold = 1
+				],
+				[
+					:id = 5,
+					:type = "text",
+					:x = 0,
+					:y = 24,
+					:w = 132,
+					:h = 5,
+					:text = "Sales by region and category",
+					:bold = 1,
+					:fontsize = 9,
+					:color = "#37474f"
+				],
+				[
+					:id = 6,
+					:type = "crosstab",
+					:x = 0,
+					:y = 30,
+					:w = 132,
+					:h = 30,
+					:rows = "region",
+					:cols = "category",
+					:value = "sales",
+					:cornertext = "Region",
+					:format = "#,##0",
+					:heat = 1,
+					:heatcolor = "#1976d2",
+					:rowsort = "totaldesc",
+					:labelw = 26,
+					:rowh = 7,
+					:headfill = "#0d47a1"
+				],
+				[
+					:id = 7,
+					:type = "text",
+					:x = 140,
+					:y = 24,
+					:w = 133,
+					:h = 5,
+					:text = "Share of every category",
+					:bold = 1,
+					:fontsize = 9,
+					:color = "#37474f"
+				],
+				[
+					:id = 8,
+					:type = "chart",
+					:x = 140,
+					:y = 30,
+					:w = 133,
+					:h = 58,
+					:kind = "donut",
+					:title = "Sales by category",
+					:label = "category",
+					:values = "sales",
+					:aggregate = "sum",
+					:format = "#,##0",
+					:legend = "right",
+					:showvalues = 0
+				],
+				[
+					:id = 9,
+					:type = "text",
+					:x = 0,
+					:y = 92,
+					:w = 273,
+					:h = 5,
+					:text = "Units sold per product and month",
+					:bold = 1,
+					:fontsize = 9,
+					:color = "#37474f"
+				],
+				[
+					:id = 10,
+					:type = "crosstab",
+					:x = 0,
+					:y = 98,
+					:w = 273,
+					:h = 56,
+					:rows = "product",
+					:cols = "month",
+					:value = "sales",
+					:cornertext = "Product",
+					:format = "#,##0",
+					:heat = 1,
+					:heatcolor = "#2e7d32",
+					:rowsort = "totaldesc",
+					:colsort = "none",
+					:labelw = 38,
+					:rowh = 7,
+					:headfill = "#1b5e20",
+					:fontsize = 7.50
+				]
+			]
+		],
+		[
+			:type = "pagefooter",
+			:level = 0,
+			:height = 10,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 11,
+					:type = "line",
+					:x = 0,
+					:y = 0,
+					:w = 273,
+					:h = 0,
+					:linecolor = "#90a4ae",
+					:linewidth = 0.30
+				],
+				[
+					:id = 12,
+					:type = "text",
+					:x = 0,
+					:y = 2.50,
+					:w = 100,
+					:h = 5,
+					:text = "{#date}",
+					:fontsize = 8,
+					:color = "#607d8b"
+				],
+				[
+					:id = 13,
+					:type = "text",
+					:x = 173,
+					:y = 2.50,
+					:w = 100,
+					:h = 5,
+					:text = "Page {#page} of {#pages}",
+					:fontsize = 8,
+					:align = "right",
+					:color = "#607d8b"
+				]
+			]
+		]
+	],
+	:nextid = 14
+]
+# End of Ring Report Designer File

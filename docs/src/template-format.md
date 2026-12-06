@@ -1,9 +1,53 @@
 ---
 title: The .rrpt file
-lead: A report template is a JSON file; sizes are in millimeters.
+lead: A report template is a Ring list in a text file, like the forms of the Ring Form Designer; sizes are in millimeters.
 ---
 
 The designer saves it and `Report` reads it. You can also write it by hand or build it in code (see `samples/make_more.ring`).
+
+## The format
+
+The file is Ring code that sets one list, `aReport`. Pairs are written as `:key = value`, lists as `[ ... ]`:
+
+```ring
+# Ring Report Designer File
+aReport = [
+	:version = 1,
+	:title = "Employees by City",
+	:page = [
+		:size = "A4",
+		:orientation = "portrait",
+		:ml = 15
+	],
+	:datasets = [
+		[
+			:name = "employees",
+			:fields = [ "name", "department", "city" ]
+		]
+	]
+]
+# End of Ring Report Designer File
+```
+
+* A string has no escape characters in Ring. The writer picks the quote that is not in the text (`"`, `'` or a backtick) and joins pieces with `+` when a text has all three. New lines and tabs are written as they are.
+* A key that is a Ring keyword (`:if`, `:for`, `:load` ...) is written as a string pair, `[ "if", 1 ]`: the same list, and the security check accepts it.
+* Files that are JSON (`{ ... }`) of the older versions are still read. Saving writes the Ring list.
+
+### Reading is checked
+
+A report file is code, so it is checked before it is run, the way the Ring Form Designer checks its form files: `checkRingCode` of the `tokenslib` library reads the tokens of the text and refuses it when it has a keyword (`load`, `new`, `see`, `for` ...) or one of the operators `? ( ) { } .`. What is left is literals, names, lists, `=`, `+` and `,`: a file cannot call a function, load a library or open a window. A file that does not pass is not loaded and `rptLastError()` says so.
+
+```ring
+oReport = new Report("")
+if not oReport.loadFromString(cText) { ? oReport.lastError() }
+```
+
+Convert old JSON files with `samples/convert_rrpt.ring`:
+
+```
+cd samples
+ring convert_rrpt.ring old1.rrpt old2.rrpt
+```
 
 ## The top level
 

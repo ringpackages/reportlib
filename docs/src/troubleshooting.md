@@ -18,6 +18,7 @@ lead: The problems that come up most, and what to check.
 
 | Symptom | Cause and fix |
 |---|---|
+| `The report file did not pass the security check` | the file has code that a report may not have (a keyword, a call, `?`, a block). Open it in a text editor and look for what is not a list, a string or a number |
 | a text shows `#Error: unknown function name` | the function is not in the list of [Expressions](expressions.html#functions). The error text is printed in place of the value so the page still prints |
 | a field prints as empty | the field name is not in the data. Names are not case sensitive; a name with spaces needs brackets: `{[Unit Price]}` |
 | a large report is slow | a report that uses `{#pages}` or `{#sheets}` is generated in two passes. Use them only where you need the total |
@@ -35,7 +36,7 @@ lead: The problems that come up most, and what to check.
 | Symptom | Cause and fix |
 |---|---|
 | double click on a field adds the element to the wrong band | the element goes to the active band. Click the label of the band first |
-| the preview is empty | the designer has no rows. Use **File > Load Sample Data** with a JSON file of rows, or run the report from your program |
+| the preview is empty | the designer has no rows. Use **File > Load Sample Data** with a JSON file of rows (sample data stays JSON), or run the report from your program |
 | a text is cut | set `grow` on it, or make the element taller, and check `wrap` |
 | an element cannot be selected | it may be behind another one: use **Arrange > Bring to Front**, or select it in the **Report Structure** tree |
 

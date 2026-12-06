@@ -67,7 +67,7 @@ class DesignerState from WindowsControllerParent
 
 	func pushUndo
 		# Call before every change of the template
-		aUndo + oTpl.toJson()
+		aUndo + oTpl.snapshot()
 		if len(aUndo) > nUndoLimit { del(aUndo, 1) }
 		aRedo = []
 
@@ -79,16 +79,16 @@ class DesignerState from WindowsControllerParent
 
 	func undoAction
 		if len(aUndo) = 0 { return }
-		aRedo + oTpl.toJson()
-		oTpl.fromJson(aUndo[len(aUndo)])
+		aRedo + oTpl.snapshot()
+		oTpl.restoreSnapshot(aUndo[len(aUndo)])
 		del(aUndo, len(aUndo))
 		oTpl.lModified = true
 		afterRestore()
 
 	func redoAction
 		if len(aRedo) = 0 { return }
-		aUndo + oTpl.toJson()
-		oTpl.fromJson(aRedo[len(aRedo)])
+		aUndo + oTpl.snapshot()
+		oTpl.restoreSnapshot(aRedo[len(aRedo)])
 		del(aRedo, len(aRedo))
 		oTpl.lModified = true
 		afterRestore()

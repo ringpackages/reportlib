@@ -47,7 +47,7 @@ Inside the detail band the inner fields are used directly (`{product}`); the out
 |---|---|
 | `setRecord(name, hash)` | one record, for example the header of an invoice |
 | `setParam(name, value)` | a parameter, read in the report as `{@name}` |
-| `loadFromString(json)` | the template from a JSON string instead of a file |
+| `loadFromString(text)` | the template from the text of a report file instead of a file |
 | `setTemplate(list)` | the template from a Ring list |
 | `setBaseDir(dir)` | the folder that relative image and sub-report paths are resolved from |
 

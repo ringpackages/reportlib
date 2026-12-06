@@ -1,266 +1,268 @@
-{
-	"version": 1,
-	"title": "Order items",
-	"dataset": "",
-	"filter": "",
-	"sort": "",
-	"sampledata": "",
-	"page": {
-		"size": "A4",
-		"orientation": "portrait",
-		"width": 210,
-		"height": 297,
-		"ml": 15,
-		"mt": 15,
-		"mr": 15,
-		"mb": 15,
-		"startpage": 1
-	},
-	"datasets": [],
-	"params": [
-		{
-			"name": "currency",
-			"default": "USD"
-		}
+# Ring Report Designer File
+aReport = [
+	:version = 1,
+	:title = "Order items",
+	:dataset = "",
+	:filter = "",
+	:sort = "",
+	:sampledata = "",
+	:page = [
+		:size = "A4",
+		:orientation = "portrait",
+		:width = 210,
+		:height = 297,
+		:ml = 15,
+		:mt = 15,
+		:mr = 15,
+		:mb = 15,
+		:startpage = 1
 	],
-	"groups": [],
-	"bands": [
-		{
-			"type": "pageheader",
-			"level": 0,
-			"height": 8,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": []
-		},
-		{
-			"type": "columnheader",
-			"level": 0,
-			"height": 6,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 5,
-					"type": "text",
-					"x": 0,
-					"y": 0,
-					"w": 70,
-					"h": 6,
-					"text": "Product",
-					"bold": 1,
-					"align": "left",
-					"fill": "#455a64",
-					"color": "#ffffff",
-					"fontsize": 8
-				},
-				{
-					"id": 6,
-					"type": "text",
-					"x": 70,
-					"y": 0,
-					"w": 15,
-					"h": 6,
-					"text": "Qty",
-					"bold": 1,
-					"align": "right",
-					"fill": "#455a64",
-					"color": "#ffffff",
-					"fontsize": 8
-				},
-				{
-					"id": 7,
-					"type": "text",
-					"x": 85,
-					"y": 0,
-					"w": 25,
-					"h": 6,
-					"text": "Price",
-					"bold": 1,
-					"align": "right",
-					"fill": "#455a64",
-					"color": "#ffffff",
-					"fontsize": 8
-				},
-				{
-					"id": 8,
-					"type": "text",
-					"x": 110,
-					"y": 0,
-					"w": 30,
-					"h": 6,
-					"text": "Amount",
-					"bold": 1,
-					"align": "right",
-					"fill": "#455a64",
-					"color": "#ffffff",
-					"fontsize": 8
-				}
+	:datasets = [],
+	:params = [
+		[
+			:name = "currency",
+			:default = "USD"
+		]
+	],
+	:groups = [],
+	:bands = [
+		[
+			:type = "pageheader",
+			:level = 0,
+			:height = 8,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = []
+		],
+		[
+			:type = "columnheader",
+			:level = 0,
+			:height = 6,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 5,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 70,
+					:h = 6,
+					:text = "Product",
+					:bold = 1,
+					:align = "left",
+					:fill = "#455a64",
+					:color = "#ffffff",
+					:fontsize = 8
+				],
+				[
+					:id = 6,
+					:type = "text",
+					:x = 70,
+					:y = 0,
+					:w = 15,
+					:h = 6,
+					:text = "Qty",
+					:bold = 1,
+					:align = "right",
+					:fill = "#455a64",
+					:color = "#ffffff",
+					:fontsize = 8
+				],
+				[
+					:id = 7,
+					:type = "text",
+					:x = 85,
+					:y = 0,
+					:w = 25,
+					:h = 6,
+					:text = "Price",
+					:bold = 1,
+					:align = "right",
+					:fill = "#455a64",
+					:color = "#ffffff",
+					:fontsize = 8
+				],
+				[
+					:id = 8,
+					:type = "text",
+					:x = 110,
+					:y = 0,
+					:w = 30,
+					:h = 6,
+					:text = "Amount",
+					:bold = 1,
+					:align = "right",
+					:fill = "#455a64",
+					:color = "#ffffff",
+					:fontsize = 8
+				]
 			]
-		},
-		{
-			"type": "detail",
-			"level": 0,
-			"height": 5.50,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 9,
-					"type": "text",
-					"x": 0,
-					"y": 0,
-					"w": 70,
-					"h": 5.50,
-					"text": "{product}",
-					"fontsize": 8
-				},
-				{
-					"id": 10,
-					"type": "text",
-					"x": 70,
-					"y": 0,
-					"w": 15,
-					"h": 5.50,
-					"text": "{qty}",
-					"align": "right",
-					"fontsize": 8
-				},
-				{
-					"id": 11,
-					"type": "text",
-					"x": 85,
-					"y": 0,
-					"w": 25,
-					"h": 5.50,
-					"text": "{price}",
-					"format": "#,##0.00",
-					"align": "right",
-					"fontsize": 8
-				},
-				{
-					"id": 12,
-					"type": "text",
-					"x": 110,
-					"y": 0,
-					"w": 30,
-					"h": 5.50,
-					"text": "{qty * price}",
-					"format": "#,##0.00",
-					"align": "right",
-					"fontsize": 8,
-					"rules": [
-						{
-							"when": "qty * price >= 500",
-							"set": "bold=1; color=#1b5e20"
-						}
+		],
+		[
+			:type = "detail",
+			:level = 0,
+			:height = 5.50,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 9,
+					:type = "text",
+					:x = 0,
+					:y = 0,
+					:w = 70,
+					:h = 5.50,
+					:text = "{product}",
+					:fontsize = 8
+				],
+				[
+					:id = 10,
+					:type = "text",
+					:x = 70,
+					:y = 0,
+					:w = 15,
+					:h = 5.50,
+					:text = "{qty}",
+					:align = "right",
+					:fontsize = 8
+				],
+				[
+					:id = 11,
+					:type = "text",
+					:x = 85,
+					:y = 0,
+					:w = 25,
+					:h = 5.50,
+					:text = "{price}",
+					:format = "#,##0.00",
+					:align = "right",
+					:fontsize = 8
+				],
+				[
+					:id = 12,
+					:type = "text",
+					:x = 110,
+					:y = 0,
+					:w = 30,
+					:h = 5.50,
+					:text = "{qty * price}",
+					:format = "#,##0.00",
+					:align = "right",
+					:fontsize = 8,
+					:rules = [
+						[
+							:when = "qty * price >= 500",
+							:set = "bold=1; color=#1b5e20"
+						]
 					]
-				},
-				{
-					"id": 13,
-					"type": "line",
-					"x": 0,
-					"y": 5.40,
-					"w": 140,
-					"h": 0,
-					"linecolor": "#cfd8dc",
-					"linewidth": 0.20
-				}
+				],
+				[
+					:id = 13,
+					:type = "line",
+					:x = 0,
+					:y = 5.40,
+					:w = 140,
+					:h = 0,
+					:linecolor = "#cfd8dc",
+					:linewidth = 0.20
+				]
 			]
-		},
-		{
-			"type": "reportfooter",
-			"level": 0,
-			"height": 7,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 14,
-					"type": "text",
-					"x": 0,
-					"y": 1,
-					"w": 110,
-					"h": 6,
-					"text": "Total ({@currency})",
-					"bold": 1,
-					"align": "right",
-					"fontsize": 8
-				},
-				{
-					"id": 15,
-					"type": "text",
-					"x": 110,
-					"y": 1,
-					"w": 30,
-					"h": 6,
-					"text": "{sum(qty * price)}",
-					"format": "#,##0.00",
-					"bold": 1,
-					"align": "right",
-					"fontsize": 8,
-					"fill": "#eceff1"
-				}
+		],
+		[
+			:type = "reportfooter",
+			:level = 0,
+			:height = 7,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 14,
+					:type = "text",
+					:x = 0,
+					:y = 1,
+					:w = 110,
+					:h = 6,
+					:text = "Total ({@currency})",
+					:bold = 1,
+					:align = "right",
+					:fontsize = 8
+				],
+				[
+					:id = 15,
+					:type = "text",
+					:x = 110,
+					:y = 1,
+					:w = 30,
+					:h = 6,
+					:text = "{sum(qty * price)}",
+					:format = "#,##0.00",
+					:bold = 1,
+					:align = "right",
+					:fontsize = 8,
+					:fill = "#eceff1"
+				]
 			]
-		},
-		{
-			"type": "pagefooter",
-			"level": 0,
-			"height": 10,
-			"visible": "",
-			"newpage": 0,
-			"breakafter": 0,
-			"breakwhen": "",
-			"source": "",
-			"filter": "",
-			"elements": [
-				{
-					"id": 2,
-					"type": "line",
-					"x": 0,
-					"y": 0,
-					"w": 180,
-					"h": 0
-				},
-				{
-					"id": 3,
-					"type": "text",
-					"x": 0,
-					"y": 2,
-					"w": 60,
-					"h": 6,
-					"text": "{#date}",
-					"fontsize": 8
-				},
-				{
-					"id": 4,
-					"type": "text",
-					"x": 120,
-					"y": 2,
-					"w": 60,
-					"h": 6,
-					"text": "Page {#page} of {#pages}",
-					"fontsize": 8,
-					"align": "right"
-				}
+		],
+		[
+			:type = "pagefooter",
+			:level = 0,
+			:height = 10,
+			:visible = "",
+			:newpage = 0,
+			:breakafter = 0,
+			:breakwhen = "",
+			:source = "",
+			:filter = "",
+			:elements = [
+				[
+					:id = 2,
+					:type = "line",
+					:x = 0,
+					:y = 0,
+					:w = 180,
+					:h = 0
+				],
+				[
+					:id = 3,
+					:type = "text",
+					:x = 0,
+					:y = 2,
+					:w = 60,
+					:h = 6,
+					:text = "{#date}",
+					:fontsize = 8
+				],
+				[
+					:id = 4,
+					:type = "text",
+					:x = 120,
+					:y = 2,
+					:w = 60,
+					:h = 6,
+					:text = "Page {#page} of {#pages}",
+					:fontsize = 8,
+					:align = "right"
+				]
 			]
-		}
+		]
 	],
-	"nextid": 16
-}
+	:nextid = 16
+]
+# End of Ring Report Designer File
