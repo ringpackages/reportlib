@@ -1,12 +1,12 @@
 aPackageInfo = [
 	:name = "Ring Report Designer",
 	:description = "A visual report designer and a report engine for Ring (RingQt): groups, cross-tabs, charts, barcodes, Arabic and right-to-left reports, preview, print, PDF/HTML/CSV export",
-	:folder = "reportdesigner",
+	:folder = "reportlib",
 	:developer = "",
 	:email = "",
 	:license = "MIT License",
 	:version = "1.0.0",
-	:ringversion = "1.29",
+	:ringversion = "1.28",
 	:versions = 	[
 		[
 			:version = "1.0.0",
@@ -27,7 +27,7 @@ aPackageInfo = [
 		"uninstall.ring"
 	],
 	:ringfolderfiles = 	[
-		"extensions/reportdesigner.zip"
+		"extensions/reportlib.zip"
 	],
 	:windowsfiles = 	[
 

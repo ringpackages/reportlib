@@ -1,4 +1,4 @@
-# ringpm run reportdesigner : starts the designer (installed in ring/tools/reportdesigner)
+# ringpm run reportlib : starts the designer (installed in ring/tools/reportdesigner)
 
 func main
 	? "Report Designer : starting the designer"

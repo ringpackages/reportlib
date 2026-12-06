@@ -8,7 +8,7 @@ lead: Run the designer, run a sample, and use a report from your own program.
 Run the scripts from their own folder: the designer finds its files relative to it.
 
 ```
-ringpm run reportdesigner
+ringpm run reportlib
 ```
 
 or, from the Ring folder:

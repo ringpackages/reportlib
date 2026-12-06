@@ -1,4 +1,4 @@
-# Builds extensions/reportdesigner.zip : the files of the package with the paths they have inside the Ring folder.
+# Builds extensions/reportlib.zip : the files of the package with the paths they have inside the Ring folder.
 #
 # The project is laid out like the Ring folder (libraries/, samples/, tools/, bin/), so the zip keeps the paths of the repository :
 #	libraries/reportlib/		the report engine
@@ -38,7 +38,7 @@ func main
 	if not direxists("extensions")
 		systemSilent("mkdir extensions")
 	ok
-	cTarget = "extensions/reportdesigner.zip"
+	cTarget = "extensions/reportlib.zip"
 	if fexists(cTarget)
 		remove(cTarget)
 	ok
@@ -71,7 +71,7 @@ func zipName cFile
 # The files of the package : what git tracks, without the package files, the generated files and the test outputs
 func packageFiles
 
-	cOutput = tempFolder() + "/reportdesigner_makepackage_files.txt"
+	cOutput = tempFolder() + "/reportlib_makepackage_files.txt"
 	system("git -c core.quotepath=off ls-files --cached --others --exclude-standard > " + cOutput)
 	aLines = str2list(read(cOutput))
 	remove(cOutput)

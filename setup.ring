@@ -7,9 +7,9 @@ load "stdlibcore.ring"
 load "ziplib.ring"
 
 func main
-	? "Extracting File : reportdesigner.zip"
+	? "Extracting File : reportlib.zip"
 	cDir = CurrentDir()
 	chdir(exefolder() + "../extensions")
-	zip_extract_allfiles("reportdesigner.zip", "..")
-	remove("reportdesigner.zip")
+	zip_extract_allfiles("reportlib.zip", "..")
+	remove("reportlib.zip")
 	chdir(cDir)
