@@ -19,11 +19,23 @@ A report is a Ring list: its page, data sets, groups, bands and the elements in 
 
 ![The same report in the designer](img/shots/designer-code.png "reportdesigner.ring docs/examples/code_report.rrpt")
 
+### A report file, used from Ring code
+
+The designer saves the report in a file (`.rrpt`). Your program loads it with `new Report("file.rrpt")`, gives it the data, and opens the preview. The data is a plain Ring list, one inner list for each record; the field names are given with it:
+
+{{file:docs/examples/file_report.ring}}
+
+The program opens the preview window, with the report filled with the data:
+
+![The preview window of the report file](img/shots/file-preview.png "docs/examples/file_report.ring")
+
+The window has buttons to print the report, to save it as a PDF, as images, as an HTML page or as a CSV file, and to move between the pages and zoom.
+
 ### A report in the code, without the designer
 
 {{file:docs/examples/code_report.ring}}
 
-The program opens the preview window:
+It gives the same window as the report file above, because the list in the code is the same one that the file holds:
 
 ![The preview window of the report that is defined in the code](img/shots/code-preview.png "docs/examples/code_report.ring")
 

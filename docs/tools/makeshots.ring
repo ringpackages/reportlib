@@ -101,15 +101,17 @@ for aWin in aWindows {
 }
 
 
-# The preview window of examples/code_report.ring : a copy of the program that grabs the window and closes it
-cCode = read("examples/code_report.ring")
-cCode = substr(cCode, "	exec()" + nl + "}", '	oTimer = new qTimer(NULL) { setInterval(2000) setTimeoutEvent("shot()") start() }' + nl + "	exec()" + nl + "}" + nl + nl +
-	"func shot" + nl + "	oW = $oRptPreviewWin.oWin" + nl + "	oRect = new qRect() { setRect(0, 0, oW.width(), oW.height()) }" + nl +
-	'	oW.grab(oRect).save("../html/img/shots/code-preview.png", "PNG", 100)' + nl + "	oW.close()" + nl)
-write("examples/code_report_shot_tmp.ring", cCode)
-system('cd examples  &&  "' + exefilename() + '" code_report_shot_tmp.ring')
-remove("examples/code_report_shot_tmp.ring")
-see "code-preview : " + fexists("html/img/shots/code-preview.png") + nl
+# The preview windows of examples/code_report.ring and examples/file_report.ring : a copy of each program that grabs the window and closes it
+for aPair in [ [ "code_report", "code-preview" ], [ "file_report", "file-preview" ] ] {
+	cCode = read("examples/" + aPair[1] + ".ring")
+	cCode = substr(cCode, "	exec()" + nl + "}", '	oTimer = new qTimer(NULL) { setInterval(2000) setTimeoutEvent("shot()") start() }' + nl + "	exec()" + nl + "}" + nl + nl +
+		"func shot" + nl + "	oW = $oRptPreviewWin.oWin" + nl + "	oRect = new qRect() { setRect(0, 0, oW.width(), oW.height()) }" + nl +
+		'	oW.grab(oRect).save("../html/img/shots/' + aPair[2] + '.png", "PNG", 100)' + nl + "	oW.close()" + nl)
+	write("examples/" + aPair[1] + "_shot_tmp.ring", cCode)
+	system('cd examples  &&  "' + exefilename() + '" ' + aPair[1] + '_shot_tmp.ring')
+	remove("examples/" + aPair[1] + "_shot_tmp.ring")
+	see aPair[2] + " : " + fexists("html/img/shots/" + aPair[2] + ".png") + nl
+}
 
 # The pictures are saved without compression by the library: save them again with the strongest PNG compression
 new qApp {
