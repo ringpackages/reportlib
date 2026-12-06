@@ -90,3 +90,6 @@ Other methods: `setRecord(name, hash)`, `loadFromString(text)`, `setTemplate(lis
 
 Nested lists work as child data sets: a detail band with `source` set to the field holding the list (see `samples/UsingReportLib/orders.rrpt`).
 
+## License
+
+MIT License.
