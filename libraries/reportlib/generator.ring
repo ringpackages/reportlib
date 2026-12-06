@@ -1001,8 +1001,11 @@ class ReportGenerator
 		oCtx.lGrand = ( cType != C_BAND_PAGEFOOTER )
 		aEval = evalBand(aBands[nIdx])
 		oCtx.lGrand = false
-		if cType = C_BAND_COLUMNHEADER { collectBand("columnheader", aEval) }
-		if cType = C_BAND_REPORTHEADER { collectBand("report header", aEval) }
+		if cType = C_BAND_COLUMNHEADER {
+			collectBand("columnheader", aEval)
+		but cType = C_BAND_REPORTHEADER
+			collectBand("report header", aEval)
+		}
 		placeBand(aEval, nY)
 		nY += aEval[1]
 

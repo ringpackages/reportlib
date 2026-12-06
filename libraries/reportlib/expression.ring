@@ -593,9 +593,14 @@ class ReportExprParser
 				advance()
 				if peekType() = C_T_LP { return parseCall(lower(value)) }
 				cLower = lower(value)
-				if cLower = "true" { return [ C_N_NUM, 1 ] }
-				if cLower = "false" { return [ C_N_NUM, 0 ] }
-				if cLower = "null" { return [ C_N_STR, "" ] }
+				switch cLower {
+					case "true"
+						return [ C_N_NUM, 1 ]
+					case "false"
+						return [ C_N_NUM, 0 ]
+					case "null"
+						return [ C_N_STR, "" ]
+				}
 				return [ C_N_FIELD, value ]
 		}
 		if cError = "" { cError = "Unexpected '" + value + "'" }

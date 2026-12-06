@@ -77,11 +77,17 @@ func rptFormatNumber nValue, cFormat
 	for i = 1 to nLenPattern {
 		c = cPattern[i]
 		if nDot = 0 or i < nDot {
-			if c = "," { lThousands = true }
-			if c = "0" { nMinInt++ }
+			if c = "," {
+				lThousands = true
+			but c = "0"
+				nMinInt++
+			}
 		else
-			if c = "0" { nMinFrac++ nMaxFrac++ }
-			if c = "#" { nMaxFrac++ }
+			if c = "0" {
+				nMinFrac++ nMaxFrac++
+			but c = "#"
+				nMaxFrac++
+			}
 		}
 	}
 

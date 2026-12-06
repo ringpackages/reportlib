@@ -115,9 +115,14 @@ func rptQRMatrix cData, cLevel
 	if len(cData) = 0 { return [ 0, [] ] }
 	# Capacity of version 40 in byte mode
 	nMax = 2953
-	if cLevel = "M" { nMax = 2331 }
-	if cLevel = "Q" { nMax = 1663 }
-	if cLevel = "H" { nMax = 1273 }
+	switch cLevel {
+		case "M"
+			nMax = 2331
+		case "Q"
+			nMax = 1663
+		case "H"
+			nMax = 1273
+	}
 	if len(cData) > nMax {
 		rptSetError("QR code : the text is too long (" + len(cData) + " bytes, maximum " + nMax + " for level " + cLevel + ")")
 		return [ 0, [] ]

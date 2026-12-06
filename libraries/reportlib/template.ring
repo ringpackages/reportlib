@@ -525,8 +525,11 @@ class ReportTemplate
 			cType = aData[:bands][i][:type]
 			nLevel = rptGet(aData[:bands][i], "level", 0)
 			nKey = rptBandRank(cType) * 10000 + i
-			if cType = C_BAND_GROUPHEADER { nKey = rptBandRank(cType) * 10000 + nLevel * 100 + i / 1000 }
-			if cType = C_BAND_GROUPFOOTER { nKey = rptBandRank(cType) * 10000 + (99 - nLevel) * 100 + i / 1000 }
+			if cType = C_BAND_GROUPHEADER {
+				nKey = rptBandRank(cType) * 10000 + nLevel * 100 + i / 1000
+			but cType = C_BAND_GROUPFOOTER
+				nKey = rptBandRank(cType) * 10000 + (99 - nLevel) * 100 + i / 1000
+			}
 			aKeys + nKey
 			aIdx + i
 		}

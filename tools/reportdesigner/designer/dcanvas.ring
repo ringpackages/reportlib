@@ -768,12 +768,13 @@ class DesignerCanvas from DesignerState
 
 	func initialProps cToolName
 		# Extra properties of new elements
-		if cToolName = "qr" {
-			return [ :kind = "qr", :showtext = 0, :data = "https://ring-lang.github.io" ]
-		}
-		if cToolName = "ellipse" { return [ :shape = "ellipse" ] }
-		if cToolName = "text" {
-			return [ :text = "Text", :name = oTpl.uniqueName("text") ]
+		switch cToolName {
+			case "qr"
+				return [ :kind = "qr", :showtext = 0, :data = "https://ring-lang.github.io" ]
+			case "ellipse"
+				return [ :shape = "ellipse" ]
+			case "text"
+				return [ :text = "Text", :name = oTpl.uniqueName("text") ]
 		}
 		return []
 

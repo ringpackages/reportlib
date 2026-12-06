@@ -186,8 +186,11 @@ class ReportHtmlExporter
 			h = nTmp
 		}
 		cJustify = "flex-start"
-		if aDef[:valign] = "middle" { cJustify = "center" }
-		if aDef[:valign] = "bottom" { cJustify = "flex-end" }
+		if aDef[:valign] = "middle" {
+			cJustify = "center"
+		but aDef[:valign] = "bottom"
+			cJustify = "flex-end"
+		}
 		cAlign = aDef[:align]
 		if cAlign != "center" and cAlign != "right" { cAlign = "left" }
 		cStyle = boxCss(x, y, w, h) + "overflow:hidden;display:flex;flex-direction:column;justify-content:" + cJustify + ";" +
@@ -242,8 +245,11 @@ class ReportHtmlExporter
 
 	func lineSvg x, y, w, h, x1, y1, x2, y2, aDef
 		cDash = ""
-		if aDef[:pen] = "dash" { cDash = ' stroke-dasharray="' + (aDef[:lwu] * 3) + " " + (aDef[:lwu] * 2) + '"' }
-		if aDef[:pen] = "dot" { cDash = ' stroke-dasharray="' + aDef[:lwu] + " " + aDef[:lwu] + '"' }
+		if aDef[:pen] = "dash" {
+			cDash = ' stroke-dasharray="' + (aDef[:lwu] * 3) + " " + (aDef[:lwu] * 2) + '"'
+		but aDef[:pen] = "dot"
+			cDash = ' stroke-dasharray="' + aDef[:lwu] + " " + aDef[:lwu] + '"'
+		}
 		emit('<svg style="' + boxCss(x, y, w, h) + "overflow:visible;" + rotateCss(aDef) + '" viewBox="0 0 ' + w + " " + h + '">' + '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + aDef[:linecolor] + '" stroke-width="' + aDef[:lwu] + '"' + cDash + "/></svg>")
 
 	func shapeHtml aItem
@@ -283,8 +289,11 @@ class ReportHtmlExporter
 		aDef = aDefs[aItem[C_I_EL]]
 		cPath = aItem[C_I_DATA]
 		cRadius = ""
-		if aDef[:clip] = "ellipse" { cRadius = "border-radius:50%;" }
-		if aDef[:clip] = "rounded" { cRadius = "border-radius:" + rptMM(aDef[:ru]) + ";" }
+		if aDef[:clip] = "ellipse" {
+			cRadius = "border-radius:50%;"
+		but aDef[:clip] = "rounded"
+			cRadius = "border-radius:" + rptMM(aDef[:ru]) + ";"
+		}
 		cFit = "contain"
 		switch aDef[:fit] {
 			case "stretch"	cFit = "fill"
