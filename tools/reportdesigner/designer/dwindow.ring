@@ -15,6 +15,7 @@ class ReportDesignerController from DesignerDialogs
 	oStatusBar    = NULL
 	aToolActions  = []		# [ [ tool name, qAction ] ]
 	oActGrid      = NULL
+	oActGrid2     = NULL
 	oActSnap      = NULL
 	oActUndo      = NULL
 	oActRedo      = NULL
@@ -265,6 +266,8 @@ class ReportDesignerController from DesignerDialogs
 		toolAdd(oTools, newAction("Send to Back", "back", "", this.Method(:sendBack)))
 		oTools.addSeparator()
 		oActGrid2 = newAction("Show Grid", "grid", "", this.Method(:toggleGridFromToolbar))
+		oActGrid2.setCheckable(true)
+		oActGrid2.setChecked(lShowGrid)
 		toolAdd(oTools, oActGrid2)
 
 	func createDocks
@@ -294,11 +297,13 @@ class ReportDesignerController from DesignerDialogs
 
 	func toggleGrid
 		lShowGrid = oActGrid.isChecked()
+		oActGrid2.setChecked(lShowGrid)
 		redraw()
 
 	func toggleGridFromToolbar
 		lShowGrid = not lShowGrid
 		oActGrid.setChecked(lShowGrid)
+		oActGrid2.setChecked(lShowGrid)
 		redraw()
 
 	func toggleSnap

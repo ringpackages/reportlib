@@ -282,9 +282,12 @@ class DesignerCanvas from DesignerState
 		oPainter.fillRect(nPageX, nTop, nPaperW, nH, rptBrush("#f1f3f4"))
 		oPainter.fillRect(nContentX, nTop, nContentW, nH, rptBrush("#ffffff"))
 		# Grid dots
-		if lShowGrid and nGrid * nScale >= 5 {
-			oPainter.setPen(rptPen("#cfd8dc", 1, 1))
-			nStep = nGrid * nScale
+		if lShowGrid {
+			oPainter.setPen(rptPen("#90a4ae", 1, 1))
+			# Dots closer than 6 pixels are only noise : show every 2nd, 3rd ... grid point (snapping still uses the grid size)
+			nSkip = 1
+			while nGrid * nScale * nSkip < 6 { nSkip++ }
+			nStep = nGrid * nScale * nSkip
 			nCols = floor(nContentW / nStep)
 			nRows = floor(nH / nStep)
 			for r = 0 to nRows {

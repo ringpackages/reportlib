@@ -660,6 +660,14 @@ class ReportTemplate
 		insert(aData[:bands][aPos[1]][:elements], 0, aEl)
 		lModified = true
 
+	func nameInUse cName, nExceptID
+		# True if another element already has this name (the name is only a label, so the designer just warns)
+		if cName = "" { return false }
+		for nID in allElementIDs() {
+			if nID != nExceptID and elementProp(nID, "name") = cName { return true }
+		}
+		return false
+
 	func uniqueName cPrefix
 		# A free element name like text1, text2 ...
 		nCount = 1

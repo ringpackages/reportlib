@@ -294,6 +294,9 @@ class DesignerProperties from DesignerCanvas
 			if lChanged {
 				redraw()
 				if cKey = "name" or cKey = "text" { refreshStructure() }
+				if cKey = "name" and len(aSel) = 1 and oTpl.nameInUse(value, aSel[1]) {
+					MsgInfo(C_APP_NAME, "Another element already has the name " + value + nl + "Names are only labels, but unique names are easier to find in the Report Structure")
+				}
 			}
 		elseif nBand > 0
 			pushUndo()
