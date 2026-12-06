@@ -40,7 +40,9 @@ ring test_engine.ring
 | `test_crosstab.ring` | cross-tab tables |
 | `test_subreport.ring` | sub-reports |
 | `test_richtext.ring` | rich text |
-| `test_ringlist.ring` | the report file as a Ring list: round trips of every kind of text, the security check, old JSON files, undo snapshots |
+| `test_ringlist.ring` | the report file as a Ring list: round trips of every kind of text, the security check, old JSON files, undo snapshots, and the sample data files (a Ring list or JSON, with the same security check) |
+| `test_rtl.ring` | right-to-left reports: mirroring, the direction of each element, and the bidi runs of mixed Arabic and Latin text |
+| `test_functions.ring` | the expression functions |
 | `test_export.ring` | HTML and CSV export, including reports with {#pages} (two passes) |
 
 `try_rotate.ring` simulates a drag of the rotate handle and saves a screenshot.
@@ -57,4 +59,4 @@ ring test_engine.ring
 
 ## The documentation
 
-The pages of this site are the Markdown files in `docs/src`, built with [ringdoc](https://ring-lang.github.io): `ring ringdoc.ring build` in the `docs` folder. The programs whose output is shown are in `docs/examples` and are run when the site is built. `ring tools/makeshots.ring` makes the pictures.
+The pages of this site are the Markdown files in `docs/src`, built with [ringdoc](https://ring-lang.github.io): `ring ringdoc.ring build` in the `docs` folder. The programs whose output is shown are in `docs/examples` and are run when the site is built. `ring tools/makeshots.ring` makes the pictures, and `ring tools/makedesignertut.ring` makes the pictures of the [Designer tutorial](designer-tutorial.html) (it does the steps in the real designer window and saves it after each step).

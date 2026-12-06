@@ -36,7 +36,7 @@ Run the scripts from their own folder: the designer finds its files relative to 
 ringpm run reportlib
 ```
 
-or, from the Ring folder:
+or, from the Ring folder (to open a report at startup too):
 
 ```
 cd tools/reportdesigner

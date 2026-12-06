@@ -9,7 +9,7 @@ The report lists people grouped by city. It has a title, column captions, a grou
 
 ## In the designer
 
-1. Start the designer: `ring reportdesigner.ring`. The new report has a report header, page header, column header, detail and page footer.
+1. Start the designer: `ringpm run reportlib`. The new report has a report header, page header, column header, detail and page footer.
 2. **Report > Data Sets and Parameters...**: add a data set `staff` with the fields `name`, `city` and `salary`. In **Report > Report Properties** (or the Properties panel with nothing selected) set *Main data set* to `staff`.
 3. **Report > Groups...**: add a group with the expression `city`. The designer adds a Group Header 1 and a Group Footer 1 band.
 4. In the **Data** panel double click `name`, then `salary`: each adds a text element to the active band. Click the Detail band label first so that they go there. Move them side by side, align `salary` to the right and give it the format `#,##0.00`.

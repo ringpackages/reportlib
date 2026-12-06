@@ -7,17 +7,19 @@ In this tutorial you build a small report without writing code. When it is finis
 
 ![The finished report in the preview window](img/shots/dtut-11-preview.png "the report of this tutorial: docs/examples/product_list.rrpt")
 
-The report has a **title**, a row of **column captions**, and a **detail line** that is printed once for each product, with the fields `name`, `category`, `price` and `qty`. The finished report and its sample data are in `docs/examples/product_list.rrpt` and `docs/examples/products_data.ring`; open the report in the designer if you want to look at the result first.
+The report has a **title**, a row of **column captions**, and a **detail line** that is printed once for each product, with the fields `name`, `category`, `price` and `qty`. The finished report and its sample data are in `docs/examples/product_list.rrpt` and `docs/examples/products_data.ring`; open the report in the designer (**File > Open**) if you want to look at the result first.
 
 > [!TIP] The bands of a report are the key idea: a band is a horizontal strip, and everything inside a band is printed with it. The **Report Header** is printed once at the start, the **Column Header** at the top of each page, the **Detail** band once for each row of data, and the **Page Footer** at the bottom of each page.
 
 ## Step 1: start with a new report
 
-Start the designer from the `tools/reportdesigner` folder:
+Start the designer with RingPM (see [Getting started](getting-started.html) to install the package):
 
-```powershell
-ring reportdesigner.ring
 ```
+ringpm run reportlib
+```
+
+The designer opens with an empty report. (From the Ring folder, `cd tools/reportdesigner` and `ring reportdesigner.ring` does the same.)
 
 A new report already has five bands: Report Header (with a title text), Page Header, Column Header, Detail and Page Footer (with the date and `Page {#page} of {#pages}`). The coloured labels on the left of the canvas name the bands. The Properties panel shows the properties of the report, because nothing is selected.
 

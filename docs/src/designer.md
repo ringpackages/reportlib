@@ -75,4 +75,4 @@ For automated checks the designer can grab itself and close:
 ring reportdesigner.ring ../../samples/UsingReportLib/dashboard.rrpt --shot out.png
 ```
 
-The pictures of this documentation were made with it (`docs/tools/makeshots.ring`).
+The pictures of this documentation were made with it (`docs/tools/makeshots.ring`). To learn the designer with pictures of every step, follow the [Designer tutorial](designer-tutorial.html).
