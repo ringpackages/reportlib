@@ -49,8 +49,10 @@
 <article>
 <h1>Getting started</h1><p class="lead">Run the designer, run a sample, and use a report from your own program.</p>
 <h2 id="install">Install<a class="anchor" href="#install">#</a></h2>
-<p>With RingPM:</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install reportlib</code></pre></div>
+<p>ReportLib is published in ringpackages, the package registry of RingPM, the Ring package manager. Install it from there with one command:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install reportlib from ringpackages</code></pre></div>
+<p>RingPM finds <code>reportlib</code> in ringpackages, downloads the package and runs its <code>setup.ring</code>. To start the designer:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ringpm run reportlib</code></pre></div>
 <p>The package is one zip file that <code>setup.ring</code> extracts into the Ring folder:</p>
 <div class="tablewrap"><table><thead><tr><th>Folder</th><th>What is in it</th></tr></thead><tbody><tr><td><code>libraries/reportlib/</code></td><td>the report engine</td></tr><tr><td><code>bin/load/reportlib.ring</code></td><td>the loader: a program uses the engine with <code>load "reportlib.ring"</code></td></tr><tr><td><code>samples/UsingReportLib/</code></td><td>the samples (run them from that folder)</td></tr><tr><td><code>tools/reportdesigner/</code></td><td>the designer, its tests and this documentation (<code>docs/html/index.html</code>)</td></tr></tbody></table></div>
 <p>The project folder has the same layout, so copying its folders into the Ring folder is an installation too. After a change in the project, rebuild the zip with <code>ring tools/makepackage.ring</code>.</p>

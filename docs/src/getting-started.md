@@ -5,10 +5,16 @@ lead: Run the designer, run a sample, and use a report from your own program.
 
 ## Install
 
-With RingPM:
+ReportLib is published in ringpackages, the package registry of RingPM, the Ring package manager. Install it from there with one command:
 
 ```
-ringpm install reportlib
+ringpm install reportlib from ringpackages
+```
+
+RingPM finds `reportlib` in ringpackages, downloads the package and runs its `setup.ring`. To start the designer:
+
+```
+ringpm run reportlib
 ```
 
 The package is one zip file that `setup.ring` extracts into the Ring folder:
