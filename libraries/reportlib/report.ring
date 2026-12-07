@@ -153,10 +153,17 @@ class Report
 		nPaperW = oTemplate.pageWidth()
 		nPaperH = oTemplate.pageHeight()
 		oDevicePrinter.setFullPage(true)
-		oDevicePrinter.setPageSize(new QPageSize2(new qSizeF() {
-			setWidth(nPaperW)
-			setHeight(nPaperH)
-		},0))
+		if isMethod(oDevicePrinter,:setPageSizeMM) {
+			oDevicePrinter.setPageSizeMM(new qSizeF() {
+				setWidth(nPaperW)
+				setHeight(nPaperH)
+			})
+		else
+			oDevicePrinter.setPageSize(new QPageSize2(new qSizeF() {
+				setWidth(nPaperW)
+				setHeight(nPaperH)
+			},0))
+		}
 		oDevicePrinter.setDocName(oTemplate.getValue(:title))
 
 	# Output
