@@ -5,27 +5,32 @@ aPackageInfo = [
 	:developer = "Mahmoud Fayed",
 	:email = "msfclipper@yahoo.com",
 	:license = "MIT License",
-	:version = "1.0.6",
+	:version = "1.0.7",
 	:ringversion = "1.28",
 	:versions = 	[
 		[
-			:version = "1.0.6",
+			:version = "1.0.7",
 			:branch = "master"
 		]
 	],
 	:libs = 	[
+		[
+			:name = "stdlib",
+			:version = "1.0",
+			:providerusername = ""
+		],
 		[
 			:name = "ringzip",
 			:version = "1.0",
 			:providerusername = ""
 		],
 		[
-			:name = "ringqt",
+			:name = "jsonlib",
 			:version = "1.0",
 			:providerusername = ""
 		],
 		[
-			:name = "stdlib",
+			:name = "ringqt",
 			:version = "1.0",
 			:providerusername = ""
 		]
