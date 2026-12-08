@@ -18,6 +18,7 @@ class ReportPreviewWindow from WindowsControllerParent
 	oPreview   = NULL
 	oPageLabel = NULL
 	oZoomLabel = NULL
+	oZoomTimer = NULL
 	oStatus    = NULL
 
 	func start
@@ -106,6 +107,10 @@ class ReportPreviewWindow from WindowsControllerParent
 
 	func previewChanged
 		oPageLabel.setText(" Page " + oPreview.currentPage() + " of " + oPreview.pageCount() + " ")
+		updateZoomLabel()
+
+	func updateZoomLabel
+		# The preview widget does not send previewChanged when only the zoom changes
 		oZoomLabel.setText(" " + floor(oPreview.zoomFactor() * 100 + 0.5) + "% ")
 
 	func printReport
@@ -163,15 +168,30 @@ class ReportPreviewWindow from WindowsControllerParent
 
 	func zoomIn
 		oPreview.zoomIn(1.25)
+		updateZoomLabel()
 
 	func zoomOut
 		oPreview.zoomOut(1.25)
+		updateZoomLabel()
 
 	func fitWidth
 		oPreview.fitToWidth()
+		updateZoomLabel()
+		refreshZoomLater()
 
 	func fitPage
 		oPreview.fitInView()
+		updateZoomLabel()
+		refreshZoomLater()
+
+	func refreshZoomLater
+		# the fit zoom is calculated when the view is laid out : read it again a moment later
+		oZoomTimer = new qTimer(oWin) {
+			setInterval(150)
+			setSingleShot(true)
+			setTimeoutEvent(this.Method(:updateZoomLabel))
+			start()
+		}
 
 	func singleView
 		oPreview.setSinglePageViewMode()
