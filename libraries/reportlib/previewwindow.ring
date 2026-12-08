@@ -168,11 +168,19 @@ class ReportPreviewWindow from WindowsControllerParent
 
 	func zoomIn
 		oPreview.zoomIn(1.25)
+		limitZoom()
 		updateZoomLabel()
 
 	func zoomOut
 		oPreview.zoomOut(1.25)
+		limitZoom()
 		updateZoomLabel()
+
+	func limitZoom
+		# The zoom stays between 10% and 500% (the widget would zoom out towards 0%)
+		nZoom = oPreview.zoomFactor()
+		if nZoom < 0.1 { oPreview.setZoomFactor(0.1) }
+		if nZoom > 5 { oPreview.setZoomFactor(5) }
 
 	func fitWidth
 		oPreview.fitToWidth()
