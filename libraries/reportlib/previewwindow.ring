@@ -106,8 +106,12 @@ class ReportPreviewWindow from WindowsControllerParent
 		oPainter.endPaint()
 
 	func previewChanged
-		oPageLabel.setText(" Page " + oPreview.currentPage() + " of " + oPreview.pageCount() + " ")
+		updatePageLabel()
 		updateZoomLabel()
+
+	func updatePageLabel
+		# The preview widget does not send previewChanged when only the current page changes
+		oPageLabel.setText(" Page " + oPreview.currentPage() + " of " + oPreview.pageCount() + " ")
 
 	func updateZoomLabel
 		# The preview widget does not send previewChanged when only the zoom changes
@@ -156,15 +160,19 @@ class ReportPreviewWindow from WindowsControllerParent
 
 	func firstPage
 		oPreview.setCurrentPage(1)
+		updatePageLabel()
 
 	func prevPage
 		if oPreview.currentPage() > 1 { oPreview.setCurrentPage(oPreview.currentPage() - 1) }
+		updatePageLabel()
 
 	func nextPage
 		if oPreview.currentPage() < oPreview.pageCount() { oPreview.setCurrentPage(oPreview.currentPage() + 1) }
+		updatePageLabel()
 
 	func lastPage
 		oPreview.setCurrentPage(oPreview.pageCount())
+		updatePageLabel()
 
 	func zoomIn
 		oPreview.zoomIn(1.25)

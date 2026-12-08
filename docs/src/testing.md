@@ -32,7 +32,7 @@ ring test_engine.ring
 | `test_designer.ring` | the designer window and its actions |
 | `test_dialogs.ring` | the dialogs of the designer, including the Sample Data window (generated and loaded rows) |
 | `test_preview.ring` | the preview window |
-| `test_previewzoom.ring` | the zoom percentage of the preview window follows Zoom In, Zoom Out, Fit Width and Fit Page |
+| `test_previewzoom.ring` | the zoom percentage and the page number of the preview window follow the zoom and page buttons, and the zoom stays between 10% and 500% |
 | `test_mouse.ring` | the canvas mouse and keyboard handlers, rotate handle included |
 | `test_pagenum.ring` | page numbering, restart, number styles |
 | `test_pagebreak.ring` | the page break controls |

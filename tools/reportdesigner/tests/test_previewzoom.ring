@@ -2,16 +2,16 @@
 # Run from this folder :  ring test_previewzoom.ring
 load "guilib.ring"
 load "reportlib.ring"
-load "../../../samples/UsingReportLib/sampledata.ring"
 
 nFail = 0
 nStep = 0
 cBefore = ""
 
 new qApp {
-	oReport = new Report("../../../samples/UsingReportLib/orders.rrpt")
-	oReport.setData("orders", sampleOrders(), [])
-	oReport.setParam("company", "Ring Systems")
+	oReport = new Report("../../../samples/UsingReportLib/employees.rrpt")
+	aRows = []
+	for i = 1 to 150 { aRows + [ "Employee " + i, "Sales", 25 + i % 30, 1000 + i * 10, "City " + (i % 5) ] }
+	oReport.setData("employees", aRows, [ "name", "department", "age", "salary", "city" ])
 	oReport.preview()
 	oTimer = new qTimer(NULL) {
 		setInterval(700)
@@ -23,6 +23,12 @@ new qApp {
 
 func check cName, lOK
 	if lOK { see "PASS  " + cName + nl else see "FAIL  " + cName + nl nFail++ }
+
+func pageText
+	return trim($oRptPreviewWin.oPageLabel.text())
+
+func realPage
+	return "Page " + $oRptPreviewWin.oPreview.currentPage() + " of " + $oRptPreviewWin.oPreview.pageCount()
 
 func zoomText
 	return trim($oRptPreviewWin.oZoomLabel.text())
@@ -63,6 +69,14 @@ func zoomStep
 			check("zoom in stops at 500% (" + zoomText() + ")", zoomText() = "500%")
 			w.zoomOut()
 			check("zoom out works again from the maximum (" + zoomText() + ")", w.oPreview.zoomFactor() < 4.9)
+			w.firstPage()
+			check("first page : " + pageText(), pageText() = realPage())
+			w.nextPage()
+			check("next page : " + pageText(), pageText() = realPage() and substr(pageText(), "Page 2") > 0)
+			w.lastPage()
+			check("last page : " + pageText(), pageText() = realPage() and substr(pageText(), "Page " + w.oPreview.pageCount() + " of") > 0)
+			w.prevPage()
+			check("previous page : " + pageText(), pageText() = realPage())
 			see "Failures: " + nFail + nl
 			w.oWin.close()
 			bye
