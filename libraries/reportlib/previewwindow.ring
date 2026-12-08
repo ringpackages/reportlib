@@ -19,6 +19,7 @@ class ReportPreviewWindow from WindowsControllerParent
 	oPageLabel = NULL
 	oZoomLabel = NULL
 	oZoomTimer = NULL
+	oWatchTimer = NULL
 	oStatus    = NULL
 
 	func start
@@ -54,6 +55,16 @@ class ReportPreviewWindow from WindowsControllerParent
 		$oRptPreviewWin = ref(self)
 		oWin.show()
 		previewChanged()
+		# the mouse wheel and the scroll bars change the page and the zoom without sending any signal
+		oWatchTimer = new qTimer(oWin) {
+			setInterval(250)
+			setTimeoutEvent(this.Method(:watchPreview))
+			start()
+		}
+
+	func watchPreview
+		updatePageLabel()
+		updateZoomLabel()
 
 	func addAction oBar, cIcon, cText, cMethod
 		oAction = new qAction(oWin) {
@@ -111,11 +122,13 @@ class ReportPreviewWindow from WindowsControllerParent
 
 	func updatePageLabel
 		# The preview widget does not send previewChanged when only the current page changes
-		oPageLabel.setText(" Page " + oPreview.currentPage() + " of " + oPreview.pageCount() + " ")
+		cText = " Page " + oPreview.currentPage() + " of " + oPreview.pageCount() + " "
+		if oPageLabel.text() != cText { oPageLabel.setText(cText) }
 
 	func updateZoomLabel
 		# The preview widget does not send previewChanged when only the zoom changes
-		oZoomLabel.setText(" " + floor(oPreview.zoomFactor() * 100 + 0.5) + "% ")
+		cText = " " + floor(oPreview.zoomFactor() * 100 + 0.5) + "% "
+		if oZoomLabel.text() != cText { oZoomLabel.setText(cText) }
 
 	func printReport
 		oPreview.print()

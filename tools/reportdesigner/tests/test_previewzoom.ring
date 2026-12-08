@@ -77,6 +77,13 @@ func zoomStep
 			check("last page : " + pageText(), pageText() = realPage() and substr(pageText(), "Page " + w.oPreview.pageCount() + " of") > 0)
 			w.prevPage()
 			check("previous page : " + pageText(), pageText() = realPage())
+			# changes that do not come from the buttons (the mouse wheel and the scroll bars act on the widget in the same way)
+			w.oPreview.setCurrentPage(3)
+		case 6
+			check("scrolling to another page updates the label : " + pageText(), pageText() = realPage() and substr(pageText(), "Page 3") > 0)
+			w.oPreview.setZoomFactor(2)
+		case 7
+			check("zooming with the wheel updates the label : " + zoomText(), zoomText() = "200%")
 			see "Failures: " + nFail + nl
 			w.oWin.close()
 			bye
